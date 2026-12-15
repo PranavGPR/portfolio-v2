@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   motion,
+  useMotionTemplate,
+  useMotionValue,
   useMotionValueEvent,
   useScroll,
   useSpring,
@@ -8,6 +10,7 @@ import {
 } from 'framer-motion';
 import {
   ArrowUpRight,
+  ChevronDown,
   Code2,
   Cpu,
   GraduationCap,
@@ -29,6 +32,14 @@ function GithubIcon({ className = 'h-4 w-4' }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
       <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+    </svg>
+  );
+}
+
+function LinkedinIcon({ className = 'h-4 w-4' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
     </svg>
   );
 }
@@ -165,6 +176,19 @@ function TimelineItem({
   );
 }
 
+const AMBIENT_PARTICLES = [
+  { top: '12%', left: '15%', size: 3, duration: 7, delay: 0 },
+  { top: '22%', left: '78%', size: 2, duration: 9, delay: 1.2 },
+  { top: '38%', left: '28%', size: 2.5, duration: 8, delay: 0.6 },
+  { top: '48%', left: '88%', size: 3, duration: 10, delay: 2.1 },
+  { top: '62%', left: '10%', size: 2, duration: 7.5, delay: 1.5 },
+  { top: '74%', left: '66%', size: 3, duration: 8.5, delay: 0.4 },
+  { top: '85%', left: '34%', size: 2.5, duration: 9.5, delay: 1.8 },
+  { top: '18%', left: '52%', size: 2, duration: 11, delay: 0.9 },
+  { top: '55%', left: '48%', size: 2, duration: 8.5, delay: 2.4 },
+  { top: '90%', left: '82%', size: 3, duration: 7.8, delay: 1.1 },
+];
+
 export default function App() {
   const timelineRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
@@ -177,24 +201,187 @@ export default function App() {
     restDelta: 0.001,
   });
 
+  // 60fps cursor-tracking ambient spotlight
+  const mouseX = useMotionValue(-500);
+  const mouseY = useMotionValue(-500);
+  const smoothX = useSpring(mouseX, { stiffness: 90, damping: 24 });
+  const smoothY = useSpring(mouseY, { stiffness: 90, damping: 24 });
+  const spotlightBg = useMotionTemplate`radial-gradient(520px circle at ${smoothX}px ${smoothY}px, rgba(56, 189, 248, 0.14), rgba(99, 102, 241, 0.06) 45%, transparent 75%)`;
+
+  useEffect(() => {
+    const handleMove = (e: MouseEvent) => {
+      mouseX.set(e.clientX);
+      mouseY.set(e.clientY);
+    };
+    window.addEventListener('mousemove', handleMove, { passive: true });
+    return () => window.removeEventListener('mousemove', handleMove);
+  }, [mouseX, mouseY]);
+
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#06070a] text-white">
-      {/* Ambient Liquid Background Orbs */}
-      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <div className="relative min-h-screen overflow-x-hidden text-white">
+      {/* Lively Ambient Liquid Background */}
+      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+        {/* Subtle radial-masked dot grid */}
+        <div
+          className="absolute inset-0 opacity-[0.14]"
+          style={{
+            backgroundImage:
+              'radial-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 1px)',
+            backgroundSize: '28px 28px',
+            maskImage:
+              'radial-gradient(ellipse 80% 70% at 50% 50%, black 35%, transparent 100%)',
+            WebkitMaskImage:
+              'radial-gradient(ellipse 80% 70% at 50% 50%, black 35%, transparent 100%)',
+          }}
+        />
+
+        {/* Cursor-tracking light */}
         <motion.div
-          animate={{ x: [0, 35, -20, 0], y: [0, -25, 20, 0], scale: [1, 1.08, 0.96, 1] }}
+          className="absolute inset-0"
+          style={{ background: spotlightBg }}
+        />
+
+        {/* Drifting Liquid Orbs */}
+        <motion.div
+          animate={{
+            x: [0, 90, -50, 0],
+            y: [0, -60, 45, 0],
+            scale: [1, 1.15, 0.92, 1],
+          }}
+          transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute -top-36 -left-28 h-[560px] w-[560px] rounded-full bg-sky-500/25 blur-[130px]"
+        />
+        <motion.div
+          animate={{
+            x: [0, -85, 55, 0],
+            y: [0, 70, -45, 0],
+            scale: [1, 0.9, 1.14, 1],
+          }}
+          transition={{ duration: 17, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute top-1/4 -right-36 h-[600px] w-[600px] rounded-full bg-indigo-500/25 blur-[140px]"
+        />
+        <motion.div
+          animate={{
+            x: [0, 70, -65, 0],
+            y: [0, -55, 60, 0],
+            scale: [1, 1.12, 0.9, 1],
+          }}
+          transition={{ duration: 15, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute -bottom-36 left-1/4 h-[520px] w-[520px] rounded-full bg-cyan-400/20 blur-[130px]"
+        />
+        <motion.div
+          animate={{
+            x: [0, -60, 60, 0],
+            y: [0, 40, -50, 0],
+            scale: [1, 1.08, 0.94, 1],
+          }}
+          transition={{ duration: 19, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute top-1/2 left-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet-500/15 blur-[135px]"
+        />
+
+        {/* Floating ambient light motes */}
+        {AMBIENT_PARTICLES.map((p, idx) => (
+          <motion.span
+            key={idx}
+            style={{
+              top: p.top,
+              left: p.left,
+              width: p.size,
+              height: p.size,
+            }}
+            animate={{
+              y: [0, -24, 0],
+              opacity: [0.15, 0.75, 0.15],
+              scale: [1, 1.4, 1],
+            }}
+            transition={{
+              duration: p.duration,
+              delay: p.delay,
+              repeat: Infinity,
+              ease: 'easeInOut',
+            }}
+            className="absolute rounded-full bg-sky-200 shadow-[0_0_8px_rgba(125,211,252,0.8)]"
+          />
+        ))}
+
+        {/* Rotating & Drifting Glass Rings */}
+        <motion.div
+          animate={{
+            rotate: [0, 360],
+            x: [0, 40, -30, 0],
+            y: [0, -35, 25, 0],
+          }}
+          transition={{
+            rotate: { duration: 48, repeat: Infinity, ease: 'linear' },
+            x: { duration: 18, repeat: Infinity, ease: 'easeInOut' },
+            y: { duration: 22, repeat: Infinity, ease: 'easeInOut' },
+          }}
+          className="absolute top-[14%] right-[10%] h-64 w-64 rounded-full border border-sky-300/15 shadow-[inset_0_0_40px_rgba(56,189,248,0.06)]"
+        >
+          <span className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-sky-300/60 shadow-[0_0_12px_rgba(125,211,252,0.9)]" />
+        </motion.div>
+
+        <motion.div
+          animate={{
+            rotate: [360, 0],
+            x: [0, -45, 35, 0],
+            y: [0, 30, -35, 0],
+          }}
+          transition={{
+            rotate: { duration: 60, repeat: Infinity, ease: 'linear' },
+            x: { duration: 21, repeat: Infinity, ease: 'easeInOut' },
+            y: { duration: 19, repeat: Infinity, ease: 'easeInOut' },
+          }}
+          className="absolute bottom-[16%] left-[8%] h-80 w-80 rounded-full border border-indigo-300/15 shadow-[inset_0_0_50px_rgba(129,140,248,0.05)]"
+        >
+          <span className="absolute top-1/2 -right-1.5 h-2.5 w-2.5 -translate-y-1/2 rounded-full bg-indigo-300/60 shadow-[0_0_10px_rgba(165,180,252,0.9)]" />
+        </motion.div>
+
+        {/* Floating Translucent Glass Squircles */}
+        <motion.div
+          animate={{
+            rotate: [12, 34, 12],
+            y: [0, -36, 0],
+            x: [0, 22, 0],
+          }}
+          transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute top-[30%] left-[6%] h-24 w-24 rounded-3xl border border-white/10 bg-white/[0.025] backdrop-blur-sm"
+        />
+        <motion.div
+          animate={{
+            rotate: [-15, -40, -15],
+            y: [0, 42, 0],
+            x: [0, -28, 0],
+          }}
           transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute -top-40 -left-32 h-[520px] w-[520px] rounded-full bg-sky-500/20 blur-[130px]"
+          className="absolute top-[58%] right-[9%] h-28 w-28 rounded-[2rem] border border-cyan-300/15 bg-cyan-400/[0.03] backdrop-blur-sm"
         />
         <motion.div
-          animate={{ x: [0, -40, 25, 0], y: [0, 30, -20, 0], scale: [1, 0.95, 1.07, 1] }}
-          transition={{ duration: 20, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute top-1/3 -right-40 h-[560px] w-[560px] rounded-full bg-indigo-500/20 blur-[140px]"
+          animate={{
+            rotate: [0, 45, 0],
+            y: [0, -28, 0],
+            scale: [1, 1.1, 1],
+          }}
+          transition={{ duration: 13, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute top-[78%] left-[44%] h-16 w-16 rounded-2xl border border-white/10 bg-white/[0.02]"
+        />
+
+        {/* Sweeping Diagonal Light Beams */}
+        <motion.div
+          animate={{
+            x: ['-25%', '120%'],
+            opacity: [0, 0.35, 0],
+          }}
+          transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut', repeatDelay: 3 }}
+          className="absolute top-0 h-[140vh] w-44 -rotate-12 bg-gradient-to-r from-transparent via-sky-300/10 to-transparent blur-2xl"
         />
         <motion.div
-          animate={{ x: [0, 25, -30, 0], y: [0, -20, 25, 0], scale: [1, 1.06, 0.94, 1] }}
-          transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute -bottom-40 left-1/3 h-[480px] w-[480px] rounded-full bg-cyan-400/15 blur-[130px]"
+          animate={{
+            x: ['120%', '-25%'],
+            opacity: [0, 0.28, 0],
+          }}
+          transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut', delay: 4, repeatDelay: 4 }}
+          className="absolute top-0 h-[140vh] w-36 rotate-12 bg-gradient-to-r from-transparent via-indigo-300/10 to-transparent blur-2xl"
         />
       </div>
 
@@ -250,22 +437,26 @@ export default function App() {
             More
           </motion.a>
           <motion.a
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
+            whileHover={{ scale: 1.08 }}
+            whileTap={{ scale: 0.94 }}
             href={profile.github}
             target="_blank"
             rel="noreferrer"
-            className="ml-1 flex items-center gap-1.5 rounded-full bg-white/15 px-3.5 py-1.5 text-white transition hover:bg-white/25"
+            aria-label="GitHub"
+            title="GitHub"
+            className="ml-1 flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-white/85 transition hover:bg-white/20 hover:text-white"
           >
-            <GithubIcon className="h-3.5 w-3.5" />
-            <span>GitHub</span>
+            <GithubIcon className="h-5 w-5" />
           </motion.a>
         </nav>
       </motion.header>
 
-      <main className="mx-auto max-w-5xl px-5 pt-28 pb-24 sm:px-8">
-        {/* Hero Bento */}
-        <section id="hero" className="mb-16">
+      <main className="relative z-10 mx-auto max-w-5xl px-5 pb-24 sm:px-8">
+        {/* Hero Bento (Full Screen) */}
+        <section
+          id="hero"
+          className="relative flex min-h-screen flex-col justify-center pt-20 pb-12"
+        >
           <motion.div
             initial="hidden"
             animate="visible"
@@ -310,44 +501,66 @@ export default function App() {
                 <Sparkles className="h-4 w-4 text-sky-300" />
                 Explore Projects
               </motion.a>
-              <motion.a
-                whileHover={{ scale: 1.04 }}
-                whileTap={{ scale: 0.96 }}
-                href={profile.github}
-                target="_blank"
-                rel="noreferrer"
-                className="group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-medium text-white/85 transition hover:border-white/30 hover:bg-white/10 hover:text-white"
-              >
-                <GithubIcon className="h-4 w-4" />
-                GitHub
-                <ArrowUpRight className="h-3.5 w-3.5 opacity-70 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </motion.a>
-              <motion.a
-                whileHover={{ scale: 1.04 }}
-                whileTap={{ scale: 0.96 }}
-                href={profile.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                className="group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-medium text-white/85 transition hover:border-white/30 hover:bg-white/10 hover:text-white"
-              >
-                LinkedIn
-                <ArrowUpRight className="h-3.5 w-3.5 opacity-70 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </motion.a>
-              <motion.a
-                whileHover={{ scale: 1.04 }}
-                whileTap={{ scale: 0.96 }}
-                href={`mailto:${profile.email}`}
-                className="group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-medium text-white/85 transition hover:border-white/30 hover:bg-white/10 hover:text-white"
-              >
-                <Mail className="h-4 w-4" />
-                Email
-              </motion.a>
+              <div className="flex items-center gap-2.5">
+                <motion.a
+                  whileHover={{ scale: 1.08 }}
+                  whileTap={{ scale: 0.94 }}
+                  href={profile.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="GitHub"
+                  title="GitHub"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white/80 transition hover:border-white/30 hover:bg-white/15 hover:text-white"
+                >
+                  <GithubIcon className="h-6 w-6" />
+                </motion.a>
+                <motion.a
+                  whileHover={{ scale: 1.08 }}
+                  whileTap={{ scale: 0.94 }}
+                  href={profile.linkedin}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="LinkedIn"
+                  title="LinkedIn"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white/80 transition hover:border-white/30 hover:bg-white/15 hover:text-white"
+                >
+                  <LinkedinIcon className="h-6 w-6" />
+                </motion.a>
+                <motion.a
+                  whileHover={{ scale: 1.08 }}
+                  whileTap={{ scale: 0.94 }}
+                  href={`mailto:${profile.email}`}
+                  aria-label="Email"
+                  title="Email"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white/80 transition hover:border-white/30 hover:bg-white/15 hover:text-white"
+                >
+                  <Mail className="h-6 w-6" />
+                </motion.a>
+              </div>
             </div>
           </motion.div>
+
+          {/* Subtle scroll-down indicator */}
+          <motion.a
+            href="#experience"
+            aria-label="Scroll to Experience"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1, y: [0, 6, 0] }}
+            transition={{
+              opacity: { delay: 0.6, duration: 0.5 },
+              y: { duration: 2, repeat: Infinity, ease: 'easeInOut' },
+            }}
+            className="mx-auto mt-10 flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-white/50 transition hover:border-white/25 hover:text-white"
+          >
+            <ChevronDown className="h-5 w-5" />
+          </motion.a>
         </section>
 
         {/* Experience Section (Alternating Vertical Timeline) */}
-        <section id="experience" className="mb-20">
+        <section
+          id="experience"
+          className="flex min-h-screen flex-col justify-center py-24"
+        >
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -391,7 +604,10 @@ export default function App() {
         </section>
 
         {/* Education & Core Expertise Section */}
-        <section id="education" className="mb-16">
+        <section
+          id="education"
+          className="flex min-h-screen flex-col justify-center py-24"
+        >
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -435,10 +651,28 @@ export default function App() {
               </div>
             </div>
           </motion.div>
+
+          {/* Subtle scroll-down indicator */}
+          <motion.a
+            href="#experience"
+            aria-label="Scroll to Experience"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1, y: [0, 6, 0] }}
+            transition={{
+              opacity: { delay: 0.6, duration: 0.5 },
+              y: { duration: 2, repeat: Infinity, ease: 'easeInOut' },
+            }}
+            className="mx-auto mt-10 flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-white/50 transition hover:border-white/25 hover:text-white"
+          >
+            <ChevronDown className="h-5 w-5" />
+          </motion.a>
         </section>
 
         {/* Featured Projects */}
-        <section id="projects" className="mb-16">
+        <section
+          id="projects"
+          className="flex min-h-screen flex-col justify-center py-24"
+        >
           <div className="mb-6 flex items-center gap-2.5">
             <div className="flex h-9 w-9 items-center justify-center rounded-2xl bg-cyan-400/15 text-cyan-300 ring-1 ring-white/15">
               <Layers className="h-4 w-4" />
@@ -514,7 +748,10 @@ export default function App() {
         </section>
 
         {/* Other Projects */}
-        <section id="more" className="mb-16">
+        <section
+          id="more"
+          className="flex min-h-screen flex-col justify-center py-24"
+        >
           <div className="mb-6 flex items-center gap-2.5">
             <div className="flex h-9 w-9 items-center justify-center rounded-2xl bg-white/10 text-white/80 ring-1 ring-white/15">
               <Code2 className="h-4 w-4" />
@@ -592,23 +829,34 @@ export default function App() {
           <span>
             Designed &amp; Built by <strong className="text-white/90">{profile.name}</strong>
           </span>
-          <div className="flex items-center gap-5">
-            <a
-              href={profile.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 text-white/75 transition hover:text-white"
-            >
-              <span>LinkedIn</span>
-            </a>
+          <div className="flex items-center gap-2">
             <a
               href={profile.github}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 text-white/75 transition hover:text-white"
+              aria-label="GitHub"
+              title="GitHub"
+              className="flex h-9 w-9 items-center justify-center rounded-full text-white/70 transition hover:bg-white/10 hover:text-white"
             >
-              <GithubIcon className="h-3.5 w-3.5" />
-              <span>github.com/PranavGPR</span>
+              <GithubIcon className="h-[22px] w-[22px]" />
+            </a>
+            <a
+              href={profile.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="LinkedIn"
+              title="LinkedIn"
+              className="flex h-9 w-9 items-center justify-center rounded-full text-white/70 transition hover:bg-white/10 hover:text-white"
+            >
+              <LinkedinIcon className="h-[22px] w-[22px]" />
+            </a>
+            <a
+              href={`mailto:${profile.email}`}
+              aria-label="Email"
+              title="Email"
+              className="flex h-9 w-9 items-center justify-center rounded-full text-white/70 transition hover:bg-white/10 hover:text-white"
+            >
+              <Mail className="h-[22px] w-[22px]" />
             </a>
           </div>
         </footer>
