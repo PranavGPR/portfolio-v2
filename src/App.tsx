@@ -434,7 +434,7 @@ export default function App() {
         <nav
           aria-label="Primary"
           onMouseLeave={() => setHoveredNav(null)}
-          className="liquid-glass-pill group relative flex items-center gap-1 overflow-hidden rounded-full px-2 py-1.5 text-sm font-medium text-white/80"
+          className="liquid-glass-pill group relative flex max-w-[calc(100vw-1.5rem)] items-center gap-0.5 overflow-hidden rounded-full px-1.5 py-1.5 text-xs font-medium text-white/80 sm:gap-1 sm:px-2 sm:text-sm"
         >
           {/* Subtle glossy sheen across the dock on hover */}
           <span className="pointer-events-none absolute inset-y-0 left-0 w-16 -translate-x-24 skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[360px]" />
@@ -450,7 +450,7 @@ export default function App() {
               href={item.href}
               onMouseEnter={() => setHoveredNav(item.href)}
               whileTap={{ scale: 0.95 }}
-              className="relative z-10 rounded-full px-4 py-1.5 transition-colors duration-200 hover:text-white"
+              className="relative z-10 rounded-full px-2.5 py-1.5 transition-colors duration-200 hover:text-white sm:px-4"
             >
               {hoveredNav === item.href && (
                 <motion.span
