@@ -32,7 +32,34 @@ export const profile = {
   email: 'pranav.gnanasekar23@gmail.com',
   github: 'https://github.com/PranavGPR',
   linkedin: 'https://www.linkedin.com/in/pranavgpr/',
+  resume: 'https://drive.google.com/file/d/1t5eq798tXWKJacddPnFXsRkPLq4OePOo/view',
   website: 'https://realgpr.vercel.app/',
+};
+
+export const about = {
+  title: 'Engineering scalable systems with clean design.',
+  paragraphs: [
+    'I am a Software Developer at Zoho with over four years of experience building scalable, high-performance solutions for enterprise SaaS applications. My work primarily focuses on backend engineering, where I design, develop, and optimize systems that power critical capabilities within Zoho CRM.',
+    'I have hands-on experience building product integrations and developing event-driven workflows using Apache Kafka and queue-based consumer architectures. I have also contributed to AI-powered CRM features, delivering solutions that improve automation, performance, and user productivity while maintaining reliability at scale.',
+    'Beyond implementation, I enjoy analyzing complex engineering problems, improving system performance, and building maintainable software that balances scalability, efficiency, and long-term sustainability.',
+  ],
+  highlights: [
+    {
+      label: 'Experience',
+      value: '4+ Years',
+      detail: 'Building enterprise SaaS & Zoho CRM backend systems',
+    },
+    {
+      label: 'Architecture',
+      value: 'Event-Driven',
+      detail: 'Apache Kafka, queue-based consumers & high-scale integrations',
+    },
+    {
+      label: 'Innovation',
+      value: 'AI-Powered',
+      detail: 'Delivering intelligent CRM automation & productivity features',
+    },
+  ],
 };
 
 export const coreExpertise: string[] = [

@@ -11,16 +11,22 @@ import {
 } from 'framer-motion';
 import Loader from './components/Loader';
 import {
+  ArrowUp,
   ArrowUpRight,
   ChevronDown,
   Code2,
   Cpu,
+  FileText,
   GraduationCap,
+  Heart,
   Layers,
   Mail,
   MapPin,
+  PenTool,
+  User,
 } from 'lucide-react';
 import {
+  about,
   coreExpertise,
   education,
   experience,
@@ -214,6 +220,7 @@ const AMBIENT_PARTICLES = [
 
 export default function App() {
   const [loading, setLoading] = useState(true);
+  const [hoveredNav, setHoveredNav] = useState<string | null>(null);
 
   useEffect(() => {
     const timer = setTimeout(() => setLoading(false), 1850);
@@ -426,36 +433,39 @@ export default function App() {
       >
         <nav
           aria-label="Primary"
-          className="liquid-glass-pill flex items-center gap-1 rounded-full px-2 py-1.5 text-sm font-medium text-white/80"
+          onMouseLeave={() => setHoveredNav(null)}
+          className="liquid-glass-pill group relative flex items-center gap-1 overflow-hidden rounded-full px-2 py-1.5 text-sm font-medium text-white/80"
         >
-          <motion.a
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            href="#experience"
-            className="rounded-full px-4 py-1.5 transition hover:bg-white/15 hover:text-white"
-          >
-            Experience
-          </motion.a>
-          <motion.a
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            href="#education"
-            className="rounded-full px-4 py-1.5 transition hover:bg-white/15 hover:text-white"
-          >
-            Education
-          </motion.a>
-          <motion.a
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            href="#projects"
-            className="rounded-full px-4 py-1.5 transition hover:bg-white/15 hover:text-white"
-          >
-            Projects
-          </motion.a>
+          {/* Subtle glossy sheen across the dock on hover */}
+          <span className="pointer-events-none absolute inset-y-0 left-0 w-16 -translate-x-24 skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[360px]" />
+
+          {[
+            { href: '#about', label: 'About' },
+            { href: '#education', label: 'Education' },
+            { href: '#experience', label: 'Experience' },
+            { href: '#projects', label: 'Projects' },
+          ].map((item) => (
+            <motion.a
+              key={item.href}
+              href={item.href}
+              onMouseEnter={() => setHoveredNav(item.href)}
+              whileTap={{ scale: 0.95 }}
+              className="relative z-10 rounded-full px-4 py-1.5 transition-colors duration-200 hover:text-white"
+            >
+              {hoveredNav === item.href && (
+                <motion.span
+                  layoutId="nav-gloss-pill"
+                  transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                  className="pointer-events-none absolute inset-0 -z-10 rounded-full border border-white/25 bg-gradient-to-b from-white/25 to-white/10 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.45),0_4px_16px_rgba(56,189,248,0.22)]"
+                />
+              )}
+              {item.label}
+            </motion.a>
+          ))}
         </nav>
       </motion.header>
 
-      <main className="relative z-10 mx-auto max-w-5xl px-5 pb-24 sm:px-8">
+      <main className="relative z-10 mx-auto max-w-5xl px-5 pb-12 sm:px-8">
         {/* Hero Bento (Full Screen) */}
         <section
           id="hero"
@@ -492,7 +502,30 @@ export default function App() {
               {profile.subheadline}
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <motion.a
+                whileHover={{ scale: 1.04, y: -2 }}
+                whileTap={{ scale: 0.96 }}
+                transition={spring}
+                href={profile.resume}
+                target="_blank"
+                rel="noreferrer"
+                className="group relative inline-flex items-center justify-center overflow-hidden rounded-2xl p-[1.5px] shadow-[0_0_24px_rgba(56,189,248,0.22)] hover:shadow-[0_0_32px_rgba(56,189,248,0.45)]"
+              >
+                {/* Rotating gradient border */}
+                <span className="pointer-events-none absolute inset-[-150%] animate-[spin_5s_linear_infinite] bg-[conic-gradient(from_0deg,transparent_0_240deg,#38bdf8_280deg,#e0f2fe_320deg,#818cf8_360deg)] opacity-75 transition-opacity duration-300 group-hover:opacity-100" />
+
+                {/* Inner Liquid Glass surface */}
+                <span className="relative flex items-center gap-2.5 overflow-hidden rounded-[14.5px] bg-[#0b111e]/90 px-5 py-2.5 text-sm font-medium text-white backdrop-blur-xl transition-colors duration-300 group-hover:bg-[#0f192c]/90">
+                  {/* Glossy sheen sweep on hover */}
+                  <span className="pointer-events-none absolute inset-y-0 left-0 w-10 -translate-x-16 skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-500 ease-out group-hover:translate-x-40" />
+
+                  <FileText className="relative h-4 w-4 text-sky-300 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110" />
+                  <span className="relative">Resume</span>
+                  <ArrowUpRight className="relative h-3.5 w-3.5 text-sky-200/80 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
+                </span>
+              </motion.a>
+
               <div className="flex items-center gap-2.5">
                 <motion.a
                   whileHover={{ scale: 1.08 }}
@@ -532,6 +565,125 @@ export default function App() {
             </div>
           </motion.div>
 
+          <SectionScrollDown href="#about" label="Scroll to About" />
+        </section>
+
+        {/* About Section */}
+        <section
+          id="about"
+          className="flex min-h-screen flex-col justify-center py-24"
+        >
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.15 }}
+            variants={fadeUp}
+            className="grid gap-6 lg:grid-cols-12"
+          >
+            <div className="liquid-glass liquid-glass-interactive rounded-[1.75rem] p-7 sm:p-9 lg:col-span-8">
+              <div className="mb-5 flex items-center gap-2.5">
+                <div className="flex h-9 w-9 items-center justify-center rounded-2xl bg-sky-400/15 text-sky-300 ring-1 ring-white/15">
+                  <User className="h-4 w-4" />
+                </div>
+                <span className="text-xs font-semibold tracking-widest text-sky-300 uppercase">
+                  About Me
+                </span>
+              </div>
+
+              <h2 className="text-2xl font-semibold tracking-normal text-white sm:text-3xl">
+                {about.title}
+              </h2>
+
+              <div className="mt-5 space-y-4 text-sm leading-relaxed tracking-[0.01em] text-white/75 sm:text-base">
+                {about.paragraphs.map((paragraph, idx) => (
+                  <p key={idx}>{paragraph}</p>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex flex-col justify-between gap-4 lg:col-span-4">
+              {about.highlights.map((item, idx) => (
+                <motion.div
+                  key={item.label}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, amount: 0.2 }}
+                  custom={idx}
+                  variants={fadeUp}
+                  className="liquid-glass liquid-glass-interactive flex-1 rounded-[1.5rem] p-6"
+                >
+                  <span className="text-xs font-medium tracking-wider text-sky-300 uppercase">
+                    {item.label}
+                  </span>
+                  <h3 className="mt-1.5 text-2xl font-semibold tracking-normal text-white">
+                    {item.value}
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed tracking-[0.01em] text-white/70">
+                    {item.detail}
+                  </p>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+
+          <SectionScrollDown href="#education" label="Scroll to Education" />
+        </section>
+
+        {/* Education & Core Expertise Section */}
+        <section
+          id="education"
+          className="flex min-h-screen flex-col justify-center py-24"
+        >
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.15 }}
+            variants={fadeUp}
+            className="liquid-glass liquid-glass-interactive rounded-[1.75rem] p-7 sm:p-9"
+          >
+            <div className="mb-6 flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-indigo-400/15 text-indigo-300 ring-1 ring-white/15">
+                <GraduationCap className="h-5 w-5" />
+              </div>
+              <h2 className="text-2xl font-semibold tracking-normal sm:text-3xl">
+                Education
+              </h2>
+            </div>
+
+            <div className="space-y-4">
+              {education.map((edu) => (
+                <div
+                  key={edu.title}
+                  className="rounded-2xl border border-white/10 bg-white/[0.03] p-5"
+                >
+                  <h3 className="text-base font-semibold tracking-normal text-white sm:text-lg">
+                    {edu.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm text-white/70">{edu.description}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-7 border-t border-white/10 pt-6">
+              <div className="mb-3.5 flex items-center gap-2.5">
+                <Cpu className="h-5 w-5 text-sky-300" />
+                <h3 className="text-base font-semibold tracking-normal text-white sm:text-lg">
+                  Core Expertise
+                </h3>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {coreExpertise.map((skill) => (
+                  <span
+                    key={skill}
+                    className="rounded-full border border-white/10 bg-white/[0.06] px-3.5 py-1.5 text-sm text-white/85"
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </motion.div>
+
           <SectionScrollDown href="#experience" label="Scroll to Experience" />
         </section>
 
@@ -550,7 +702,7 @@ export default function App() {
             <span className="text-xs font-semibold tracking-widest text-sky-300 uppercase">
               Career Journey
             </span>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            <h2 className="mt-3 text-3xl font-semibold tracking-normal text-white sm:text-4xl">
               Experience
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-white/60 sm:text-base">
@@ -580,58 +732,6 @@ export default function App() {
               ))}
             </div>
           </div>
-
-          <SectionScrollDown href="#education" label="Scroll to Education" />
-        </section>
-
-        {/* Education & Core Expertise Section */}
-        <section
-          id="education"
-          className="flex min-h-screen flex-col justify-center py-24"
-        >
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.15 }}
-            variants={fadeUp}
-            className="liquid-glass liquid-glass-interactive rounded-[1.75rem] p-7 sm:p-9"
-          >
-            <div className="mb-5 flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-2xl bg-indigo-400/15 text-indigo-300 ring-1 ring-white/15">
-                <GraduationCap className="h-4 w-4" />
-              </div>
-              <h2 className="text-lg font-semibold tracking-tight">Education</h2>
-            </div>
-
-            <div className="space-y-3.5">
-              {education.map((edu) => (
-                <div
-                  key={edu.title}
-                  className="rounded-2xl border border-white/10 bg-white/[0.03] p-4"
-                >
-                  <h3 className="text-sm font-medium text-white">{edu.title}</h3>
-                  <p className="mt-1 text-xs text-white/60">{edu.description}</p>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-6 border-t border-white/10 pt-5">
-              <div className="mb-3 flex items-center gap-2">
-                <Cpu className="h-4 w-4 text-sky-300" />
-                <h3 className="text-sm font-semibold text-white">Core Expertise</h3>
-              </div>
-              <div className="flex flex-wrap gap-1.5">
-                {coreExpertise.map((skill) => (
-                  <span
-                    key={skill}
-                    className="rounded-full border border-white/10 bg-white/[0.06] px-3 py-1 text-xs text-white/80"
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </motion.div>
 
           <SectionScrollDown href="#projects" label="Scroll to Featured Projects" />
         </section>
@@ -718,10 +818,7 @@ export default function App() {
         </section>
 
         {/* Other Projects */}
-        <section
-          id="more"
-          className="flex min-h-screen flex-col justify-center py-24"
-        >
+        <section id="more" className="py-16">
           <div className="mb-6 flex items-center gap-2.5">
             <div className="flex h-9 w-9 items-center justify-center rounded-2xl bg-white/10 text-white/80 ring-1 ring-white/15">
               <Code2 className="h-4 w-4" />
@@ -795,10 +892,42 @@ export default function App() {
         </section>
 
         {/* Footer */}
-        <footer className="liquid-glass flex flex-col items-center justify-between gap-3 rounded-full px-6 py-4 text-xs text-white/60 sm:flex-row">
-          <span>
-            Designed &amp; Built by <strong className="text-white/90">{profile.name}</strong>
-          </span>
+        <footer className="liquid-glass mt-8 flex flex-col items-center justify-between gap-4 rounded-3xl px-6 py-4 text-xs text-white/70 sm:flex-row sm:rounded-full">
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <motion.span
+              whileHover={{ scale: 1.15, rotate: -8 }}
+              title="Designed"
+              className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/15 bg-white/5 text-sky-300"
+            >
+              <PenTool className="h-3.5 w-3.5" />
+            </motion.span>
+            <span className="text-white/40">+</span>
+            <motion.span
+              whileHover={{ scale: 1.15, rotate: 8 }}
+              title="Built"
+              className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/15 bg-white/5 text-cyan-300"
+            >
+              <Code2 className="h-3.5 w-3.5" />
+            </motion.span>
+            <span className="text-white/40">+</span>
+            <motion.span
+              animate={{ scale: [1, 1.18, 1] }}
+              transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+              title="With love"
+              className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-rose-400/25 bg-rose-500/10 text-rose-400"
+            >
+              <Heart className="h-3.5 w-3.5 fill-rose-400/80" />
+            </motion.span>
+            <span className="text-white/40">→</span>
+            <strong className="animate-gradient-text bg-gradient-to-r from-white via-sky-200 to-cyan-200 bg-clip-text text-sm font-semibold text-transparent">
+              {profile.name}
+            </strong>
+            <span className="text-white/30">·</span>
+            <span className="text-white/50">
+              &copy; {new Date().getFullYear()} All rights reserved.
+            </span>
+          </div>
+
           <div className="flex items-center gap-2">
             <a
               href={profile.github}
@@ -808,7 +937,7 @@ export default function App() {
               title="GitHub"
               className="flex h-9 w-9 items-center justify-center rounded-full text-white/70 transition hover:bg-white/10 hover:text-white"
             >
-              <GithubIcon className="h-[22px] w-[22px]" />
+              <GithubIcon className="h-[20px] w-[20px]" />
             </a>
             <a
               href={profile.linkedin}
@@ -818,7 +947,7 @@ export default function App() {
               title="LinkedIn"
               className="flex h-9 w-9 items-center justify-center rounded-full text-white/70 transition hover:bg-white/10 hover:text-white"
             >
-              <LinkedinIcon className="h-[22px] w-[22px]" />
+              <LinkedinIcon className="h-[20px] w-[20px]" />
             </a>
             <a
               href={`mailto:${profile.email}`}
@@ -826,7 +955,15 @@ export default function App() {
               title="Email"
               className="flex h-9 w-9 items-center justify-center rounded-full text-white/70 transition hover:bg-white/10 hover:text-white"
             >
-              <Mail className="h-[22px] w-[22px]" />
+              <Mail className="h-[20px] w-[20px]" />
+            </a>
+            <a
+              href="#hero"
+              aria-label="Back to Top"
+              title="Back to Top"
+              className="ml-1 flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white/75 transition hover:border-white/30 hover:bg-white/15 hover:text-white"
+            >
+              <ArrowUp className="h-4 w-4" />
             </a>
           </div>
         </footer>
