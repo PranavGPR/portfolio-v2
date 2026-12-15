@@ -19,7 +19,6 @@ import {
   Layers,
   Mail,
   MapPin,
-  Sparkles,
 } from 'lucide-react';
 import {
   coreExpertise,
@@ -54,12 +53,14 @@ function SectionScrollDown({ href, label }: { href: string; label: string }) {
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       viewport={{ once: true }}
+      whileHover={{ scale: 1.08 }}
+      whileTap={{ scale: 0.94 }}
       animate={{ y: [0, 6, 0] }}
       transition={{
         opacity: { duration: 0.4 },
         y: { duration: 2, repeat: Infinity, ease: 'easeInOut' },
       }}
-      className="mx-auto mt-10 flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-white/50 transition hover:border-white/25 hover:text-white"
+      className="liquid-glass-pill mx-auto mt-10 flex h-11 w-11 items-center justify-center rounded-full border-sky-300/35 text-sky-200 shadow-[0_0_20px_rgba(56,189,248,0.25)] transition hover:border-sky-300/70 hover:text-white hover:shadow-[0_0_26px_rgba(56,189,248,0.5)]"
     >
       <ChevronDown className="h-5 w-5" />
     </motion.a>
@@ -430,16 +431,8 @@ export default function App() {
           <motion.a
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            href="#hero"
-            className="rounded-full px-3.5 py-1.5 transition hover:bg-white/15 hover:text-white"
-          >
-            Overview
-          </motion.a>
-          <motion.a
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
             href="#experience"
-            className="rounded-full px-3.5 py-1.5 transition hover:bg-white/15 hover:text-white"
+            className="rounded-full px-4 py-1.5 transition hover:bg-white/15 hover:text-white"
           >
             Experience
           </motion.a>
@@ -447,7 +440,7 @@ export default function App() {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             href="#education"
-            className="rounded-full px-3.5 py-1.5 transition hover:bg-white/15 hover:text-white"
+            className="rounded-full px-4 py-1.5 transition hover:bg-white/15 hover:text-white"
           >
             Education
           </motion.a>
@@ -455,29 +448,9 @@ export default function App() {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             href="#projects"
-            className="rounded-full px-3.5 py-1.5 transition hover:bg-white/15 hover:text-white"
+            className="rounded-full px-4 py-1.5 transition hover:bg-white/15 hover:text-white"
           >
             Projects
-          </motion.a>
-          <motion.a
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            href="#more"
-            className="rounded-full px-3.5 py-1.5 transition hover:bg-white/15 hover:text-white"
-          >
-            More
-          </motion.a>
-          <motion.a
-            whileHover={{ scale: 1.08 }}
-            whileTap={{ scale: 0.94 }}
-            href={profile.github}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="GitHub"
-            title="GitHub"
-            className="ml-1 flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-white/85 transition hover:bg-white/20 hover:text-white"
-          >
-            <GithubIcon className="h-5 w-5" />
           </motion.a>
         </nav>
       </motion.header>
@@ -492,11 +465,8 @@ export default function App() {
             initial="hidden"
             animate="visible"
             variants={fadeUp}
-            className="liquid-glass relative overflow-hidden rounded-[2rem] p-8 sm:p-12"
+            className="relative py-8 sm:py-12"
           >
-            {/* Subtle top specular highlight */}
-            <div className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-white/50 to-transparent" />
-
             <div className="mb-6 flex flex-wrap items-center gap-3">
               <span className="liquid-glass-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-medium text-sky-200">
                 <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.9)]" />
@@ -508,30 +478,21 @@ export default function App() {
               </span>
             </div>
 
-            <h1 className="max-w-3xl text-4xl font-semibold tracking-tight text-white sm:text-6xl">
+            <h1 className="max-w-3xl text-5xl font-semibold tracking-tight text-white sm:text-7xl">
               Hey, I&apos;m{' '}
               <span className="animate-gradient-text bg-gradient-to-r from-white via-sky-300 via-cyan-200 to-indigo-300 bg-clip-text text-transparent">
                 {profile.name}
               </span>
               .
             </h1>
-            <p className="mt-3 text-xl font-medium text-white/80 sm:text-2xl">
-              {profile.role} — {profile.headline}
+            <p className="mt-4 text-xl font-medium text-white/85 sm:text-2xl">
+              {profile.headline}
             </p>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/65">
               {profile.subheadline}
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <motion.a
-                whileHover={{ scale: 1.04 }}
-                whileTap={{ scale: 0.96 }}
-                href="#projects"
-                className="liquid-glass-pill inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-white transition hover:bg-white/20"
-              >
-                <Sparkles className="h-4 w-4 text-sky-300" />
-                Explore Projects
-              </motion.a>
               <div className="flex items-center gap-2.5">
                 <motion.a
                   whileHover={{ scale: 1.08 }}

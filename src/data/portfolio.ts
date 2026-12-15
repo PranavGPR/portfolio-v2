@@ -24,10 +24,10 @@ export interface ProjectItem {
 
 export const profile = {
   name: 'Pranav G',
-  role: 'Full Stack Engineer @ Zoho',
+  role: 'Member Technical Staff @ Zoho',
   headline: 'Distributed Systems · Event-Driven Architecture · AI Integrations',
   subheadline:
-    'Software Developer at Zoho with over four years of experience building scalable, high-performance solutions for enterprise SaaS applications—focusing on Zoho CRM backend systems, Apache Kafka workflows, high-scale integrations, and AI-powered features.',
+    'Over four years of experience building scalable backend systems, Apache Kafka workflows, high-scale integrations, and AI-powered enterprise SaaS features.',
   location: 'Chennai, India',
   email: 'pranav.gnanasekar23@gmail.com',
   github: 'https://github.com/PranavGPR',
