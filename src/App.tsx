@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import {
+  AnimatePresence,
   motion,
   useMotionTemplate,
   useMotionValue,
@@ -8,6 +9,7 @@ import {
   useSpring,
   type MotionValue,
 } from 'framer-motion';
+import Loader from './components/Loader';
 import {
   ArrowUpRight,
   ChevronDown,
@@ -41,6 +43,26 @@ function LinkedinIcon({ className = 'h-4 w-4' }: { className?: string }) {
     <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
       <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
     </svg>
+  );
+}
+
+function SectionScrollDown({ href, label }: { href: string; label: string }) {
+  return (
+    <motion.a
+      href={href}
+      aria-label={label}
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 1 }}
+      viewport={{ once: true }}
+      animate={{ y: [0, 6, 0] }}
+      transition={{
+        opacity: { duration: 0.4 },
+        y: { duration: 2, repeat: Infinity, ease: 'easeInOut' },
+      }}
+      className="mx-auto mt-10 flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-white/50 transition hover:border-white/25 hover:text-white"
+    >
+      <ChevronDown className="h-5 w-5" />
+    </motion.a>
   );
 }
 
@@ -190,6 +212,13 @@ const AMBIENT_PARTICLES = [
 ];
 
 export default function App() {
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setLoading(false), 1850);
+    return () => clearTimeout(timer);
+  }, []);
+
   const timelineRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: timelineRef,
@@ -219,6 +248,8 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen overflow-x-hidden text-white">
+      <AnimatePresence>{loading && <Loader />}</AnimatePresence>
+
       {/* Lively Ambient Liquid Background */}
       <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
         {/* Subtle radial-masked dot grid */}
@@ -540,20 +571,7 @@ export default function App() {
             </div>
           </motion.div>
 
-          {/* Subtle scroll-down indicator */}
-          <motion.a
-            href="#experience"
-            aria-label="Scroll to Experience"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1, y: [0, 6, 0] }}
-            transition={{
-              opacity: { delay: 0.6, duration: 0.5 },
-              y: { duration: 2, repeat: Infinity, ease: 'easeInOut' },
-            }}
-            className="mx-auto mt-10 flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-white/50 transition hover:border-white/25 hover:text-white"
-          >
-            <ChevronDown className="h-5 w-5" />
-          </motion.a>
+          <SectionScrollDown href="#experience" label="Scroll to Experience" />
         </section>
 
         {/* Experience Section (Alternating Vertical Timeline) */}
@@ -601,6 +619,8 @@ export default function App() {
               ))}
             </div>
           </div>
+
+          <SectionScrollDown href="#education" label="Scroll to Education" />
         </section>
 
         {/* Education & Core Expertise Section */}
@@ -652,20 +672,7 @@ export default function App() {
             </div>
           </motion.div>
 
-          {/* Subtle scroll-down indicator */}
-          <motion.a
-            href="#experience"
-            aria-label="Scroll to Experience"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1, y: [0, 6, 0] }}
-            transition={{
-              opacity: { delay: 0.6, duration: 0.5 },
-              y: { duration: 2, repeat: Infinity, ease: 'easeInOut' },
-            }}
-            className="mx-auto mt-10 flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-white/50 transition hover:border-white/25 hover:text-white"
-          >
-            <ChevronDown className="h-5 w-5" />
-          </motion.a>
+          <SectionScrollDown href="#projects" label="Scroll to Featured Projects" />
         </section>
 
         {/* Featured Projects */}
@@ -745,6 +752,8 @@ export default function App() {
               </motion.article>
             ))}
           </div>
+
+          <SectionScrollDown href="#more" label="Scroll to More Projects" />
         </section>
 
         {/* Other Projects */}
