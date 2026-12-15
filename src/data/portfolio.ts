@@ -1,0 +1,204 @@
+export interface ExperienceItem {
+  designation: string;
+  company: string;
+  period: string;
+  location?: string;
+  description?: string;
+  link: string;
+  skills?: string[];
+}
+
+export interface EducationItem {
+  title: string;
+  description: string;
+}
+
+export interface ProjectItem {
+  title: string;
+  type: string;
+  stack: string[];
+  link: string;
+  repo?: string;
+  description: string;
+}
+
+export const profile = {
+  name: 'Pranav G',
+  role: 'Full Stack Engineer @ Zoho',
+  headline: 'Distributed Systems · Event-Driven Architecture · AI Integrations',
+  subheadline:
+    'Software Developer at Zoho with over four years of experience building scalable, high-performance solutions for enterprise SaaS applications—focusing on Zoho CRM backend systems, Apache Kafka workflows, high-scale integrations, and AI-powered features.',
+  location: 'Chennai, India',
+  email: 'pranav.gnanasekar23@gmail.com',
+  github: 'https://github.com/PranavGPR',
+  linkedin: 'https://www.linkedin.com/in/pranavgpr/',
+  website: 'https://realgpr.vercel.app/',
+};
+
+export const coreExpertise: string[] = [
+  'Distributed Systems',
+  'Event-Driven Architecture',
+  'Apache Kafka',
+  'AI-Powered SaaS Features',
+  'High-Scale Integrations',
+  'Core Java & Spring Boot',
+  'TypeScript & JavaScript',
+  'React.js & Next.js',
+  'Node.js & Express',
+  'PostgreSQL & MySQL',
+  'MongoDB & GraphQL',
+  'Figma & UI Design',
+];
+
+export const experience: ExperienceItem[] = [
+  {
+    designation: 'Member Technical Staff',
+    company: 'Zoho Corporation',
+    period: 'May 2022 — Present',
+    location: 'Chennai · Hybrid',
+    description:
+      'Building scalable, high-performance backend and full-stack solutions for Zoho CRM. Designing event-driven workflows with Apache Kafka, queue-based consumer architectures, high-scale product integrations, and AI-powered CRM features.',
+    link: 'https://www.zoho.com',
+    skills: ['Java', 'TypeScript', 'PostgreSQL', 'MySQL', 'Apache Kafka', 'Distributed Systems'],
+  },
+  {
+    designation: 'Project Trainee (Intern)',
+    company: 'Zoho Corporation',
+    period: 'Mar 2022 — May 2022',
+    location: 'Chennai, India',
+    link: 'https://www.zoho.com',
+  },
+  {
+    designation: 'Full Stack Engineer (Intern)',
+    company: 'TealVue Software Solutions',
+    period: 'Jan 2022 — Feb 2022',
+    location: 'Remote',
+    description:
+      'Solved complex problems on trend-based representation of rapidly changing data. Co-led the frontend development team and built graphical data visualizations.',
+    link: 'https://www.linkedin.com/company/75623224/',
+    skills: ['React.js', 'Next.js', 'Redux.js', 'TypeScript', 'Node.js', 'MongoDB'],
+  },
+  {
+    designation: 'Frontend Web Developer (Intern)',
+    company: 'App Town Technologies',
+    period: 'Jan 2021 — Feb 2021',
+    location: 'Madurai, India',
+    description:
+      'Built the admin panel and client-facing webpages for an event management web application. Designed UI in Figma and guided both development and product decisions.',
+    link: 'https://apptown.in/',
+    skills: ['React.js', 'Next.js', 'TypeScript', 'Figma'],
+  },
+];
+
+export const education: EducationItem[] = [
+  {
+    title: 'University College of Engineering, Trichy',
+    description: 'B.E. Computer Science (2018 – 2022)',
+  },
+  {
+    title: 'Thiagarajar Model Higher Secondary School',
+    description: 'Higher Secondary Schooling (2018) — Madurai',
+  },
+  {
+    title: 'Tagore Vidyalayam Matriculation Higher Secondary School',
+    description: 'Primary & Secondary Schooling (2016) — Madurai',
+  },
+];
+
+export const featuredProjects: ProjectItem[] = [
+  {
+    type: 'Featured Project',
+    title: 'Bonafide Generator',
+    stack: ['ReactJS', 'Styled Components', '@react-pdf/renderer'],
+    link: 'https://bonafide-generator.netlify.app/',
+    repo: 'https://github.com/sank2000/bonafide-generator',
+    description:
+      'A MERN Stack application for a student to obtain an online bonafide certificate.',
+  },
+  {
+    type: 'Featured Project',
+    title: 'Savory API — Food Ordering API',
+    stack: ['Node.js', 'Express', 'MySQL', 'Swagger'],
+    link: 'https://savory-api.herokuapp.com/',
+    repo: 'https://github.com/PranavGPR/savory-api',
+    description:
+      'The REST API backend for Savory, a food ordering app API, built on Node.js and Express with MySQL and Swagger UI documentation.',
+  },
+  {
+    type: 'Featured Project',
+    title: 'Infinite Loop Club Website',
+    stack: ['ReactJS', 'Styled Components'],
+    link: 'https://infinite-loop-club.netlify.app/',
+    repo: 'https://github.com/Infinite-Loop-Club/club-site',
+    description:
+      'The official site of Infinite Loop Club of Anna University, Trichy.',
+  },
+  {
+    type: 'Featured Project',
+    title: 'FullyCart',
+    stack: ['ReactJS', 'Redux', 'Node.js', 'Express', 'MongoDB'],
+    link: 'https://fullycart.herokuapp.com/',
+    repo: 'https://github.com/PranavGPR/FullyCart',
+    description:
+      'An E-Commerce clothes shopping site built on ReactJS and Redux for Frontend, Express for Server and MongoDB for Database.',
+  },
+  {
+    type: 'Collaborated Project',
+    title: '7Days - 50Projects',
+    stack: ['NextJS', 'ReactJS', 'Styled Components', 'TypeScript'],
+    link: 'https://7days50projects.vercel.app/',
+    repo: 'https://github.com/benxene/7days-50projects',
+    description:
+      'A derivative of 50days50projects built with Next.js, Styled Components, and TypeScript.',
+  },
+];
+
+export const otherProjects: ProjectItem[] = [
+  {
+    title: 'Bonafide Generator API',
+    type: 'Featured Project',
+    stack: ['NodeJS', 'Express', 'Mongoose', 'MongoDB'],
+    repo: 'https://github.com/PranavGPR/bonafide-gen-api',
+    link: 'https://bonafide-generator.netlify.app',
+    description: 'The API for Bonafide Generator.',
+  },
+  {
+    title: 'Nviktous',
+    type: 'Contributed Project',
+    stack: ['ReactJS', 'Sass', 'MaterialUI'],
+    link: 'https://nviktous.herokuapp.com/',
+    description: 'An E-Commerce shopping site built with my colleagues.',
+  },
+  {
+    title: 'Infinite Loop Club API',
+    type: 'Contributed Project',
+    stack: ['NodeJS', 'Express', 'Mongoose', 'MongoDB'],
+    repo: 'https://github.com/Infinite-Loop-Club/club-site-api',
+    link: 'https://infinite-loop-club.netlify.app/',
+    description: 'The Official API for Infinite Loop Club website.',
+  },
+  {
+    title: 'AUBIT - Unofficial Site',
+    type: 'Contributed Project',
+    stack: ['ReactJS', 'Sass'],
+    link: 'https://aubit.netlify.app',
+    description:
+      'The unofficial website of University College of Engineering, BIT Campus, Tiruchirappalli.',
+  },
+  {
+    title: 'class-scheduler',
+    type: 'Featured Project',
+    stack: ['TypeScript', 'JavaScript'],
+    repo: 'https://github.com/benxene/class-scheduler',
+    link: 'https://www.npmjs.com/package/class-scheduler',
+    description: 'A zero dependency class time-table manager.',
+  },
+  {
+    title: "Rahul's Dairy Farm",
+    type: 'Featured Project',
+    stack: ['HTML', 'CSS'],
+    repo: 'https://github.com/PranavGPR/Dairy-Farm-Project',
+    link: 'https://rahuldairyfarm.netlify.app/',
+    description: "A Landing Site designed and developed for Rahul's Dairy Farm.",
+  },
+];
