@@ -33,6 +33,7 @@ import { SocialLinks } from './components/SocialLinks';
 import { TimelineItem } from './components/TimelineItem';
 import { ProjectCard } from './components/ProjectCard';
 import { SkillIcon } from './components/SkillIcon';
+import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import {
   about,
@@ -399,6 +400,8 @@ export default function App() {
             ))}
           </div>
         </section>
+
+        <ContactSection />
 
         <Footer />
       </motion.main>

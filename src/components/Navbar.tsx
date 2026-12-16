@@ -9,6 +9,7 @@ const NAV_ITEMS = [
   { href: '#expertise', label: 'Expertise' },
   { href: '#education', label: 'Education' },
   { href: '#projects', label: 'Projects' },
+  { href: '#contact', label: 'Contact' },
 ];
 
 const TRACKED_SECTIONS = [
@@ -18,6 +19,7 @@ const TRACKED_SECTIONS = [
   { id: 'education', nav: '#education' },
   { id: 'projects', nav: '#projects' },
   { id: 'more', nav: '#projects' },
+  { id: 'contact', nav: '#contact' },
 ];
 
 interface NavbarProps {
@@ -104,7 +106,7 @@ export function Navbar({ ready = true, theme, onToggleTheme }: NavbarProps) {
               }}
               onMouseEnter={() => setHoveredNav(item.href)}
               whileTap={{ scale: 0.95 }}
-              className={`relative z-10 cursor-pointer rounded-full px-2 py-1.5 transition-colors duration-200 hover:text-slate-950 dark:hover:text-white sm:px-3.5 ${
+              className={`relative z-10 cursor-pointer rounded-full px-1.5 py-1.5 transition-colors duration-200 hover:text-slate-950 dark:hover:text-white sm:px-3 ${
                 isHighlighted ? 'text-slate-950 dark:text-white' : ''
               }`}
             >
