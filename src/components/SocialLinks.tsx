@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Check, Mail } from 'lucide-react';
+import { FaInstagram, FaTelegramPlane } from 'react-icons/fa';
+import { FaXTwitter } from 'react-icons/fa6';
 import { GithubIcon, LinkedinIcon } from './Icons';
 import { profile } from '../data/portfolio';
 
@@ -8,9 +10,10 @@ interface SocialLinksProps {
   variant?: 'hero' | 'footer';
 }
 
-/** Reusable social icon buttons with one-click copy-email feedback. */
+/** Reusable social icon buttons with Liquid Glass hover labels and one-click copy-email. */
 export function SocialLinks({ variant = 'hero' }: SocialLinksProps) {
   const [copied, setCopied] = useState(false);
+  const [hovered, setHovered] = useState<string | null>(null);
 
   const isHero = variant === 'hero';
   const btnClass = isHero
@@ -28,42 +31,66 @@ export function SocialLinks({ variant = 'hero' }: SocialLinksProps) {
     }
   };
 
+  const links = [
+    { href: profile.github, label: 'GitHub', icon: <GithubIcon className={iconClass} /> },
+    { href: profile.linkedin, label: 'LinkedIn', icon: <LinkedinIcon className={iconClass} /> },
+    { href: profile.twitter, label: 'X (Twitter)', icon: <FaXTwitter className={iconClass} /> },
+    { href: profile.instagram, label: 'Instagram', icon: <FaInstagram className={iconClass} /> },
+    { href: profile.telegram, label: 'Telegram', icon: <FaTelegramPlane className={iconClass} /> },
+  ];
+
   return (
-    <div className="flex items-center gap-2.5">
-      <motion.a
-        whileHover={{ scale: 1.08 }}
-        whileTap={{ scale: 0.94 }}
-        href={profile.github}
-        target="_blank"
-        rel="noreferrer"
-        aria-label="GitHub"
-        title="GitHub"
-        className={btnClass}
-      >
-        <GithubIcon className={iconClass} />
-      </motion.a>
+    <div
+      className={`flex items-center ${
+        isHero ? 'flex-wrap gap-2' : 'flex-nowrap gap-1 sm:gap-1.5'
+      }`}
+    >
+      {links.map((item) => (
+        <div
+          key={item.label}
+          className="relative"
+          onMouseEnter={() => setHovered(item.label)}
+          onMouseLeave={() => setHovered(null)}
+        >
+          <motion.a
+            whileHover={{ scale: 1.08 }}
+            whileTap={{ scale: 0.94 }}
+            href={item.href}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={item.label}
+            className={btnClass}
+          >
+            {item.icon}
+          </motion.a>
 
-      <motion.a
-        whileHover={{ scale: 1.08 }}
-        whileTap={{ scale: 0.94 }}
-        href={profile.linkedin}
-        target="_blank"
-        rel="noreferrer"
-        aria-label="LinkedIn"
-        title="LinkedIn"
-        className={btnClass}
-      >
-        <LinkedinIcon className={iconClass} />
-      </motion.a>
+          <AnimatePresence>
+            {hovered === item.label && (
+              <motion.span
+                initial={{ opacity: 0, y: 6, scale: 0.92 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 4, scale: 0.92 }}
+                transition={{ duration: 0.16 }}
+                className="liquid-glass-pill pointer-events-none absolute -top-9 left-1/2 z-30 -translate-x-1/2 rounded-full px-2.5 py-1 text-[11px] font-medium whitespace-nowrap text-white shadow-lg"
+              >
+                {item.label}
+              </motion.span>
+            )}
+          </AnimatePresence>
+        </div>
+      ))}
 
-      <div className="relative">
+      <div
+        className="relative"
+        onMouseEnter={() => setHovered('Email')}
+        onMouseLeave={() => setHovered(null)}
+      >
         <motion.button
           type="button"
           onClick={handleCopyEmail}
           whileHover={{ scale: 1.08 }}
           whileTap={{ scale: 0.94 }}
           aria-label="Copy Email Address"
-          title={`Copy ${profile.email}`}
           className={`${btnClass} cursor-pointer`}
         >
           {copied ? (
@@ -74,15 +101,17 @@ export function SocialLinks({ variant = 'hero' }: SocialLinksProps) {
         </motion.button>
 
         <AnimatePresence>
-          {copied && (
+          {(copied || hovered === 'Email') && (
             <motion.span
               initial={{ opacity: 0, y: 6, scale: 0.92 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 4, scale: 0.92 }}
-              transition={{ duration: 0.2 }}
-              className="liquid-glass-pill pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 rounded-full border-emerald-400/30 px-2.5 py-1 text-[11px] font-medium whitespace-nowrap text-emerald-200 shadow-lg"
+              transition={{ duration: 0.16 }}
+              className={`liquid-glass-pill pointer-events-none absolute -top-9 left-1/2 z-30 -translate-x-1/2 rounded-full px-2.5 py-1 text-[11px] font-medium whitespace-nowrap shadow-lg ${
+                copied ? 'border-emerald-400/30 text-emerald-200' : 'text-white'
+              }`}
             >
-              Email copied!
+              {copied ? 'Email copied!' : 'Email'}
             </motion.span>
           )}
         </AnimatePresence>

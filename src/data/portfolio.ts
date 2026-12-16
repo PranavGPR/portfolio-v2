@@ -38,6 +38,9 @@ export const profile = {
   email: 'pranav.gnanasekar23@gmail.com',
   github: 'https://github.com/PranavGPR',
   linkedin: 'https://www.linkedin.com/in/pranavgpr/',
+  twitter: 'https://x.com/PranavG95593451',
+  instagram: 'https://www.instagram.com/i_m_mystrix/',
+  telegram: 'https://t.me/GPR',
   resume: 'https://drive.google.com/file/d/1t5eq798tXWKJacddPnFXsRkPLq4OePOo/view',
   website: 'https://realgpr.vercel.app/',
 };
