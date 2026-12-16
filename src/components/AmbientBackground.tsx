@@ -59,10 +59,10 @@ export function AmbientBackground() {
     <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
       {/* Radial-masked dot grid */}
       <div
-        className="absolute inset-0 opacity-[0.12]"
+        className="absolute inset-0 opacity-[0.22] dark:opacity-[0.12]"
         style={{
           backgroundImage:
-            'radial-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 1px)',
+            'radial-gradient(rgba(100, 116, 139, 0.35) 1px, transparent 1px)',
           backgroundSize: '28px 28px',
           maskImage:
             'radial-gradient(ellipse 80% 70% at 50% 50%, black 35%, transparent 100%)',

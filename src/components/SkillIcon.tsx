@@ -43,5 +43,5 @@ const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
 export function SkillIcon({ name }: { name: string }) {
   const Icon = ICON_MAP[name];
   if (!Icon) return null;
-  return <Icon className="h-3.5 w-3.5 shrink-0 text-sky-300" />;
+  return <Icon className="h-3.5 w-3.5 shrink-0 text-sky-600 dark:text-sky-300" />;
 }

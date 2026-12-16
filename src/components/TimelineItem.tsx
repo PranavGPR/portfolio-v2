@@ -64,7 +64,7 @@ export function TimelineItem({
               }
         }
         transition={{ duration: 0.35 }}
-        className="absolute top-0 left-0 z-10 h-3 w-3 -translate-x-1/2 rounded-full ring-4 ring-[#06070a] md:left-1/2"
+        className="absolute top-0 left-0 z-10 h-3 w-3 -translate-x-1/2 rounded-full ring-4 ring-[#eef3fa] dark:ring-[#06070a] md:left-1/2"
       />
 
       <motion.div
@@ -90,20 +90,22 @@ export function TimelineItem({
               isLeft ? 'md:flex-row-reverse' : ''
             }`}
           >
-            <span className="text-sm font-medium text-sky-300">{item.period}</span>
+            <span className="text-sm font-medium text-sky-600 dark:text-sky-300">
+              {item.period}
+            </span>
             {item.company.includes('Zoho') && (
               <ZohoLogo className="h-7 w-auto shrink-0" />
             )}
           </div>
-          <h3 className="mt-1.5 text-xl font-semibold tracking-normal text-white">
+          <h3 className="mt-1.5 text-xl font-semibold tracking-normal text-slate-900 dark:text-white">
             {item.designation}
           </h3>
-          <p className="text-sm text-white/60">
+          <p className="text-sm text-slate-500 dark:text-white/60">
             {item.company}
             {item.location ? ` · ${item.location}` : ''}
           </p>
           {item.description && (
-            <p className="mt-3.5 text-sm leading-relaxed text-white/65">
+            <p className="mt-3.5 text-sm leading-relaxed text-slate-600 dark:text-white/65">
               {item.description}
             </p>
           )}
@@ -116,7 +118,7 @@ export function TimelineItem({
               {item.skills.map((skill) => (
                 <span
                   key={skill}
-                  className="rounded-full border border-white/10 bg-white/[0.06] px-3 py-1 text-xs text-white/80"
+                  className="rounded-full border border-slate-900/10 bg-slate-900/[0.04] px-3 py-1 text-xs text-slate-700 dark:border-white/10 dark:bg-white/[0.06] dark:text-white/80"
                 >
                   {skill}
                 </span>

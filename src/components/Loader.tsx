@@ -25,7 +25,7 @@ export default function Loader() {
       initial={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-[#06070a]"
+      className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-[#eef3fa] dark:bg-[#06070a]"
     >
       {/* Full-viewport expanding light bloom emerging from the monogram */}
       <motion.div

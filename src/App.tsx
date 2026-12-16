@@ -46,8 +46,28 @@ import {
 
 export default function App() {
   const [loading, setLoading] = useState(true);
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    if (typeof window === 'undefined') return 'dark';
+    const saved = localStorage.getItem('theme');
+    if (saved === 'light' || saved === 'dark') return saved;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches
+      ? 'dark'
+      : 'light';
+  });
 
   useEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+    localStorage.setItem('theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
+
+  useEffect(() => {
+    if (window.location.pathname !== '/' || window.location.hash) {
+      window.history.replaceState(null, '', '/');
+    }
     window.scrollTo(0, 0);
     document.body.style.overflow = 'hidden';
     const timer = setTimeout(() => {
@@ -73,11 +93,11 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen overflow-x-hidden text-white">
+      <div className="relative min-h-screen overflow-x-hidden text-slate-900 dark:text-white">
       <AnimatePresence>{loading && <Loader />}</AnimatePresence>
 
       <AmbientBackground />
-      <Navbar ready={!loading} />
+      <Navbar ready={!loading} theme={theme} onToggleTheme={toggleTheme} />
 
       <motion.main
         initial={{ opacity: 0 }}
@@ -97,27 +117,27 @@ export default function App() {
             className="relative py-8 sm:py-12"
           >
             <div className="mb-6 flex flex-wrap items-center gap-3">
-              <span className="liquid-glass-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-medium text-sky-200">
-                <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.9)]" />
+              <span className="liquid-glass-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-medium text-sky-700 dark:text-sky-200">
+                <span className="h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.75)] dark:bg-emerald-400 dark:shadow-[0_0_10px_rgba(52,211,153,0.9)]" />
                 {profile.role}
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-white/70">
-                <MapPin className="h-3.5 w-3.5 text-white/60" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-900/10 bg-white/60 px-3 py-1 text-xs text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-white/70">
+                <MapPin className="h-3.5 w-3.5 text-slate-500 dark:text-white/60" />
                 {profile.location}
               </span>
             </div>
 
-            <h1 className="max-w-3xl text-5xl font-semibold tracking-normal text-white sm:text-7xl">
+            <h1 className="max-w-3xl text-5xl font-semibold tracking-normal text-slate-900 dark:text-white sm:text-7xl">
               Hey, I&apos;m{' '}
-              <span className="animate-gradient-text bg-gradient-to-r from-white via-sky-300 via-cyan-200 to-indigo-300 bg-clip-text text-transparent">
+              <span className="animate-gradient-text bg-gradient-to-r from-slate-900 via-sky-600 via-cyan-600 to-indigo-600 bg-clip-text text-transparent dark:from-white dark:via-sky-300 dark:via-cyan-200 dark:to-indigo-300">
                 {profile.name}
               </span>
               .
             </h1>
-            <p className="mt-4 text-xl font-medium text-white/85 sm:text-2xl">
+            <p className="mt-4 text-xl font-medium text-slate-800 dark:text-white/85 sm:text-2xl">
               {profile.headline}
             </p>
-            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/70 sm:text-base">
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-white/70 sm:text-base">
               {profile.subheadline}
             </p>
 
@@ -129,14 +149,14 @@ export default function App() {
                 href={profile.resume}
                 target="_blank"
                 rel="noreferrer"
-                className="group relative inline-flex items-center justify-center overflow-hidden rounded-2xl p-[1.5px] shadow-[0_0_24px_rgba(56,189,248,0.22)] hover:shadow-[0_0_32px_rgba(56,189,248,0.45)]"
+                className="group relative inline-flex items-center justify-center overflow-hidden rounded-2xl p-[1.5px] shadow-[0_0_24px_rgba(14,165,233,0.18)] hover:shadow-[0_0_32px_rgba(14,165,233,0.35)] dark:shadow-[0_0_24px_rgba(56,189,248,0.22)] dark:hover:shadow-[0_0_32px_rgba(56,189,248,0.45)]"
               >
-                <span className="pointer-events-none absolute inset-[-150%] animate-[spin_5s_linear_infinite] bg-[conic-gradient(from_0deg,transparent_0_240deg,#38bdf8_280deg,#e0f2fe_320deg,#818cf8_360deg)] opacity-75 transition-opacity duration-300 group-hover:opacity-100" />
-                <span className="relative flex items-center gap-2.5 overflow-hidden rounded-[14.5px] bg-[#0b111e]/90 px-5 py-2.5 text-sm font-medium text-white backdrop-blur-xl transition-colors duration-300 group-hover:bg-[#0f192c]/90">
-                  <span className="pointer-events-none absolute inset-y-0 left-0 w-10 -translate-x-16 skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-500 ease-out group-hover:translate-x-40" />
-                  <FileText className="relative h-4 w-4 text-sky-300 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110" />
+                <span className="pointer-events-none absolute inset-[-150%] animate-[spin_5s_linear_infinite] bg-[conic-gradient(from_0deg,transparent_0_240deg,#0284c7_280deg,#bae6fd_320deg,#6366f1_360deg)] opacity-75 transition-opacity duration-300 group-hover:opacity-100 dark:bg-[conic-gradient(from_0deg,transparent_0_240deg,#38bdf8_280deg,#e0f2fe_320deg,#818cf8_360deg)]" />
+                <span className="relative flex items-center gap-2.5 overflow-hidden rounded-[14.5px] bg-white/85 px-5 py-2.5 text-sm font-medium text-slate-900 backdrop-blur-xl transition-colors duration-300 group-hover:bg-white dark:bg-[#0b111e]/90 dark:text-white dark:group-hover:bg-[#0f192c]/90">
+                  <span className="pointer-events-none absolute inset-y-0 left-0 w-10 -translate-x-16 skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/60 to-transparent transition-transform duration-500 ease-out group-hover:translate-x-40 dark:via-white/30" />
+                  <FileText className="relative h-4 w-4 text-sky-600 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110 dark:text-sky-300" />
                   <span className="relative">Resume</span>
-                  <ArrowUpRight className="relative h-3.5 w-3.5 text-sky-200/80 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
+                  <ArrowUpRight className="relative h-3.5 w-3.5 text-sky-600/80 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-slate-950 dark:text-sky-200/80 dark:group-hover:text-white" />
                 </span>
               </motion.a>
 
@@ -164,7 +184,7 @@ export default function App() {
           >
             <div className="liquid-glass liquid-glass-interactive relative flex flex-col justify-between rounded-3xl px-7 pt-[90px] pb-7 sm:px-8 sm:pt-[98px] sm:pb-8 lg:col-span-8">
               {/* Circular portrait centered on the top border */}
-              <div className="absolute -top-[72px] left-1/2 h-36 w-36 -translate-x-1/2 overflow-hidden rounded-full border border-white/25 bg-[#090d16]/90 p-1.5 shadow-[0_0_32px_rgba(56,189,248,0.28)] backdrop-blur-xl sm:-top-20 sm:h-40 sm:w-40">
+              <div className="absolute -top-[72px] left-1/2 h-36 w-36 -translate-x-1/2 overflow-hidden rounded-full border border-slate-900/15 bg-white/85 p-1.5 shadow-[0_0_32px_rgba(14,165,233,0.22)] backdrop-blur-xl dark:border-white/25 dark:bg-[#090d16]/90 dark:shadow-[0_0_32px_rgba(56,189,248,0.28)] sm:-top-20 sm:h-40 sm:w-40">
                 <img
                   src="/me.jpg"
                   alt={profile.name}
@@ -172,7 +192,7 @@ export default function App() {
                 />
               </div>
 
-              <div className="space-y-4 text-sm leading-relaxed tracking-[0.01em] text-white/75 sm:text-base">
+              <div className="space-y-4 text-sm leading-relaxed tracking-[0.01em] text-slate-600 dark:text-white/75 sm:text-base">
                 {about.paragraphs.map((paragraph, idx) => (
                   <p key={idx}>{paragraph}</p>
                 ))}
@@ -190,13 +210,13 @@ export default function App() {
                   variants={fadeUpVariants}
                   className="liquid-glass liquid-glass-interactive flex flex-1 flex-col justify-center rounded-3xl px-5 py-4"
                 >
-                  <span className="text-[11px] font-semibold tracking-wider text-sky-300 uppercase">
+                  <span className="text-[11px] font-semibold tracking-wider text-sky-600 uppercase dark:text-sky-300">
                     {item.label}
                   </span>
-                  <h3 className="mt-0.5 text-xl font-semibold tracking-normal text-white">
+                  <h3 className="mt-0.5 text-xl font-semibold tracking-normal text-slate-900 dark:text-white">
                     {item.value}
                   </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-white/65">
+                  <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-white/65">
                     {item.detail}
                   </p>
                 </motion.div>
@@ -216,7 +236,7 @@ export default function App() {
           />
 
           <div ref={timelineRef} className="relative">
-            <div className="absolute top-0 bottom-0 left-0 w-0.5 bg-white/10 md:left-1/2 md:-translate-x-1/2" />
+            <div className="absolute top-0 bottom-0 left-0 w-0.5 bg-slate-900/10 dark:bg-white/10 md:left-1/2 md:-translate-x-1/2" />
             <motion.div
               style={{ scaleY, transformOrigin: 'top' }}
               className="absolute top-0 bottom-0 left-0 w-0.5 bg-gradient-to-b from-sky-400 via-cyan-300 to-indigo-400 shadow-[0_0_24px_rgba(56,189,248,0.85)] md:left-1/2 md:-translate-x-1/2"
@@ -266,10 +286,10 @@ export default function App() {
                   className="liquid-glass liquid-glass-interactive rounded-3xl p-6 sm:p-7"
                 >
                   <div className="mb-5 flex items-center gap-3">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-400/15 text-sky-300 ring-1 ring-white/15">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-500/15 text-sky-600 ring-1 ring-slate-900/10 dark:bg-sky-400/15 dark:text-sky-300 dark:ring-white/15">
                       <GroupIcon className="h-4 w-4" />
                     </div>
-                    <h3 className="text-base font-semibold tracking-normal text-white">
+                    <h3 className="text-base font-semibold tracking-normal text-slate-900 dark:text-white">
                       {group.category}
                     </h3>
                   </div>
@@ -277,7 +297,7 @@ export default function App() {
                     {group.skills.map((skill) => (
                       <span
                         key={skill}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.06] px-3 py-1.5 text-xs text-white/85"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-slate-900/10 bg-slate-900/[0.04] px-3 py-1.5 text-xs text-slate-700 dark:border-white/10 dark:bg-white/[0.06] dark:text-white/85"
                       >
                         <SkillIcon name={skill} />
                         <span>{skill}</span>
@@ -311,14 +331,14 @@ export default function App() {
                 variants={fadeUpVariants}
                 className="liquid-glass liquid-glass-interactive flex flex-col rounded-3xl p-6 sm:p-7"
               >
-                <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-2xl bg-sky-400/15 text-sky-300 ring-1 ring-white/15">
+                <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-2xl bg-sky-500/15 text-sky-600 ring-1 ring-slate-900/10 dark:bg-sky-400/15 dark:text-sky-300 dark:ring-white/15">
                   <GraduationCap className="h-5 w-5" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-semibold tracking-normal text-white">
+                  <h3 className="text-lg font-semibold tracking-normal text-slate-900 dark:text-white">
                     {edu.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-white/70">
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-white/70">
                     {edu.description}
                   </p>
                 </div>

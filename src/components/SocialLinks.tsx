@@ -17,8 +17,8 @@ export function SocialLinks({ variant = 'hero' }: SocialLinksProps) {
 
   const isHero = variant === 'hero';
   const btnClass = isHero
-    ? 'flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white/80 transition hover:border-white/30 hover:bg-white/15 hover:text-white'
-    : 'flex h-9 w-9 items-center justify-center rounded-full text-white/70 transition hover:bg-white/10 hover:text-white';
+    ? 'flex h-10 w-10 items-center justify-center rounded-full border border-slate-900/10 bg-white/70 text-slate-700 shadow-sm transition hover:border-slate-900/25 hover:bg-white hover:text-slate-950 dark:border-white/15 dark:bg-white/5 dark:text-white/80 dark:shadow-none dark:hover:border-white/30 dark:hover:bg-white/15 dark:hover:text-white'
+    : 'flex h-9 w-9 items-center justify-center rounded-full text-slate-600 transition hover:bg-slate-900/10 hover:text-slate-950 dark:text-white/70 dark:hover:bg-white/10 dark:hover:text-white';
   const iconClass = isHero ? 'h-5 w-5' : 'h-[18px] w-[18px]';
 
   const handleCopyEmail = async () => {
@@ -71,7 +71,7 @@ export function SocialLinks({ variant = 'hero' }: SocialLinksProps) {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 4, scale: 0.92 }}
                 transition={{ duration: 0.16 }}
-                className="liquid-glass-pill pointer-events-none absolute -top-9 left-1/2 z-30 -translate-x-1/2 rounded-full px-2.5 py-1 text-[11px] font-medium whitespace-nowrap text-white shadow-lg"
+                className="liquid-glass-pill pointer-events-none absolute -top-9 left-1/2 z-30 -translate-x-1/2 rounded-full px-2.5 py-1 text-[11px] font-medium whitespace-nowrap text-slate-900 shadow-lg dark:text-white"
               >
                 {item.label}
               </motion.span>
@@ -94,7 +94,7 @@ export function SocialLinks({ variant = 'hero' }: SocialLinksProps) {
           className={`${btnClass} cursor-pointer`}
         >
           {copied ? (
-            <Check className={`${iconClass} text-emerald-400`} />
+            <Check className={`${iconClass} text-emerald-500 dark:text-emerald-400`} />
           ) : (
             <Mail className={iconClass} />
           )}
@@ -108,7 +108,9 @@ export function SocialLinks({ variant = 'hero' }: SocialLinksProps) {
               exit={{ opacity: 0, y: 4, scale: 0.92 }}
               transition={{ duration: 0.16 }}
               className={`liquid-glass-pill pointer-events-none absolute -top-9 left-1/2 z-30 -translate-x-1/2 rounded-full px-2.5 py-1 text-[11px] font-medium whitespace-nowrap shadow-lg ${
-                copied ? 'border-emerald-400/30 text-emerald-200' : 'text-white'
+                copied
+                  ? 'border-emerald-500/40 text-emerald-700 dark:border-emerald-400/30 dark:text-emerald-200'
+                  : 'text-slate-900 dark:text-white'
               }`}
             >
               {copied ? 'Email copied!' : 'Email'}

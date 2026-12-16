@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
+import { Moon, Sun } from 'lucide-react';
 import { springTransition } from './SectionHeader';
 
 const NAV_ITEMS = [
@@ -19,8 +20,14 @@ const TRACKED_SECTIONS = [
   { id: 'more', nav: '#projects' },
 ];
 
-/** Floating Liquid Glass navigation dock with scroll-synced active pill & glossy hover. */
-export function Navbar({ ready = true }: { ready?: boolean }) {
+interface NavbarProps {
+  ready?: boolean;
+  theme: 'light' | 'dark';
+  onToggleTheme: () => void;
+}
+
+/** Floating Liquid Glass navigation dock with scroll-synced active pill & theme toggle. */
+export function Navbar({ ready = true, theme, onToggleTheme }: NavbarProps) {
   const [hoveredNav, setHoveredNav] = useState<string | null>(null);
   const [activeNav, setActiveNav] = useState<string | null>(null);
 
@@ -72,38 +79,62 @@ export function Navbar({ ready = true }: { ready?: boolean }) {
       <nav
         aria-label="Primary"
         onMouseLeave={() => setHoveredNav(null)}
-        className="liquid-glass-pill group relative flex max-w-[calc(100vw-1rem)] items-center gap-0.5 overflow-hidden rounded-full px-1.5 py-1.5 text-[11px] font-medium text-white/80 sm:gap-1 sm:px-2 sm:text-sm"
+        className="liquid-glass-pill group relative flex max-w-[calc(100vw-1rem)] items-center gap-0.5 overflow-hidden rounded-full px-1.5 py-1.5 text-[11px] font-medium text-slate-700 dark:text-white/80 sm:gap-1 sm:px-2 sm:text-sm"
       >
-        <span className="pointer-events-none absolute inset-y-0 left-0 w-16 -translate-x-24 skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[360px]" />
+        <span className="pointer-events-none absolute inset-y-0 left-0 w-16 -translate-x-24 skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[420px] dark:via-white/20" />
 
         {NAV_ITEMS.map((item) => {
           const isHighlighted = currentPill === item.href;
           return (
-            <motion.a
+            <motion.button
               key={item.href}
-              href={item.href}
-              onClick={(e) => {
-                e.preventDefault();
+              type="button"
+              onClick={() => {
                 const id = item.href.slice(1);
                 document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
               }}
               onMouseEnter={() => setHoveredNav(item.href)}
               whileTap={{ scale: 0.95 }}
-              className={`relative z-10 rounded-full px-2 py-1.5 transition-colors duration-200 hover:text-white sm:px-4 ${
-                isHighlighted ? 'text-white' : ''
+              className={`relative z-10 cursor-pointer rounded-full px-2 py-1.5 transition-colors duration-200 hover:text-slate-950 dark:hover:text-white sm:px-3.5 ${
+                isHighlighted ? 'text-slate-950 dark:text-white' : ''
               }`}
             >
               {isHighlighted && (
                 <motion.span
                   layoutId="nav-gloss-pill"
                   transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                  className="pointer-events-none absolute inset-0 -z-10 rounded-full border border-white/25 bg-gradient-to-b from-white/25 to-white/10 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.45),0_4px_16px_rgba(56,189,248,0.22)]"
+                  className="pointer-events-none absolute inset-0 -z-10 rounded-full border border-slate-900/10 bg-gradient-to-b from-white/95 to-white/75 shadow-[inset_0_1px_0_0_rgba(255,255,255,1),0_4px_14px_rgba(14,165,233,0.16)] dark:border-white/25 dark:from-white/25 dark:to-white/10 dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.45),0_4px_16px_rgba(56,189,248,0.22)]"
                 />
               )}
               {item.label}
-            </motion.a>
+            </motion.button>
           );
         })}
+
+        <span className="mx-0.5 h-4 w-px bg-slate-900/10 dark:bg-white/15" />
+
+        <motion.button
+          type="button"
+          onClick={onToggleTheme}
+          whileHover={{ scale: 1.08 }}
+          whileTap={{ scale: 0.92 }}
+          aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+          title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+          className="relative z-10 flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-slate-700 transition hover:bg-slate-900/10 hover:text-slate-950 dark:text-white/80 dark:hover:bg-white/15 dark:hover:text-white sm:h-8 sm:w-8"
+        >
+          <motion.span
+            key={theme}
+            initial={{ rotate: -45, scale: 0.7, opacity: 0 }}
+            animate={{ rotate: 0, scale: 1, opacity: 1 }}
+            transition={{ duration: 0.25 }}
+          >
+            {theme === 'dark' ? (
+              <Sun className="h-4 w-4 text-amber-300" />
+            ) : (
+              <Moon className="h-4 w-4 text-sky-600" />
+            )}
+          </motion.span>
+        </motion.button>
       </nav>
     </motion.header>
   );

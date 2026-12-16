@@ -34,18 +34,18 @@ export function SectionHeader({ icon: Icon, eyebrow, title, subtitle }: SectionH
       className="mb-10 max-w-2xl"
     >
       <div className="mb-3 flex items-center gap-2.5">
-        <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-sky-400/15 text-sky-300 ring-1 ring-white/15">
+        <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-sky-500/15 text-sky-600 ring-1 ring-slate-900/10 dark:bg-sky-400/15 dark:text-sky-300 dark:ring-white/15">
           <Icon className="h-4 w-4" />
         </div>
-        <span className="text-xs font-semibold tracking-widest text-sky-300 uppercase">
+        <span className="text-xs font-semibold tracking-widest text-sky-600 uppercase dark:text-sky-300">
           {eyebrow}
         </span>
       </div>
-      <h2 className="text-3xl font-semibold tracking-normal text-white sm:text-4xl">
+      <h2 className="text-3xl font-semibold tracking-normal text-slate-900 dark:text-white sm:text-4xl">
         {title}
       </h2>
       {subtitle && (
-        <p className="mt-3 text-sm leading-relaxed text-white/65 sm:text-base">
+        <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-white/65 sm:text-base">
           {subtitle}
         </p>
       )}

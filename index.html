@@ -4,6 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Pranav — Full Stack Developer</title>
+    <script>
+      (function () {
+        var saved = localStorage.getItem('theme');
+        var isDark = saved
+          ? saved === 'dark'
+          : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.toggle('dark', isDark);
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -11,7 +20,7 @@
       rel="stylesheet"
     />
   </head>
-  <body class="bg-[#06070a] text-white antialiased selection:bg-sky-400/30 selection:text-white">
+  <body class="antialiased selection:bg-sky-400/30">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
