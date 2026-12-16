@@ -176,9 +176,16 @@
   }
 }
 
-.animate-project-scroll {
-  animation: project-scroll 24s ease-in-out infinite;
-  will-change: transform;
+.project-preview-img {
+  animation: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .project-preview-img,
+  .group:focus-within .project-preview-img {
+    animation: project-scroll 18s ease-in-out infinite;
+    will-change: transform;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -186,7 +193,9 @@
     scroll-behavior: auto;
   }
 
-  .animate-project-scroll,
+  .project-preview-img,
+  .group:hover .project-preview-img,
+  .group:focus-within .project-preview-img,
   .animate-gradient-text {
     animation: none;
   }

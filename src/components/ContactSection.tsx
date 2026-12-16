@@ -22,6 +22,7 @@ export function ContactSection() {
   const [message, setMessage] = useState('');
   const [errors, setErrors] = useState<FormErrors>({});
   const [status, setStatus] = useState<SubmitStatus>('idle');
+  const [errorDetail, setErrorDetail] = useState<string>('');
   const nameRef = useRef<HTMLInputElement>(null);
   const emailRef = useRef<HTMLInputElement>(null);
   const messageRef = useRef<HTMLTextAreaElement>(null);
@@ -82,18 +83,25 @@ export function ContactSection() {
         method: 'POST',
         body: formData,
       });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      if (!res.ok) {
+        setErrorDetail(`Server responded (${res.status}).`);
+        setStatus('error');
+        return;
+      }
       const data = await res.json();
       if (data.success) {
         setStatus('sent');
+        setErrorDetail('');
         setName('');
         setEmail('');
         setMessage('');
         setTimeout(() => setStatus('idle'), 4000);
       } else {
+        setErrorDetail(data.message || 'Submission rejected.');
         setStatus('error');
       }
     } catch {
+      setErrorDetail(navigator.onLine ? 'Network error.' : 'You appear to be offline.');
       setStatus('error');
     }
   };
@@ -107,12 +115,7 @@ export function ContactSection() {
 
   return (
     <section id="contact" className="scroll-mt-24 py-16 sm:py-20">
-      <SectionHeader
-        icon={Mail}
-        eyebrow="Get In Touch"
-        title="Contact"
-        subtitle="Have a question, project idea, or opportunity? Drop me a message directly."
-      />
+      <SectionHeader icon={Mail} title="Contact" />
 
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Left Info Card */}
@@ -190,7 +193,7 @@ export function ContactSection() {
                   if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
                   if (status === 'error') setStatus('idle');
                 }}
-                placeholder="John Doe"
+                placeholder="Alex Rivera"
                 aria-invalid={Boolean(errors.name)}
                 aria-describedby={errors.name ? 'contact-name-error' : undefined}
                 className={getInputClass(Boolean(errors.name))}
@@ -216,7 +219,7 @@ export function ContactSection() {
                   if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
                   if (status === 'error') setStatus('idle');
                 }}
-                placeholder="john@example.com"
+                placeholder="alex@company.com"
                 aria-invalid={Boolean(errors.email)}
                 aria-describedby={errors.email ? 'contact-email-error' : undefined}
                 className={getInputClass(Boolean(errors.email))}
@@ -242,7 +245,7 @@ export function ContactSection() {
                 if (errors.message) setErrors((prev) => ({ ...prev, message: undefined }));
                 if (status === 'error') setStatus('idle');
               }}
-              placeholder="Tell me about your project or just say hello..."
+              placeholder="Role, project scope, or timeline..."
               aria-invalid={Boolean(errors.message)}
               aria-describedby={errors.message ? 'contact-message-error' : undefined}
               className={`${getInputClass(Boolean(errors.message))} resize-none`}
@@ -260,7 +263,13 @@ export function ContactSection() {
               className="liquid-glass-pill inline-flex cursor-pointer items-center gap-2 rounded-full border-sky-500/40 px-6 py-2.5 text-sm font-medium text-slate-900 shadow-[0_0_20px_rgba(14,165,233,0.18)] transition hover:border-sky-500/70 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/80 disabled:opacity-60 dark:border-sky-300/35 dark:text-white dark:shadow-[0_0_20px_rgba(56,189,248,0.2)] dark:hover:border-sky-300/70 dark:hover:bg-white/20 dark:focus-visible:ring-sky-300/85"
             >
               <Send className="h-4 w-4 text-sky-600 dark:text-sky-300" />
-              <span>{status === 'sending' ? 'Sending...' : 'Send Message'}</span>
+              <span>
+                {status === 'sending'
+                  ? 'Sending...'
+                  : accessKey
+                    ? 'Send Message'
+                    : 'Open Email App'}
+              </span>
             </motion.button>
 
             <div role="status" aria-live="polite">
@@ -287,7 +296,7 @@ export function ContactSection() {
                   >
                     <AlertCircle className="h-3.5 w-3.5 shrink-0" />
                     <span>
-                      Something went wrong.{' '}
+                      {errorDetail || 'Unable to send.'}{' '}
                       <a
                         href={`mailto:${profile.email}`}
                         className="underline underline-offset-2 hover:text-rose-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 dark:hover:text-white"

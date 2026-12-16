@@ -10,14 +10,10 @@ import {
   ArrowUpRight,
   Briefcase,
   Code2,
-  Cpu,
-  Database,
   FileText,
   GraduationCap,
   Layers,
-  Layout,
   MapPin,
-  Server,
   User,
 } from 'lucide-react';
 import Loader from './components/Loader';
@@ -32,14 +28,13 @@ import {
 import { SocialLinks } from './components/SocialLinks';
 import { TimelineItem } from './components/TimelineItem';
 import { ProjectCard } from './components/ProjectCard';
-import { SkillIcon } from './components/SkillIcon';
+import { ExpertiseSection } from './components/ExpertiseSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import {
   about,
   education,
   experience,
-  expertiseGroups,
   featuredProjects,
   otherProjects,
   profile,
@@ -147,7 +142,7 @@ export default function App() {
         initial={{ opacity: 0 }}
         animate={{ opacity: loading ? 0 : 1 }}
         transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 mx-auto max-w-5xl px-5 pb-12 sm:px-8"
+        className="relative z-10 mx-auto max-w-5xl px-5 pb-24 sm:px-8 md:pb-12"
       >
         {/* Hero Section */}
         <section
@@ -222,7 +217,7 @@ export default function App() {
                 <span>View Projects</span>
               </motion.button>
 
-              <SocialLinks variant="hero" emailAction="contact" />
+              <SocialLinks variant="hero" showEmail={false} />
             </div>
           </motion.div>
 
@@ -231,20 +226,16 @@ export default function App() {
 
         {/* About Section */}
         <section id="about" className="scroll-mt-24 py-16 sm:py-20">
-          <SectionHeader
-            icon={User}
-            eyebrow="About Me"
-            title={about.title}
-          />
+          <SectionHeader icon={User} title={about.title} />
 
           <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.15 }}
             variants={fadeUpVariants}
-            className="mt-18 grid gap-6 sm:mt-20 lg:grid-cols-12"
+            className="mt-18 sm:mt-20"
           >
-            <div className="liquid-glass liquid-glass-interactive relative flex flex-col justify-between rounded-3xl px-7 pt-[90px] pb-7 sm:px-8 sm:pt-[98px] sm:pb-8 lg:col-span-8">
+            <div className="liquid-glass liquid-glass-interactive relative flex flex-col justify-between rounded-3xl px-7 pt-[90px] pb-7 sm:px-8 sm:pt-[98px] sm:pb-8">
               {/* Circular portrait centered on the top border */}
               <div className="absolute -top-[72px] left-1/2 h-36 w-36 -translate-x-1/2 overflow-hidden rounded-full border border-slate-900/15 bg-white/85 p-1.5 shadow-[0_0_32px_rgba(14,165,233,0.22)] backdrop-blur-xl dark:border-white/25 dark:bg-[#090d16]/90 dark:shadow-[0_0_32px_rgba(56,189,248,0.28)] sm:-top-20 sm:h-40 sm:w-40">
                 <img
@@ -254,35 +245,17 @@ export default function App() {
                 />
               </div>
 
-              <div className="space-y-4 text-sm leading-relaxed tracking-[0.01em] text-slate-600 dark:text-white/75 sm:text-base">
+              <div className="mx-auto max-w-3xl space-y-4 text-sm leading-relaxed tracking-[0.01em] text-slate-600 dark:text-white/75 sm:text-base">
                 {about.paragraphs.map((paragraph, idx) => (
                   <p key={idx}>{paragraph}</p>
                 ))}
-              </div>
-            </div>
-
-            <div className="flex flex-col justify-between gap-3 lg:col-span-4">
-              {about.highlights.map((item, idx) => (
-                <motion.div
-                  key={item.label}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true, amount: 0.2 }}
-                  custom={idx}
-                  variants={fadeUpVariants}
-                  className="liquid-glass liquid-glass-interactive flex flex-1 flex-col justify-center rounded-3xl px-5 py-4"
-                >
-                  <span className="text-[11px] font-semibold tracking-wider text-sky-700 uppercase dark:text-sky-300">
-                    {item.label}
+                <div className="flex items-center gap-2.5 border-t border-slate-900/10 pt-4 text-xs font-medium text-slate-700 dark:border-white/10 dark:text-white/80 sm:text-sm">
+                  <GraduationCap className="h-4 w-4 shrink-0 text-sky-700 dark:text-sky-300" />
+                  <span>
+                    {education[0].description} — {education[0].title}
                   </span>
-                  <h3 className="mt-0.5 text-xl font-semibold tracking-normal text-slate-900 dark:text-white">
-                    {item.value}
-                  </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-white/65">
-                    {item.detail}
-                  </p>
-                </motion.div>
-              ))}
+                </div>
+              </div>
             </div>
           </motion.div>
 
@@ -290,12 +263,7 @@ export default function App() {
 
         {/* Experience Section */}
         <section id="experience" className="scroll-mt-24 py-16 sm:py-20">
-          <SectionHeader
-            icon={Briefcase}
-            eyebrow="Career Journey"
-            title="Experience"
-            subtitle="Over four years of building scalable enterprise SaaS systems, event-driven workflows, and modern web applications."
-          />
+          <SectionHeader icon={Briefcase} title="Experience" />
 
           <div ref={timelineRef} className="relative">
             <div className="absolute top-0 bottom-0 left-0 w-0.5 bg-slate-900/10 dark:bg-white/10 md:left-1/2 md:-translate-x-1/2" />
@@ -318,94 +286,7 @@ export default function App() {
         </section>
 
         {/* Core Expertise Section */}
-        <section id="expertise" className="scroll-mt-24 py-16 sm:py-20">
-          <SectionHeader
-            icon={Cpu}
-            eyebrow="Tech Stack"
-            title="Core Expertise"
-            subtitle="Technologies, architectures, and tools I use to build scalable software."
-          />
-
-          <div className="grid gap-6 md:grid-cols-3">
-            {expertiseGroups.map((group, idx) => {
-              const GroupIcon =
-                group.category === 'Backend & Systems'
-                  ? Server
-                  : group.category === 'Frontend'
-                    ? Layout
-                    : Database;
-              return (
-                <motion.div
-                  key={group.category}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true, amount: 0.2 }}
-                  custom={idx}
-                  variants={fadeUpVariants}
-                  className="liquid-glass liquid-glass-interactive rounded-3xl p-6 sm:p-7"
-                >
-                  <div className="mb-5 flex items-center gap-3">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-500/15 text-sky-600 ring-1 ring-slate-900/10 dark:bg-sky-400/15 dark:text-sky-300 dark:ring-white/15">
-                      <GroupIcon className="h-4 w-4" />
-                    </div>
-                    <h3 className="text-base font-semibold tracking-normal text-slate-900 dark:text-white">
-                      {group.category}
-                    </h3>
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {group.skills.map((skill) => (
-                      <span
-                        key={skill}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-slate-900/10 bg-slate-900/[0.04] px-3 py-1.5 text-xs text-slate-700 dark:border-white/10 dark:bg-white/[0.06] dark:text-white/85"
-                      >
-                        <SkillIcon name={skill} />
-                        <span>{skill}</span>
-                      </span>
-                    ))}
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
-
-        </section>
-
-        {/* Education Section */}
-        <section id="education" className="scroll-mt-24 py-16 sm:py-20">
-          <SectionHeader
-            icon={GraduationCap}
-            eyebrow="Background"
-            title="Education"
-            subtitle="Academic foundation in Computer Science and foundational schooling."
-          />
-
-          <div className="grid gap-6 md:grid-cols-3">
-            {education.map((edu, idx) => (
-              <motion.div
-                key={edu.title}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.2 }}
-                custom={idx}
-                variants={fadeUpVariants}
-                className="liquid-glass liquid-glass-interactive flex flex-col rounded-3xl p-6 sm:p-7"
-              >
-                <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-2xl bg-sky-500/15 text-sky-600 ring-1 ring-slate-900/10 dark:bg-sky-400/15 dark:text-sky-300 dark:ring-white/15">
-                  <GraduationCap className="h-5 w-5" />
-                </div>
-                <div>
-                  <h3 className="text-lg font-semibold tracking-normal text-slate-900 dark:text-white">
-                    {edu.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-white/70">
-                    {edu.description}
-                  </p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-
-        </section>
+        <ExpertiseSection />
 
         {/* Featured Projects Section */}
         <section id="projects" className="scroll-mt-24 py-16 sm:py-20">

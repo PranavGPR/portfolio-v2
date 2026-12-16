@@ -138,7 +138,7 @@ export function ProjectCard({ project, index, compact = false }: ProjectCardProp
                 src={project.image}
                 alt={project.title}
                 loading="lazy"
-                className="animate-project-scroll block h-auto w-full group-hover:[animation-play-state:paused] group-focus-within:[animation-play-state:paused]"
+                className="project-preview-img block h-auto w-full"
               />
             )}
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-900/35 via-transparent to-transparent dark:from-[#06070a]/75" />
@@ -156,11 +156,7 @@ export function ProjectCard({ project, index, compact = false }: ProjectCardProp
       </div>
 
       {/* Project Details */}
-      <div
-        className={`lg:col-span-6 ${
-          reverseOnDesktop ? 'lg:order-1 lg:text-right' : ''
-        }`}
-      >
+      <div className={`lg:col-span-6 ${reverseOnDesktop ? 'lg:order-1' : ''}`}>
         <span className="inline-block rounded-full border border-sky-500/25 bg-sky-500/10 px-3 py-1 text-xs font-medium text-sky-700 dark:border-sky-300/25 dark:bg-sky-400/10 dark:text-sky-300">
           {project.type}
         </span>
@@ -173,11 +169,7 @@ export function ProjectCard({ project, index, compact = false }: ProjectCardProp
           {project.description}
         </p>
 
-        <div
-          className={`mt-5 flex flex-wrap gap-2 ${
-            reverseOnDesktop ? 'lg:justify-end' : ''
-          }`}
-        >
+        <div className="mt-5 flex flex-wrap gap-2">
           {project.stack.map((tech) => (
             <span
               key={tech}
@@ -188,11 +180,7 @@ export function ProjectCard({ project, index, compact = false }: ProjectCardProp
           ))}
         </div>
 
-        <div
-          className={`mt-6 flex items-center gap-3 ${
-            reverseOnDesktop ? 'lg:justify-end' : ''
-          }`}
-        >
+        <div className="mt-6 flex items-center gap-3">
           {project.link && (
             <motion.a
               whileHover={{ scale: 1.05, y: -1 }}

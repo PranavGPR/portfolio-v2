@@ -4,6 +4,7 @@ export interface ExperienceItem {
   period: string;
   location?: string;
   description?: string;
+  highlights?: string[];
   link: string;
   skills?: string[];
 }
@@ -25,7 +26,8 @@ export interface ProjectItem {
 
 export interface ExpertiseGroup {
   category: string;
-  skills: string[];
+  primary: string[];
+  supporting: string[];
 }
 
 export const profile = {
@@ -47,63 +49,26 @@ export const profile = {
 export const about = {
   title: 'Designing resilient systems from the inside out.',
   paragraphs: [
-    'Over the past four years at Zoho, I have focused on the backend systems that keep enterprise SaaS running at scale—designing, optimizing, and scaling core capabilities inside Zoho CRM.',
-    'My work spans high-scale product integrations, event-driven pipelines powered by Apache Kafka and queue-based consumers, and database query optimization. Lately, I have also been building AI-powered CRM features that automate workflows and boost productivity without compromising reliability.',
-    'What drives me most is untangling complex engineering bottlenecks—turning high-throughput problems into clean, maintainable architecture built to last.',
-  ],
-  highlights: [
-    {
-      label: 'Experience',
-      value: '4+ Years',
-      detail: 'Scaling enterprise SaaS & Zoho CRM backend systems',
-    },
-    {
-      label: 'Architecture',
-      value: 'Event-Driven',
-      detail: 'Apache Kafka, async consumers & high-scale integrations',
-    },
-    {
-      label: 'Innovation',
-      value: 'AI-Powered',
-      detail: 'Intelligent CRM automation built for production scale',
-    },
+    'Over the past four years at Zoho, I have focused on the backend systems behind Zoho CRM—designing, optimizing, and operating core email and integration capabilities in production.',
+    'What drives me most is untangling complex engineering bottlenecks—turning high-throughput data flows and reliability challenges into clean, maintainable architecture built to last.',
   ],
 };
 
 export const expertiseGroups: ExpertiseGroup[] = [
   {
     category: 'Backend & Systems',
-    skills: [
-      'Java',
-      'Spring Boot',
-      'Apache Kafka',
-      'Node.js',
-      'Express',
-      'Distributed Systems',
-      'Event-Driven',
-      'Integrations',
-    ],
+    primary: ['Java', 'Apache Kafka', 'Node.js', 'Spring Boot'],
+    supporting: ['Express', 'Apache Struts', 'Docker', 'Jest'],
   },
   {
     category: 'Frontend',
-    skills: [
-      'TypeScript',
-      'React.js',
-      'Next.js',
-      'Redux',
-      'Tailwind CSS',
-      'Figma',
-    ],
+    primary: ['TypeScript', 'React.js', 'Next.js', 'Tailwind CSS'],
+    supporting: ['JavaScript', 'Redux', 'Sass', 'Styled Components', 'Figma'],
   },
   {
-    category: 'Data & AI',
-    skills: [
-      'PostgreSQL',
-      'MySQL',
-      'MongoDB',
-      'GraphQL',
-      'AI Features',
-    ],
+    category: 'Data & Querying',
+    primary: ['PostgreSQL', 'MySQL', 'MongoDB', 'GraphQL'],
+    supporting: ['Apollo GraphQL', 'Firebase', 'Sequelize'],
   },
 ];
 
@@ -113,10 +78,13 @@ export const experience: ExperienceItem[] = [
     company: 'Zoho Corporation',
     period: 'May 2022 — Present',
     location: 'Chennai, India',
-    description:
-      'Engineering scalable backend systems and full-stack capabilities for Zoho CRM, with a primary focus on powering and efficiently handling email-related features at scale. Built and optimized consumer processing logic to reliably handle high-volume, heavy-load traffic across custom-implemented queuing systems and Apache Kafka consumer architectures. Architected high-efficiency frameworks and standardized core modules for generic, reusable support across product integrations and AI-powered CRM features.',
+    highlights: [
+      'Own backend and full-stack capabilities powering Zoho CRM email workflows at production scale.',
+      'Built and tuned consumer processing across custom queuing systems and Apache Kafka pipelines for heavy-load traffic.',
+      'Architected reusable integration frameworks and core modules supporting cross-product integrations and AI-powered CRM features.',
+    ],
     link: 'https://www.zoho.com',
-    skills: ['Java', 'TypeScript', 'PostgreSQL', 'MySQL', 'Apache Kafka', 'Distributed Systems'],
+    skills: ['Java', 'TypeScript', 'PostgreSQL', 'MySQL', 'Apache Kafka'],
   },
   {
     designation: 'Project Trainee (Intern)',
@@ -174,7 +142,7 @@ export const featuredProjects: ProjectItem[] = [
     link: 'https://bonafide-generator.netlify.app/',
     repo: 'https://github.com/sank2000/bonafide-generator',
     description:
-      'Streamlines how college students request and obtain official bonafide certificates online. Replaces manual paperwork with a guided form workflow, instant document formatting, and one-click PDF download.',
+      'Co-built the frontend workflow for college bonafide certificate requests, replacing manual paperwork with guided form validation, instant document formatting, and one-click PDF generation.',
   },
   {
     type: 'Backend API',
@@ -212,7 +180,7 @@ export const featuredProjects: ProjectItem[] = [
     link: 'https://7days50projects.vercel.app/',
     repo: 'https://github.com/benxene/7days-50projects',
     description:
-      'A collaborative 7-day sprint inspired by Brad Traversy and Florin Pop’s 50days50projects challenge. Designed and shipped 50 interactive UI mini-projects—ranging from micro-animations to utility widgets—within a single week.',
+      'Co-built interactive UI mini-projects in a 7-day collaborative sprint inspired by the 50days50projects challenge, shipping micro-animations and utility widgets in Next.js and TypeScript.',
   },
 ];
 

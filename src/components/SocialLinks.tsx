@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Check, Mail } from 'lucide-react';
-import { FaInstagram } from 'react-icons/fa';
 import { FaXTwitter } from 'react-icons/fa6';
 import { GithubIcon, LinkedinIcon } from './Icons';
 import { profile } from '../data/portfolio';
@@ -9,10 +8,15 @@ import { profile } from '../data/portfolio';
 interface SocialLinksProps {
   variant?: 'hero' | 'footer';
   emailAction?: 'copy' | 'contact';
+  showEmail?: boolean;
 }
 
-/** Reusable social icon buttons with Liquid Glass hover labels and copy-email or contact-jump action. */
-export function SocialLinks({ variant = 'hero', emailAction = 'copy' }: SocialLinksProps) {
+/** Reusable social icon buttons with Liquid Glass hover labels and optional copy-email or contact-jump action. */
+export function SocialLinks({
+  variant = 'hero',
+  emailAction = 'copy',
+  showEmail = true,
+}: SocialLinksProps) {
   const [copied, setCopied] = useState(false);
   const [hovered, setHovered] = useState<string | null>(null);
 
@@ -48,7 +52,6 @@ export function SocialLinks({ variant = 'hero', emailAction = 'copy' }: SocialLi
     { href: profile.github, label: 'GitHub', icon: <GithubIcon className={iconClass} /> },
     { href: profile.linkedin, label: 'LinkedIn', icon: <LinkedinIcon className={iconClass} /> },
     { href: profile.twitter, label: 'X (Twitter)', icon: <FaXTwitter className={iconClass} /> },
-    { href: profile.instagram, label: 'Instagram', icon: <FaInstagram className={iconClass} /> },
   ];
   const links = isHero ? allLinks.slice(0, 2) : allLinks;
 
@@ -95,51 +98,53 @@ export function SocialLinks({ variant = 'hero', emailAction = 'copy' }: SocialLi
         </div>
       ))}
 
-      <div
-        className="relative"
-        onMouseEnter={() => setHovered('Email')}
-        onMouseLeave={() => setHovered(null)}
-        onFocus={() => setHovered('Email')}
-        onBlur={() => setHovered(null)}
-      >
-        {!isContactJump && (
-          <span className="sr-only" role="status" aria-live="polite">
-            {copied ? 'Email address copied to clipboard' : ''}
-          </span>
-        )}
-        <motion.button
-          type="button"
-          onClick={isContactJump ? handleContactJump : handleCopyEmail}
-          whileHover={{ scale: 1.08 }}
-          whileTap={{ scale: 0.94 }}
-          aria-label={isContactJump ? 'Contact Me — jump to contact form' : 'Copy Email Address'}
-          className={`${btnClass} cursor-pointer`}
+      {showEmail && (
+        <div
+          className="relative"
+          onMouseEnter={() => setHovered('Email')}
+          onMouseLeave={() => setHovered(null)}
+          onFocus={() => setHovered('Email')}
+          onBlur={() => setHovered(null)}
         >
-          {copied && !isContactJump ? (
-            <Check className={`${iconClass} text-emerald-500 dark:text-emerald-400`} />
-          ) : (
-            <Mail className={iconClass} />
+          {!isContactJump && (
+            <span className="sr-only" role="status" aria-live="polite">
+              {copied ? 'Email address copied to clipboard' : ''}
+            </span>
           )}
-        </motion.button>
+          <motion.button
+            type="button"
+            onClick={isContactJump ? handleContactJump : handleCopyEmail}
+            whileHover={{ scale: 1.08 }}
+            whileTap={{ scale: 0.94 }}
+            aria-label={isContactJump ? 'Contact Me — jump to contact form' : 'Copy Email Address'}
+            className={`${btnClass} cursor-pointer`}
+          >
+            {copied && !isContactJump ? (
+              <Check className={`${iconClass} text-emerald-500 dark:text-emerald-400`} />
+            ) : (
+              <Mail className={iconClass} />
+            )}
+          </motion.button>
 
-        <AnimatePresence>
-          {((copied && !isContactJump) || hovered === 'Email') && (
-            <motion.span
-              initial={{ opacity: 0, y: 6, scale: 0.92 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 4, scale: 0.92 }}
-              transition={{ duration: 0.16 }}
-              className={`liquid-glass-pill pointer-events-none absolute -top-9 left-1/2 z-30 -translate-x-1/2 rounded-full px-2.5 py-1 text-[11px] font-medium whitespace-nowrap shadow-lg ${
-                copied && !isContactJump
-                  ? 'border-emerald-500/40 text-emerald-700 dark:border-emerald-400/30 dark:text-emerald-200'
-                  : 'text-slate-900 dark:text-white'
-              }`}
-            >
-              {isContactJump ? 'Contact Me' : copied ? 'Email copied!' : 'Email'}
-            </motion.span>
-          )}
-        </AnimatePresence>
-      </div>
+          <AnimatePresence>
+            {((copied && !isContactJump) || hovered === 'Email') && (
+              <motion.span
+                initial={{ opacity: 0, y: 6, scale: 0.92 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 4, scale: 0.92 }}
+                transition={{ duration: 0.16 }}
+                className={`liquid-glass-pill pointer-events-none absolute -top-9 left-1/2 z-30 -translate-x-1/2 rounded-full px-2.5 py-1 text-[11px] font-medium whitespace-nowrap shadow-lg ${
+                  copied && !isContactJump
+                    ? 'border-emerald-500/40 text-emerald-700 dark:border-emerald-400/30 dark:text-emerald-200'
+                    : 'text-slate-900 dark:text-white'
+                }`}
+              >
+                {isContactJump ? 'Contact Me' : copied ? 'Email copied!' : 'Email'}
+              </motion.span>
+            )}
+          </AnimatePresence>
+        </div>
+      )}
     </div>
   );
 }

@@ -33,15 +33,11 @@ export function TimelineItem({ item, idx }: TimelineItemProps) {
         onViewportEnter={() => setReached(true)}
         transition={springTransition}
         className={`pl-8 will-change-transform ${
-          isLeft ? 'md:pl-0 md:pr-14 md:text-right' : 'md:col-start-2 md:pl-14'
+          isLeft ? 'md:pl-0 md:pr-14' : 'md:col-start-2 md:pl-14'
         }`}
       >
-        <article className="liquid-glass liquid-glass-interactive block rounded-3xl p-6">
-          <div
-            className={`flex items-center justify-between gap-3 ${
-              isLeft ? 'md:flex-row-reverse' : ''
-            }`}
-          >
+        <article className="liquid-glass liquid-glass-interactive block rounded-3xl p-6 text-left">
+          <div className="flex items-center justify-between gap-3">
             <span className="text-sm font-medium text-sky-700 dark:text-sky-300">
               {item.period}
             </span>
@@ -65,17 +61,27 @@ export function TimelineItem({ item, idx }: TimelineItemProps) {
             </a>
             {item.location ? ` · ${item.location}` : ''}
           </p>
-          {item.description && (
-            <p className="mt-3.5 text-sm leading-relaxed text-slate-600 dark:text-white/70">
-              {item.description}
-            </p>
+          {item.highlights && item.highlights.length > 0 ? (
+            <ul className="mt-3.5 space-y-2 text-sm leading-relaxed text-slate-600 dark:text-white/70">
+              {item.highlights.map((point) => (
+                <li key={point} className="flex items-start gap-2">
+                  <span
+                    aria-hidden="true"
+                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-600/70 dark:bg-sky-300/70"
+                  />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            item.description && (
+              <p className="mt-3.5 text-sm leading-relaxed text-slate-600 dark:text-white/70">
+                {item.description}
+              </p>
+            )
           )}
           {item.skills && item.skills.length > 0 && (
-            <div
-              className={`mt-4 flex flex-wrap gap-2 ${
-                isLeft ? 'md:justify-end' : ''
-              }`}
-            >
+            <div className="mt-4 flex flex-wrap gap-2">
               {item.skills.map((skill) => (
                 <span
                   key={skill}
