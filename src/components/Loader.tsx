@@ -23,23 +23,27 @@ export default function Loader() {
     <motion.div
       key="loader"
       initial={{ opacity: 1 }}
-      exit={{ opacity: 0, filter: 'blur(12px)' }}
-      transition={{ duration: 0.5, ease: 'easeInOut' }}
+      exit={{ opacity: 0, scale: 1.04 }}
+      transition={{ duration: 0.45, ease: 'easeInOut' }}
       className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-[#06070a]"
     >
-      {/* Core light bloom emerging from the monogram and illuminating the site */}
+      {/* Core light bloom emerging from the monogram (pre-feathered radial gradient for 60fps) */}
       <motion.div
         initial={{ scale: 0.15, opacity: 0 }}
         animate={{
           scale: [0.15, 1.1, 3.2],
-          opacity: [0, 0.75, 0.4],
+          opacity: [0, 0.85, 0.45],
         }}
         transition={{
           duration: 1.85,
           times: [0, 0.65, 1],
           ease: 'easeOut',
         }}
-        className="pointer-events-none absolute h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(125,211,252,0.55)_0%,rgba(56,189,248,0.22)_40%,rgba(99,102,241,0.08)_70%,transparent_100%)] blur-[70px]"
+        className="pointer-events-none absolute h-96 w-96 rounded-full will-change-transform"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(125,211,252,0.48) 0%, rgba(56,189,248,0.18) 38%, rgba(99,102,241,0.06) 68%, transparent 100%)',
+        }}
       />
 
       {/* Secondary indigo-cyan aura expanding outward */}
@@ -47,7 +51,7 @@ export default function Loader() {
         initial={{ scale: 0.2, opacity: 0 }}
         animate={{
           scale: [0.2, 1.4, 4.5],
-          opacity: [0, 0.45, 0.2],
+          opacity: [0, 0.5, 0.22],
         }}
         transition={{
           duration: 1.85,
@@ -55,7 +59,11 @@ export default function Loader() {
           times: [0, 0.6, 1],
           ease: 'easeOut',
         }}
-        className="pointer-events-none absolute h-96 w-96 rounded-full bg-indigo-500/30 blur-[110px]"
+        className="pointer-events-none absolute h-[420px] w-[420px] rounded-full will-change-transform"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(99,102,241,0.28) 0%, rgba(99,102,241,0.08) 45%, transparent 72%)',
+        }}
       />
 
       {/* Monogram emerging from the dark */}

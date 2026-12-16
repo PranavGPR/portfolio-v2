@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   AnimatePresence,
+  MotionConfig,
   motion,
   useScroll,
   useSpring,
@@ -59,7 +60,8 @@ export default function App() {
   });
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden text-white">
+    <MotionConfig reducedMotion="user">
+      <div className="relative min-h-screen overflow-x-hidden text-white">
       <AnimatePresence>{loading && <Loader />}</AnimatePresence>
 
       <AmbientBackground />
@@ -319,5 +321,6 @@ export default function App() {
         <Footer />
       </main>
     </div>
+    </MotionConfig>
   );
 }

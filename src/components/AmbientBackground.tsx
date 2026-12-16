@@ -1,8 +1,9 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import {
   motion,
   useMotionTemplate,
   useMotionValue,
+  useReducedMotion,
   useSpring,
 } from 'framer-motion';
 
@@ -19,8 +20,25 @@ const AMBIENT_PARTICLES = [
   { top: '90%', left: '82%', size: 3, duration: 7.8, delay: 1.1 },
 ];
 
-/** Fixed animated Liquid Glass ambient background with orbs, rings, and cursor spotlight. */
+/**
+ * Fixed Liquid Glass ambient background.
+ * Uses pre-feathered radial gradients instead of CSS blur filters for GPU efficiency,
+ * and scales down background animations on mobile/touch or reduced-motion devices.
+ */
 export function AmbientBackground() {
+  const prefersReducedMotion = useReducedMotion();
+  const [isMobileOrTouch, setIsMobileOrTouch] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px), (pointer: coarse)');
+    const update = () => setIsMobileOrTouch(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
+
+  const liteMode = Boolean(prefersReducedMotion || isMobileOrTouch);
+
   const mouseX = useMotionValue(-500);
   const mouseY = useMotionValue(-500);
   const smoothX = useSpring(mouseX, { stiffness: 90, damping: 24 });
@@ -28,19 +46,20 @@ export function AmbientBackground() {
   const spotlightBg = useMotionTemplate`radial-gradient(520px circle at ${smoothX}px ${smoothY}px, rgba(56, 189, 248, 0.14), rgba(99, 102, 241, 0.06) 45%, transparent 75%)`;
 
   useEffect(() => {
+    if (liteMode) return;
     const handleMove = (e: MouseEvent) => {
       mouseX.set(e.clientX);
       mouseY.set(e.clientY);
     };
     window.addEventListener('mousemove', handleMove, { passive: true });
     return () => window.removeEventListener('mousemove', handleMove);
-  }, [mouseX, mouseY]);
+  }, [liteMode, mouseX, mouseY]);
 
   return (
     <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
       {/* Radial-masked dot grid */}
       <div
-        className="absolute inset-0 opacity-[0.14]"
+        className="absolute inset-0 opacity-[0.12]"
         style={{
           backgroundImage:
             'radial-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 1px)',
@@ -52,95 +71,120 @@ export function AmbientBackground() {
         }}
       />
 
-      {/* Cursor-tracking light */}
-      <motion.div className="absolute inset-0" style={{ background: spotlightBg }} />
+      {liteMode ? (
+        /* Lightweight static radial orbs on mobile / low-end devices (zero blur filters) */
+        <>
+          <div
+            className="absolute -top-40 -left-32 h-[480px] w-[480px] rounded-full"
+            style={{
+              background:
+                'radial-gradient(circle, rgba(14, 165, 233, 0.24) 0%, rgba(14, 165, 233, 0.06) 45%, transparent 72%)',
+            }}
+          />
+          <div
+            className="absolute top-1/3 -right-40 h-[520px] w-[520px] rounded-full"
+            style={{
+              background:
+                'radial-gradient(circle, rgba(99, 102, 241, 0.22) 0%, rgba(99, 102, 241, 0.05) 45%, transparent 72%)',
+            }}
+          />
+          <div
+            className="absolute -bottom-40 left-1/4 h-[460px] w-[460px] rounded-full"
+            style={{
+              background:
+                'radial-gradient(circle, rgba(34, 211, 238, 0.18) 0%, rgba(34, 211, 238, 0.04) 45%, transparent 72%)',
+            }}
+          />
+        </>
+      ) : (
+        /* Full desktop ambient animations using GPU-friendly radial gradients */
+        <>
+          <motion.div className="absolute inset-0" style={{ background: spotlightBg }} />
 
-      {/* Drifting Liquid Orbs */}
-      <motion.div
-        animate={{ x: [0, 90, -50, 0], y: [0, -60, 45, 0], scale: [1, 1.15, 0.92, 1] }}
-        transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute -top-36 -left-28 h-[560px] w-[560px] rounded-full bg-sky-500/25 blur-[130px]"
-      />
-      <motion.div
-        animate={{ x: [0, -85, 55, 0], y: [0, 70, -45, 0], scale: [1, 0.9, 1.14, 1] }}
-        transition={{ duration: 17, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute top-1/4 -right-36 h-[600px] w-[600px] rounded-full bg-indigo-500/25 blur-[140px]"
-      />
-      <motion.div
-        animate={{ x: [0, 70, -65, 0], y: [0, -55, 60, 0], scale: [1, 1.12, 0.9, 1] }}
-        transition={{ duration: 15, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute -bottom-36 left-1/4 h-[520px] w-[520px] rounded-full bg-cyan-400/20 blur-[130px]"
-      />
-      <motion.div
-        animate={{ x: [0, -60, 60, 0], y: [0, 40, -50, 0], scale: [1, 1.08, 0.94, 1] }}
-        transition={{ duration: 19, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute top-1/2 left-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet-500/15 blur-[135px]"
-      />
+          <motion.div
+            animate={{ x: [0, 90, -50, 0], y: [0, -60, 45, 0], scale: [1, 1.12, 0.94, 1] }}
+            transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
+            className="absolute -top-48 -left-40 h-[720px] w-[720px] rounded-full will-change-transform"
+            style={{
+              background:
+                'radial-gradient(circle, rgba(14, 165, 233, 0.26) 0%, rgba(14, 165, 233, 0.08) 42%, transparent 70%)',
+            }}
+          />
+          <motion.div
+            animate={{ x: [0, -85, 55, 0], y: [0, 70, -45, 0], scale: [1, 0.92, 1.12, 1] }}
+            transition={{ duration: 17, repeat: Infinity, ease: 'easeInOut' }}
+            className="absolute top-1/5 -right-48 h-[760px] w-[760px] rounded-full will-change-transform"
+            style={{
+              background:
+                'radial-gradient(circle, rgba(99, 102, 241, 0.24) 0%, rgba(99, 102, 241, 0.07) 42%, transparent 70%)',
+            }}
+          />
+          <motion.div
+            animate={{ x: [0, 70, -65, 0], y: [0, -55, 60, 0], scale: [1, 1.1, 0.92, 1] }}
+            transition={{ duration: 15, repeat: Infinity, ease: 'easeInOut' }}
+            className="absolute -bottom-48 left-1/4 h-[680px] w-[680px] rounded-full will-change-transform"
+            style={{
+              background:
+                'radial-gradient(circle, rgba(34, 211, 238, 0.2) 0%, rgba(34, 211, 238, 0.05) 42%, transparent 70%)',
+            }}
+          />
 
-      {/* Floating ambient light motes */}
-      {AMBIENT_PARTICLES.map((p, idx) => (
-        <motion.span
-          key={idx}
-          style={{ top: p.top, left: p.left, width: p.size, height: p.size }}
-          animate={{ y: [0, -24, 0], opacity: [0.15, 0.75, 0.15], scale: [1, 1.4, 1] }}
-          transition={{ duration: p.duration, delay: p.delay, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute rounded-full bg-sky-200 shadow-[0_0_8px_rgba(125,211,252,0.8)]"
-        />
-      ))}
+          {/* Floating ambient light motes */}
+          {AMBIENT_PARTICLES.map((p, idx) => (
+            <motion.span
+              key={idx}
+              style={{ top: p.top, left: p.left, width: p.size, height: p.size }}
+              animate={{ y: [0, -24, 0], opacity: [0.15, 0.75, 0.15], scale: [1, 1.4, 1] }}
+              transition={{ duration: p.duration, delay: p.delay, repeat: Infinity, ease: 'easeInOut' }}
+              className="absolute rounded-full bg-sky-200 shadow-[0_0_8px_rgba(125,211,252,0.8)] will-change-transform"
+            />
+          ))}
 
-      {/* Rotating & Drifting Glass Rings */}
-      <motion.div
-        animate={{ rotate: [0, 360], x: [0, 40, -30, 0], y: [0, -35, 25, 0] }}
-        transition={{
-          rotate: { duration: 48, repeat: Infinity, ease: 'linear' },
-          x: { duration: 18, repeat: Infinity, ease: 'easeInOut' },
-          y: { duration: 22, repeat: Infinity, ease: 'easeInOut' },
-        }}
-        className="absolute top-[14%] right-[10%] h-64 w-64 rounded-full border border-sky-300/15 shadow-[inset_0_0_40px_rgba(56,189,248,0.06)]"
-      >
-        <span className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-sky-300/60 shadow-[0_0_12px_rgba(125,211,252,0.9)]" />
-      </motion.div>
+          {/* Rotating & Drifting Glass Rings */}
+          <motion.div
+            animate={{ rotate: [0, 360], x: [0, 40, -30, 0], y: [0, -35, 25, 0] }}
+            transition={{
+              rotate: { duration: 48, repeat: Infinity, ease: 'linear' },
+              x: { duration: 18, repeat: Infinity, ease: 'easeInOut' },
+              y: { duration: 22, repeat: Infinity, ease: 'easeInOut' },
+            }}
+            className="absolute top-[14%] right-[10%] h-64 w-64 rounded-full border border-sky-300/15 will-change-transform"
+          >
+            <span className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-sky-300/60 shadow-[0_0_12px_rgba(125,211,252,0.9)]" />
+          </motion.div>
 
-      <motion.div
-        animate={{ rotate: [360, 0], x: [0, -45, 35, 0], y: [0, 30, -35, 0] }}
-        transition={{
-          rotate: { duration: 60, repeat: Infinity, ease: 'linear' },
-          x: { duration: 21, repeat: Infinity, ease: 'easeInOut' },
-          y: { duration: 19, repeat: Infinity, ease: 'easeInOut' },
-        }}
-        className="absolute bottom-[16%] left-[8%] h-80 w-80 rounded-full border border-indigo-300/15 shadow-[inset_0_0_50px_rgba(129,140,248,0.05)]"
-      >
-        <span className="absolute top-1/2 -right-1.5 h-2.5 w-2.5 -translate-y-1/2 rounded-full bg-indigo-300/60 shadow-[0_0_10px_rgba(165,180,252,0.9)]" />
-      </motion.div>
+          <motion.div
+            animate={{ rotate: [360, 0], x: [0, -45, 35, 0], y: [0, 30, -35, 0] }}
+            transition={{
+              rotate: { duration: 60, repeat: Infinity, ease: 'linear' },
+              x: { duration: 21, repeat: Infinity, ease: 'easeInOut' },
+              y: { duration: 19, repeat: Infinity, ease: 'easeInOut' },
+            }}
+            className="absolute bottom-[16%] left-[8%] h-80 w-80 rounded-full border border-indigo-300/15 will-change-transform"
+          >
+            <span className="absolute top-1/2 -right-1.5 h-2.5 w-2.5 -translate-y-1/2 rounded-full bg-indigo-300/60 shadow-[0_0_10px_rgba(165,180,252,0.9)]" />
+          </motion.div>
 
-      {/* Floating Translucent Glass Squircles */}
-      <motion.div
-        animate={{ rotate: [12, 34, 12], y: [0, -36, 0], x: [0, 22, 0] }}
-        transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute top-[30%] left-[6%] h-24 w-24 rounded-3xl border border-white/10 bg-white/[0.025] backdrop-blur-sm"
-      />
-      <motion.div
-        animate={{ rotate: [-15, -40, -15], y: [0, 42, 0], x: [0, -28, 0] }}
-        transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute top-[58%] right-[9%] h-28 w-28 rounded-[2rem] border border-cyan-300/15 bg-cyan-400/[0.03] backdrop-blur-sm"
-      />
-      <motion.div
-        animate={{ rotate: [0, 45, 0], y: [0, -28, 0], scale: [1, 1.1, 1] }}
-        transition={{ duration: 13, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute top-[78%] left-[44%] h-16 w-16 rounded-2xl border border-white/10 bg-white/[0.02]"
-      />
+          {/* Floating Translucent Glass Squircles (no expensive nested backdrop-blur) */}
+          <motion.div
+            animate={{ rotate: [12, 34, 12], y: [0, -36, 0], x: [0, 22, 0] }}
+            transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
+            className="absolute top-[30%] left-[6%] h-24 w-24 rounded-3xl border border-white/10 bg-white/[0.025] will-change-transform"
+          />
+          <motion.div
+            animate={{ rotate: [-15, -40, -15], y: [0, 42, 0], x: [0, -28, 0] }}
+            transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
+            className="absolute top-[58%] right-[9%] h-28 w-28 rounded-[2rem] border border-cyan-300/15 bg-cyan-400/[0.03] will-change-transform"
+          />
 
-      {/* Sweeping Diagonal Light Beams */}
-      <motion.div
-        animate={{ x: ['-25%', '120%'], opacity: [0, 0.35, 0] }}
-        transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut', repeatDelay: 3 }}
-        className="absolute top-0 h-[140vh] w-44 -rotate-12 bg-gradient-to-r from-transparent via-sky-300/10 to-transparent blur-2xl"
-      />
-      <motion.div
-        animate={{ x: ['120%', '-25%'], opacity: [0, 0.28, 0] }}
-        transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut', delay: 4, repeatDelay: 4 }}
-        className="absolute top-0 h-[140vh] w-36 rotate-12 bg-gradient-to-r from-transparent via-indigo-300/10 to-transparent blur-2xl"
-      />
+          {/* Sweeping Diagonal Light Beams */}
+          <motion.div
+            animate={{ x: ['-25%', '120%'], opacity: [0, 0.3, 0] }}
+            transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut', repeatDelay: 3 }}
+            className="absolute top-0 h-[140vh] w-48 -rotate-12 bg-gradient-to-r from-transparent via-sky-300/10 to-transparent will-change-transform"
+          />
+        </>
+      )}
     </div>
   );
 }

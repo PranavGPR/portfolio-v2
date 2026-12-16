@@ -67,14 +67,14 @@ export function TimelineItem({
       />
 
       <motion.div
-        initial={{ opacity: 0, x: isLeft ? -24 : 24, y: 12, filter: 'blur(6px)' }}
+        initial={{ opacity: 0, x: isLeft ? -20 : 20, y: 12 }}
         animate={
           reached
-            ? { opacity: 1, x: 0, y: 0, filter: 'blur(0px)' }
-            : { opacity: 0, x: isLeft ? -24 : 24, y: 12, filter: 'blur(6px)' }
+            ? { opacity: 1, x: 0, y: 0 }
+            : { opacity: 0, x: isLeft ? -20 : 20, y: 12 }
         }
         transition={springTransition}
-        className={`pl-8 ${
+        className={`pl-8 will-change-transform ${
           isLeft ? 'md:pl-0 md:pr-14 md:text-right' : 'md:col-start-2 md:pl-14'
         }`}
       >
