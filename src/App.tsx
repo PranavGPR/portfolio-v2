@@ -173,7 +173,7 @@ export default function App() {
 
             <h1 className="max-w-3xl text-5xl font-semibold tracking-normal text-slate-900 dark:text-white sm:text-7xl">
               Hey, I&apos;m{' '}
-              <span className="whitespace-nowrap text-sky-600 dark:text-sky-300">
+              <span className="animate-gradient-text whitespace-nowrap bg-gradient-to-r from-slate-900 via-sky-600 via-cyan-600 to-indigo-600 bg-clip-text text-transparent dark:from-white dark:via-sky-300 dark:via-cyan-200 dark:to-indigo-300">
                 {profile.name.replace(' ', '\u00A0')}
               </span>
               .
@@ -222,7 +222,7 @@ export default function App() {
                 <span>View Projects</span>
               </motion.button>
 
-              <SocialLinks variant="hero" />
+              <SocialLinks variant="hero" emailAction="contact" />
             </div>
           </motion.div>
 
