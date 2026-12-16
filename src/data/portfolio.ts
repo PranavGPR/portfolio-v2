@@ -17,7 +17,7 @@ export interface ProjectItem {
   title: string;
   type: string;
   stack: string[];
-  link: string;
+  link?: string;
   repo?: string;
   image?: string;
   description: string;
@@ -170,18 +170,17 @@ export const featuredProjects: ProjectItem[] = [
     type: 'Featured Project',
     title: 'Bonafide Generator',
     image: '/projects/bonafide-generator.jpg',
-    stack: ['ReactJS', 'Styled Components', '@react-pdf/renderer'],
+    stack: ['React.js', 'Styled Components', '@react-pdf/renderer'],
     link: 'https://bonafide-generator.netlify.app/',
     repo: 'https://github.com/sank2000/bonafide-generator',
     description:
       'Streamlines how college students request and obtain official bonafide certificates online. Replaces manual paperwork with a guided form workflow, instant document formatting, and one-click PDF download.',
   },
   {
-    type: 'Featured Project',
+    type: 'Backend API',
     title: 'Savory API — Food Ordering API',
     image: '/projects/Savory-api.jpg',
     stack: ['Node.js', 'Express', 'MySQL', 'Swagger'],
-    link: 'https://savory-api.herokuapp.com/',
     repo: 'https://github.com/PranavGPR/savory-api',
     description:
       'Backend service powering a food ordering platform, handling restaurant menus, order lifecycles, and customer accounts. Includes interactive API route documentation for easy frontend and mobile integration.',
@@ -190,18 +189,17 @@ export const featuredProjects: ProjectItem[] = [
     type: 'Featured Project',
     title: 'Infinite Loop Club Website',
     image: '/projects/infinite-loop-club.jpg',
-    stack: ['ReactJS', 'Styled Components'],
+    stack: ['React.js', 'Styled Components'],
     link: 'https://infinite-loop-club.netlify.app/',
     repo: 'https://github.com/Infinite-Loop-Club/club-site',
     description:
       'The official web portal for the student developer community at Anna University, Trichy. Built to highlight upcoming workshops, coding events, member spotlights, and club initiatives in one central hub.',
   },
   {
-    type: 'Featured Project',
+    type: 'Full-Stack App',
     title: 'FullyCart',
     image: '/projects/fullycart.jpg',
-    stack: ['ReactJS', 'Redux', 'Node.js', 'Express', 'MongoDB'],
-    link: 'https://fullycart.herokuapp.com/',
+    stack: ['React.js', 'Redux', 'Node.js', 'Express', 'MongoDB'],
     repo: 'https://github.com/PranavGPR/FullyCart',
     description:
       'A full-featured online clothing store offering category browsing, product detail views, a persistent shopping cart, and end-to-end order management.',
@@ -210,7 +208,7 @@ export const featuredProjects: ProjectItem[] = [
     type: 'Collaborated Project',
     title: '7Days - 50Projects',
     image: '/projects/7days50projects.jpg',
-    stack: ['NextJS', 'ReactJS', 'Styled Components', 'TypeScript'],
+    stack: ['Next.js', 'React.js', 'Styled Components', 'TypeScript'],
     link: 'https://7days50projects.vercel.app/',
     repo: 'https://github.com/benxene/7days-50projects',
     description:
@@ -221,8 +219,8 @@ export const featuredProjects: ProjectItem[] = [
 export const otherProjects: ProjectItem[] = [
   {
     title: 'Bonafide Generator API',
-    type: 'Featured Project',
-    stack: ['NodeJS', 'Express', 'Mongoose', 'MongoDB'],
+    type: 'Backend API',
+    stack: ['Node.js', 'Express', 'Mongoose', 'MongoDB'],
     repo: 'https://github.com/PranavGPR/bonafide-gen-api',
     link: 'https://bonafide-generator.netlify.app',
     description:
@@ -231,15 +229,14 @@ export const otherProjects: ProjectItem[] = [
   {
     title: 'Nviktous',
     type: 'Contributed Project',
-    stack: ['ReactJS', 'Sass', 'MaterialUI'],
-    link: 'https://nviktous.herokuapp.com/',
+    stack: ['React.js', 'Sass', 'MaterialUI'],
     description:
       'A collaborative e-commerce storefront featuring a responsive product catalog, filtering, and a streamlined checkout flow.',
   },
   {
     title: 'Infinite Loop Club API',
-    type: 'Contributed Project',
-    stack: ['NodeJS', 'Express', 'Mongoose', 'MongoDB'],
+    type: 'Backend API',
+    stack: ['Node.js', 'Express', 'Mongoose', 'MongoDB'],
     repo: 'https://github.com/Infinite-Loop-Club/club-site-api',
     link: 'https://infinite-loop-club.netlify.app/',
     description:
@@ -248,14 +245,14 @@ export const otherProjects: ProjectItem[] = [
   {
     title: 'AUBIT - Unofficial Site',
     type: 'Contributed Project',
-    stack: ['ReactJS', 'Sass'],
+    stack: ['React.js', 'Sass'],
     link: 'https://aubit.netlify.app',
     description:
       'A modern, student-led campus portal for University College of Engineering, BIT Campus, Tiruchirappalli, organizing department details and campus resources.',
   },
   {
     title: 'class-scheduler',
-    type: 'Featured Project',
+    type: 'Open Source · npm',
     stack: ['TypeScript', 'JavaScript'],
     repo: 'https://github.com/benxene/class-scheduler',
     link: 'https://www.npmjs.com/package/class-scheduler',
@@ -264,7 +261,7 @@ export const otherProjects: ProjectItem[] = [
   },
   {
     title: "Rahul's Dairy Farm",
-    type: 'Featured Project',
+    type: 'Web Project',
     stack: ['HTML', 'CSS'],
     repo: 'https://github.com/PranavGPR/Dairy-Farm-Project',
     link: 'https://rahuldairyfarm.netlify.app/',

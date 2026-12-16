@@ -37,7 +37,7 @@ export function SectionHeader({ icon: Icon, eyebrow, title, subtitle }: SectionH
         <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-sky-500/15 text-sky-600 ring-1 ring-slate-900/10 dark:bg-sky-400/15 dark:text-sky-300 dark:ring-white/15">
           <Icon className="h-4 w-4" />
         </div>
-        <span className="text-xs font-semibold tracking-widest text-sky-600 uppercase dark:text-sky-300">
+        <span className="text-xs font-semibold tracking-widest text-sky-700 uppercase dark:text-sky-300">
           {eyebrow}
         </span>
       </div>

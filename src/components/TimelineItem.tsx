@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
-import { motion, useMotionValueEvent, type MotionValue } from 'framer-motion';
+import { useState } from 'react';
+import { motion } from 'framer-motion';
+import { ArrowUpRight } from 'lucide-react';
 import type { ExperienceItem } from '../data/portfolio';
 import { ZohoLogo } from './Icons';
 import { springTransition } from './SectionHeader';
@@ -7,90 +8,41 @@ import { springTransition } from './SectionHeader';
 interface TimelineItemProps {
   item: ExperienceItem;
   idx: number;
-  total: number;
-  progress: MotionValue<number>;
-  timelineRef: React.RefObject<HTMLDivElement | null>;
 }
 
-/** Alternating timeline row whose dot and card reveal when the scroll bar reaches it. */
-export function TimelineItem({
-  item,
-  idx,
-  total,
-  progress,
-  timelineRef,
-}: TimelineItemProps) {
-  const rowRef = useRef<HTMLDivElement>(null);
-  const [threshold, setThreshold] = useState(
-    idx === 0 ? 0.02 : (idx / Math.max(total - 1, 1)) * 0.8
-  );
+/** Alternating timeline row whose dot and card reveal reliably when scrolled into view. */
+export function TimelineItem({ item, idx }: TimelineItemProps) {
   const [reached, setReached] = useState(false);
-
-  useEffect(() => {
-    const updateThreshold = () => {
-      if (!rowRef.current || !timelineRef.current) return;
-      const height = timelineRef.current.offsetHeight;
-      if (height > 0) {
-        setThreshold(Math.max(0.01, rowRef.current.offsetTop / height));
-      }
-    };
-    updateThreshold();
-    window.addEventListener('resize', updateThreshold);
-    return () => window.removeEventListener('resize', updateThreshold);
-  }, [timelineRef]);
-
-  useMotionValueEvent(progress, 'change', (latest) => {
-    if (!reached && latest >= threshold) {
-      setReached(true);
-    }
-  });
-
   const isLeft = idx % 2 === 0;
 
   return (
-    <div ref={rowRef} className="relative grid gap-8 md:grid-cols-2">
-      <motion.span
-        animate={
+    <div className="relative grid gap-8 md:grid-cols-2">
+      <span
+        aria-hidden="true"
+        className={`absolute top-0 left-0 z-10 h-3 w-3 -translate-x-1/2 rounded-full ring-4 ring-[#eef3fa] transition-all duration-300 dark:ring-[#06070a] md:left-1/2 ${
           reached
-            ? {
-                scale: 1.15,
-                backgroundColor: 'rgb(56, 189, 248)',
-                boxShadow: '0 0 16px rgba(56, 189, 248, 0.95)',
-              }
-            : {
-                scale: 0.9,
-                backgroundColor: 'rgba(255, 255, 255, 0.2)',
-                boxShadow: '0 0 0px rgba(56, 189, 248, 0)',
-              }
-        }
-        transition={{ duration: 0.35 }}
-        className="absolute top-0 left-0 z-10 h-3 w-3 -translate-x-1/2 rounded-full ring-4 ring-[#eef3fa] dark:ring-[#06070a] md:left-1/2"
+            ? 'scale-115 bg-sky-500 shadow-[0_0_16px_rgba(56,189,248,0.85)] dark:bg-sky-400'
+            : 'scale-90 bg-slate-400/50 dark:bg-white/20'
+        }`}
       />
 
       <motion.div
         initial={{ opacity: 0, x: isLeft ? -20 : 20, y: 12 }}
-        animate={
-          reached
-            ? { opacity: 1, x: 0, y: 0 }
-            : { opacity: 0, x: isLeft ? -20 : 20, y: 12 }
-        }
+        whileInView={{ opacity: 1, x: 0, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        onViewportEnter={() => setReached(true)}
         transition={springTransition}
         className={`pl-8 will-change-transform ${
           isLeft ? 'md:pl-0 md:pr-14 md:text-right' : 'md:col-start-2 md:pl-14'
         }`}
       >
-        <a
-          href={item.link}
-          target="_blank"
-          rel="noreferrer"
-          className="liquid-glass liquid-glass-interactive block rounded-3xl p-6"
-        >
+        <article className="liquid-glass liquid-glass-interactive block rounded-3xl p-6">
           <div
             className={`flex items-center justify-between gap-3 ${
               isLeft ? 'md:flex-row-reverse' : ''
             }`}
           >
-            <span className="text-sm font-medium text-sky-600 dark:text-sky-300">
+            <span className="text-sm font-medium text-sky-700 dark:text-sky-300">
               {item.period}
             </span>
             {item.company.includes('Zoho') && (
@@ -100,12 +52,21 @@ export function TimelineItem({
           <h3 className="mt-1.5 text-xl font-semibold tracking-normal text-slate-900 dark:text-white">
             {item.designation}
           </h3>
-          <p className="text-sm text-slate-500 dark:text-white/60">
-            {item.company}
+          <p className="mt-0.5 text-sm text-slate-600 dark:text-white/70">
+            <a
+              href={item.link}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`${item.company} website (opens in new tab)`}
+              className="inline-flex items-center gap-1 rounded-md font-medium text-slate-700 underline-offset-4 transition hover:text-sky-700 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/80 dark:text-white/80 dark:hover:text-sky-300 dark:focus-visible:ring-sky-300/85"
+            >
+              <span>{item.company}</span>
+              <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
+            </a>
             {item.location ? ` · ${item.location}` : ''}
           </p>
           {item.description && (
-            <p className="mt-3.5 text-sm leading-relaxed text-slate-600 dark:text-white/65">
+            <p className="mt-3.5 text-sm leading-relaxed text-slate-600 dark:text-white/70">
               {item.description}
             </p>
           )}
@@ -125,7 +86,7 @@ export function TimelineItem({
               ))}
             </div>
           )}
-        </a>
+        </article>
       </motion.div>
     </div>
   );

@@ -50,7 +50,7 @@ export default function Loader({ onDismiss }: { onDismiss?: () => void }) {
       initial={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: prefersReducedMotion ? 0.15 : 0.6, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed inset-0 z-[100] flex cursor-pointer items-center justify-center overflow-hidden bg-[#eef3fa] focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/80 dark:bg-[#06070a]"
+      className="fixed inset-0 z-[100] flex cursor-pointer flex-col items-center justify-center overflow-hidden bg-[#eef3fa] focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/80 dark:bg-[#06070a]"
     >
       {/* Full-viewport expanding light bloom emerging from the monogram */}
       <motion.div
@@ -154,6 +154,10 @@ export default function Loader({ onDismiss }: { onDismiss?: () => void }) {
           />
         ))}
       </motion.svg>
+
+      <span className="relative z-10 mt-6 text-xs font-medium tracking-wide text-slate-600 dark:text-sky-200/70">
+        Click or press Esc to skip
+      </span>
     </motion.div>
   );
 }

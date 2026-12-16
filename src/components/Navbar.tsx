@@ -12,10 +12,11 @@ const NAV_ITEMS = [
 ];
 
 const TRACKED_SECTIONS = [
+  { id: 'hero', nav: '' },
   { id: 'about', nav: '#about' },
   { id: 'experience', nav: '#experience' },
   { id: 'expertise', nav: '#expertise' },
-  { id: 'education', nav: '#expertise' },
+  { id: 'education', nav: '' },
   { id: 'projects', nav: '#projects' },
   { id: 'more', nav: '#projects' },
   { id: 'contact', nav: '#contact' },
@@ -68,7 +69,7 @@ export function Navbar({ ready = true, theme, onToggleTheme }: NavbarProps) {
         const el = document.getElementById(section.id);
         if (!el) continue;
         if (el.getBoundingClientRect().top <= triggerY) {
-          current = section.nav;
+          current = section.nav || null;
         }
       }
 
@@ -104,7 +105,7 @@ export function Navbar({ ready = true, theme, onToggleTheme }: NavbarProps) {
       <nav
         aria-label="Primary"
         onMouseLeave={() => setHoveredNav(null)}
-        className="liquid-glass-pill pointer-events-auto group relative flex max-w-full items-center gap-0 rounded-full px-1.5 py-1 text-[11px] font-medium text-slate-800 dark:text-white/90 sm:gap-1 sm:px-2 sm:py-1.5 sm:text-sm"
+        className="liquid-glass-pill pointer-events-auto group relative flex max-w-full items-center gap-0 rounded-full bg-white/80 px-1.5 py-1 text-[11px] font-medium text-slate-800 dark:bg-[#0b111e]/80 dark:text-white/90 sm:gap-1 sm:px-2 sm:py-1.5 sm:text-sm"
       >
         <span className="pointer-events-none absolute inset-0 overflow-hidden rounded-full">
           <span className="absolute inset-y-0 left-0 w-16 -translate-x-24 skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[420px] dark:via-white/20" />
@@ -123,7 +124,7 @@ export function Navbar({ ready = true, theme, onToggleTheme }: NavbarProps) {
               }}
               onMouseEnter={() => setHoveredNav(item.href)}
               whileTap={{ scale: 0.95 }}
-              className={`relative z-10 cursor-pointer rounded-full px-1.5 py-2 transition-colors duration-200 hover:text-slate-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/80 dark:hover:text-white dark:focus-visible:ring-sky-300/85 sm:px-3 ${
+              className={`relative z-10 cursor-pointer rounded-full px-1.5 py-2.5 transition-colors duration-200 hover:text-slate-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/80 dark:hover:text-white dark:focus-visible:ring-sky-300/85 sm:px-3 sm:py-2 ${
                 isHighlighted ? 'text-slate-950 dark:text-white' : ''
               }`}
             >
@@ -154,7 +155,8 @@ export function Navbar({ ready = true, theme, onToggleTheme }: NavbarProps) {
             whileHover={{ scale: 1.08 }}
             whileTap={{ scale: 0.92 }}
             aria-label={THEME_LABELS[theme]}
-            className="relative z-10 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-slate-700 transition hover:bg-slate-900/10 hover:text-slate-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/80 dark:text-white/80 dark:hover:bg-white/15 dark:hover:text-white dark:focus-visible:ring-sky-300/85"
+            title={THEME_LABELS[theme]}
+            className="relative z-10 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-slate-700 transition hover:bg-slate-900/10 hover:text-slate-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/80 dark:text-white/80 dark:hover:bg-white/15 dark:hover:text-white dark:focus-visible:ring-sky-300/85 sm:h-9 sm:w-9"
           >
             <motion.span
               key={theme}

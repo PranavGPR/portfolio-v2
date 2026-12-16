@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useRef, useState, type FormEvent } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { AlertCircle, CheckCircle2, Mail, MapPin, Send } from 'lucide-react';
 import { profile } from '../data/portfolio';
@@ -22,6 +22,9 @@ export function ContactSection() {
   const [message, setMessage] = useState('');
   const [errors, setErrors] = useState<FormErrors>({});
   const [status, setStatus] = useState<SubmitStatus>('idle');
+  const nameRef = useRef<HTMLInputElement>(null);
+  const emailRef = useRef<HTMLInputElement>(null);
+  const messageRef = useRef<HTMLTextAreaElement>(null);
 
   const accessKey = import.meta.env.VITE_WEB3FORMS_KEY as string | undefined;
 
@@ -46,6 +49,9 @@ export function ContactSection() {
     const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
+      if (validationErrors.name) nameRef.current?.focus();
+      else if (validationErrors.email) emailRef.current?.focus();
+      else if (validationErrors.message) messageRef.current?.focus();
       return;
     }
 
@@ -76,6 +82,7 @@ export function ContactSection() {
         method: 'POST',
         body: formData,
       });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       if (data.success) {
         setStatus('sent');
@@ -92,14 +99,14 @@ export function ContactSection() {
   };
 
   const getInputClass = (hasError: boolean) =>
-    `w-full rounded-2xl border px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 dark:placeholder:text-white/40 ${
+    `w-full rounded-2xl border px-4 py-3 text-sm outline-none transition placeholder:text-slate-500 dark:placeholder:text-white/50 ${
       hasError
         ? 'border-rose-500/60 bg-rose-500/[0.05] text-slate-900 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20 dark:border-rose-400/50 dark:bg-rose-500/[0.06] dark:text-white dark:focus:border-rose-400 dark:focus:ring-rose-400/20'
         : 'border-slate-900/10 bg-white/60 text-slate-900 focus:border-sky-500/60 focus:bg-white focus:ring-2 focus:ring-sky-500/15 dark:border-white/15 dark:bg-white/[0.04] dark:text-white dark:focus:border-sky-400/60 dark:focus:bg-white/[0.07] dark:focus:ring-sky-400/15'
     }`;
 
   return (
-    <section id="contact" className="scroll-mt-20 py-16 sm:py-20">
+    <section id="contact" className="scroll-mt-24 py-16 sm:py-20">
       <SectionHeader
         icon={Mail}
         eyebrow="Get In Touch"
@@ -133,7 +140,7 @@ export function ContactSection() {
                 </span>
                 <a
                   href={`mailto:${profile.email}`}
-                  className="truncate transition hover:text-sky-600 dark:hover:text-sky-300"
+                  className="truncate rounded-md transition hover:text-sky-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/80 dark:hover:text-sky-300 dark:focus-visible:ring-sky-300/85"
                 >
                   {profile.email}
                 </a>
@@ -173,18 +180,22 @@ export function ContactSection() {
                 Your Name
               </label>
               <input
+                ref={nameRef}
                 id="contact-name"
                 type="text"
+                autoComplete="name"
                 value={name}
                 onChange={(e) => {
                   setName(e.target.value);
                   if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
+                  if (status === 'error') setStatus('idle');
                 }}
                 placeholder="John Doe"
                 aria-invalid={Boolean(errors.name)}
+                aria-describedby={errors.name ? 'contact-name-error' : undefined}
                 className={getInputClass(Boolean(errors.name))}
               />
-              <FieldError message={errors.name} />
+              <FieldError id="contact-name-error" message={errors.name} />
             </div>
 
             <div>
@@ -195,18 +206,22 @@ export function ContactSection() {
                 Your Email
               </label>
               <input
+                ref={emailRef}
                 id="contact-email"
                 type="email"
+                autoComplete="email"
                 value={email}
                 onChange={(e) => {
                   setEmail(e.target.value);
                   if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
+                  if (status === 'error') setStatus('idle');
                 }}
                 placeholder="john@example.com"
                 aria-invalid={Boolean(errors.email)}
+                aria-describedby={errors.email ? 'contact-email-error' : undefined}
                 className={getInputClass(Boolean(errors.email))}
               />
-              <FieldError message={errors.email} />
+              <FieldError id="contact-email-error" message={errors.email} />
             </div>
           </div>
 
@@ -218,18 +233,21 @@ export function ContactSection() {
               Message
             </label>
             <textarea
+              ref={messageRef}
               id="contact-message"
               rows={4}
               value={message}
               onChange={(e) => {
                 setMessage(e.target.value);
                 if (errors.message) setErrors((prev) => ({ ...prev, message: undefined }));
+                if (status === 'error') setStatus('idle');
               }}
               placeholder="Tell me about your project or just say hello..."
               aria-invalid={Boolean(errors.message)}
+              aria-describedby={errors.message ? 'contact-message-error' : undefined}
               className={`${getInputClass(Boolean(errors.message))} resize-none`}
             />
-            <FieldError message={errors.message} />
+            <FieldError id="contact-message-error" message={errors.message} />
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
@@ -239,38 +257,49 @@ export function ContactSection() {
               whileHover={{ scale: 1.03, y: -1 }}
               whileTap={{ scale: 0.97 }}
               transition={springTransition}
-              className="liquid-glass-pill inline-flex cursor-pointer items-center gap-2 rounded-full border-sky-500/40 px-6 py-2.5 text-sm font-medium text-slate-900 shadow-[0_0_20px_rgba(14,165,233,0.18)] transition hover:border-sky-500/70 hover:bg-white disabled:opacity-60 dark:border-sky-300/35 dark:text-white dark:shadow-[0_0_20px_rgba(56,189,248,0.2)] dark:hover:border-sky-300/70 dark:hover:bg-white/20"
+              className="liquid-glass-pill inline-flex cursor-pointer items-center gap-2 rounded-full border-sky-500/40 px-6 py-2.5 text-sm font-medium text-slate-900 shadow-[0_0_20px_rgba(14,165,233,0.18)] transition hover:border-sky-500/70 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/80 disabled:opacity-60 dark:border-sky-300/35 dark:text-white dark:shadow-[0_0_20px_rgba(56,189,248,0.2)] dark:hover:border-sky-300/70 dark:hover:bg-white/20 dark:focus-visible:ring-sky-300/85"
             >
               <Send className="h-4 w-4 text-sky-600 dark:text-sky-300" />
               <span>{status === 'sending' ? 'Sending...' : 'Send Message'}</span>
             </motion.button>
 
-            <AnimatePresence mode="wait">
-              {status === 'sent' && (
-                <motion.span
-                  key="sent"
-                  initial={{ opacity: 0, y: 4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -4 }}
-                  className="liquid-glass-pill inline-flex items-center gap-1.5 rounded-full border-emerald-500/35 px-3.5 py-1.5 text-xs font-medium text-emerald-700 dark:border-emerald-400/30 dark:text-emerald-200"
-                >
-                  <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500 dark:text-emerald-400" />
-                  {accessKey ? 'Message sent successfully!' : 'Opening your email app...'}
-                </motion.span>
-              )}
-              {status === 'error' && (
-                <motion.span
-                  key="error"
-                  initial={{ opacity: 0, y: 4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -4 }}
-                  className="liquid-glass-pill inline-flex items-center gap-1.5 rounded-full border-rose-500/35 px-3.5 py-1.5 text-xs font-medium text-rose-600 dark:border-rose-400/30 dark:text-rose-300"
-                >
-                  <AlertCircle className="h-3.5 w-3.5" />
-                  Something went wrong. Please email me directly.
-                </motion.span>
-              )}
-            </AnimatePresence>
+            <div role="status" aria-live="polite">
+              <AnimatePresence mode="wait">
+                {status === 'sent' && (
+                  <motion.span
+                    key="sent"
+                    initial={{ opacity: 0, y: 4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    className="liquid-glass-pill inline-flex items-center gap-1.5 rounded-full border-emerald-500/35 px-3.5 py-1.5 text-xs font-medium text-emerald-700 dark:border-emerald-400/30 dark:text-emerald-200"
+                  >
+                    <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500 dark:text-emerald-400" />
+                    {accessKey ? 'Message sent successfully!' : 'Draft prepared for your email app.'}
+                  </motion.span>
+                )}
+                {status === 'error' && (
+                  <motion.span
+                    key="error"
+                    initial={{ opacity: 0, y: 4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -4 }}
+                    className="liquid-glass-pill inline-flex flex-wrap items-center gap-1.5 rounded-full border-rose-500/35 px-3.5 py-1.5 text-xs font-medium text-rose-700 dark:border-rose-400/30 dark:text-rose-300"
+                  >
+                    <AlertCircle className="h-3.5 w-3.5 shrink-0" />
+                    <span>
+                      Something went wrong.{' '}
+                      <a
+                        href={`mailto:${profile.email}`}
+                        className="underline underline-offset-2 hover:text-rose-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 dark:hover:text-white"
+                      >
+                        Email me directly
+                      </a>
+                      .
+                    </span>
+                  </motion.span>
+                )}
+              </AnimatePresence>
+            </div>
           </div>
         </motion.form>
       </div>
@@ -278,16 +307,18 @@ export function ContactSection() {
   );
 }
 
-function FieldError({ message }: { message?: string }) {
+function FieldError({ id, message }: { id: string; message?: string }) {
   return (
     <AnimatePresence>
       {message && (
         <motion.p
+          id={id}
+          role="alert"
           initial={{ opacity: 0, y: -4 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -4 }}
           transition={{ duration: 0.18 }}
-          className="mt-1.5 inline-flex items-center gap-1.5 text-xs font-medium text-rose-600 dark:text-rose-300"
+          className="mt-1.5 inline-flex items-center gap-1.5 text-xs font-medium text-rose-700 dark:text-rose-300"
         >
           <AlertCircle className="h-3.5 w-3.5 shrink-0" />
           <span>{message}</span>

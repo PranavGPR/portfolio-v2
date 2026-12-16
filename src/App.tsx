@@ -54,6 +54,7 @@ export default function App() {
     const seen = sessionStorage.getItem('portfolio_loaded') === '1';
     return !(reduced || seen);
   });
+  const [showAllArchive, setShowAllArchive] = useState(false);
   const [theme, setTheme] = useState<ThemeMode>(() => {
     if (typeof window === 'undefined') return 'system';
     const saved = localStorage.getItem('theme');
@@ -129,10 +130,18 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen overflow-x-hidden text-slate-900 dark:text-white">
-      <AnimatePresence>{loading && <Loader onDismiss={dismissLoader} />}</AnimatePresence>
+        <a
+          href="#hero"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[110] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-slate-900 focus:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:focus:bg-[#0b111e] dark:focus:text-white dark:focus-visible:ring-sky-300"
+        >
+          Skip to main content
+        </a>
 
-      <AmbientBackground />
-      <Navbar ready={!loading} theme={theme} onToggleTheme={cycleTheme} />
+        <AnimatePresence>{loading && <Loader onDismiss={dismissLoader} />}</AnimatePresence>
+
+        <AmbientBackground />
+        <div inert={loading || undefined}>
+          <Navbar ready={!loading} theme={theme} onToggleTheme={cycleTheme} />
 
       <motion.main
         initial={{ opacity: 0 }}
@@ -221,7 +230,7 @@ export default function App() {
         </section>
 
         {/* About Section */}
-        <section id="about" className="scroll-mt-20 py-16 sm:py-20">
+        <section id="about" className="scroll-mt-24 py-16 sm:py-20">
           <SectionHeader
             icon={User}
             eyebrow="About Me"
@@ -263,7 +272,7 @@ export default function App() {
                   variants={fadeUpVariants}
                   className="liquid-glass liquid-glass-interactive flex flex-1 flex-col justify-center rounded-3xl px-5 py-4"
                 >
-                  <span className="text-[11px] font-semibold tracking-wider text-sky-600 uppercase dark:text-sky-300">
+                  <span className="text-[11px] font-semibold tracking-wider text-sky-700 uppercase dark:text-sky-300">
                     {item.label}
                   </span>
                   <h3 className="mt-0.5 text-xl font-semibold tracking-normal text-slate-900 dark:text-white">
@@ -280,7 +289,7 @@ export default function App() {
         </section>
 
         {/* Experience Section */}
-        <section id="experience" className="scroll-mt-20 py-16 sm:py-20">
+        <section id="experience" className="scroll-mt-24 py-16 sm:py-20">
           <SectionHeader
             icon={Briefcase}
             eyebrow="Career Journey"
@@ -292,7 +301,7 @@ export default function App() {
             <div className="absolute top-0 bottom-0 left-0 w-0.5 bg-slate-900/10 dark:bg-white/10 md:left-1/2 md:-translate-x-1/2" />
             <motion.div
               style={{ scaleY, transformOrigin: 'top' }}
-              className="absolute top-0 bottom-0 left-0 w-0.5 bg-gradient-to-b from-sky-400 via-cyan-300 to-indigo-400 shadow-[0_0_24px_rgba(56,189,248,0.85)] md:left-1/2 md:-translate-x-1/2"
+              className="absolute top-0 bottom-0 left-0 w-0.5 bg-gradient-to-b from-sky-600 via-cyan-500 to-indigo-600 shadow-[0_0_24px_rgba(56,189,248,0.85)] dark:from-sky-400 dark:via-cyan-300 dark:to-indigo-400 md:left-1/2 md:-translate-x-1/2"
             />
 
             <div className="space-y-12">
@@ -301,9 +310,6 @@ export default function App() {
                   key={`${item.company}-${item.designation}`}
                   item={item}
                   idx={idx}
-                  total={experience.length}
-                  progress={scaleY}
-                  timelineRef={timelineRef}
                 />
               ))}
             </div>
@@ -312,7 +318,7 @@ export default function App() {
         </section>
 
         {/* Core Expertise Section */}
-        <section id="expertise" className="scroll-mt-20 py-16 sm:py-20">
+        <section id="expertise" className="scroll-mt-24 py-16 sm:py-20">
           <SectionHeader
             icon={Cpu}
             eyebrow="Tech Stack"
@@ -365,7 +371,7 @@ export default function App() {
         </section>
 
         {/* Education Section */}
-        <section id="education" className="scroll-mt-20 py-16 sm:py-20">
+        <section id="education" className="scroll-mt-24 py-16 sm:py-20">
           <SectionHeader
             icon={GraduationCap}
             eyebrow="Background"
@@ -402,7 +408,7 @@ export default function App() {
         </section>
 
         {/* Featured Projects Section */}
-        <section id="projects" className="scroll-mt-20 py-16 sm:py-20">
+        <section id="projects" className="scroll-mt-24 py-16 sm:py-20">
           <SectionHeader
             icon={Layers}
             eyebrow="Selected Work"
@@ -419,7 +425,7 @@ export default function App() {
         </section>
 
         {/* Other Projects Section */}
-        <section id="more" className="scroll-mt-20 py-16 sm:py-20">
+        <section id="more" className="scroll-mt-24 py-16 sm:py-20">
           <SectionHeader
             icon={Code2}
             eyebrow="Archive"
@@ -428,7 +434,7 @@ export default function App() {
           />
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {otherProjects.map((project, idx) => (
+            {(showAllArchive ? otherProjects : otherProjects.slice(0, 3)).map((project, idx) => (
               <ProjectCard
                 key={project.title}
                 project={project}
@@ -437,13 +443,26 @@ export default function App() {
               />
             ))}
           </div>
+
+          {otherProjects.length > 3 && (
+            <div className="mt-8 flex justify-center">
+              <button
+                type="button"
+                onClick={() => setShowAllArchive((prev) => !prev)}
+                className="liquid-glass-pill inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full px-5 py-2.5 text-xs font-medium text-slate-800 transition hover:text-slate-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/80 dark:text-white/90 dark:hover:text-white dark:focus-visible:ring-sky-300/85"
+              >
+                {showAllArchive ? 'Show Less' : `View All Archive (${otherProjects.length})`}
+              </button>
+            </div>
+          )}
         </section>
 
         <ContactSection />
 
         <Footer />
       </motion.main>
-    </div>
+        </div>
+      </div>
     </MotionConfig>
   );
 }

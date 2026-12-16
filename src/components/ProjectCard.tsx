@@ -58,28 +58,30 @@ export function ProjectCard({ project, index, compact = false }: ProjectCardProp
             <div className="flex items-center gap-1.5">
               {project.repo && (
                 <motion.a
-                  whileHover={{ scale: 1.12 }}
-                  whileTap={{ scale: 0.92 }}
+                  whileHover={{ scale: 1.08 }}
+                  whileTap={{ scale: 0.94 }}
                   href={project.repo}
                   target="_blank"
                   rel="noreferrer"
                   aria-label={`${project.title} GitHub`}
-                  className="rounded-full border border-slate-900/10 bg-white/70 p-2 text-slate-600 transition hover:border-slate-900/25 hover:bg-white hover:text-slate-950 dark:border-white/10 dark:bg-white/5 dark:text-white/70 dark:hover:border-white/30 dark:hover:bg-white/15 dark:hover:text-white"
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-900/10 bg-white/70 text-slate-700 transition hover:border-slate-900/25 hover:bg-white hover:text-slate-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/80 dark:border-white/10 dark:bg-white/5 dark:text-white/75 dark:hover:border-white/30 dark:hover:bg-white/15 dark:hover:text-white dark:focus-visible:ring-sky-300/85"
                 >
                   <GithubIcon className="h-4 w-4" />
                 </motion.a>
               )}
-              <motion.a
-                whileHover={{ scale: 1.12 }}
-                whileTap={{ scale: 0.92 }}
-                href={project.link}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`${project.title} Live`}
-                className="rounded-full border border-slate-900/10 bg-white/70 p-2 text-slate-600 transition hover:border-slate-900/25 hover:bg-white hover:text-slate-950 dark:border-white/10 dark:bg-white/5 dark:text-white/70 dark:hover:border-white/30 dark:hover:bg-white/15 dark:hover:text-white"
-              >
-                <ArrowUpRight className="h-4 w-4" />
-              </motion.a>
+              {project.link && (
+                <motion.a
+                  whileHover={{ scale: 1.08 }}
+                  whileTap={{ scale: 0.94 }}
+                  href={project.link}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`${project.title} Live`}
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-900/10 bg-white/70 text-slate-700 transition hover:border-slate-900/25 hover:bg-white hover:text-slate-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/80 dark:border-white/10 dark:bg-white/5 dark:text-white/75 dark:hover:border-white/30 dark:hover:bg-white/15 dark:hover:text-white dark:focus-visible:ring-sky-300/85"
+                >
+                  <ArrowUpRight className="h-4 w-4" />
+                </motion.a>
+              )}
             </div>
           </div>
 
@@ -106,6 +108,8 @@ export function ProjectCard({ project, index, compact = false }: ProjectCardProp
   }
 
   const reverseOnDesktop = index % 2 === 1;
+  const primaryHref = project.link ?? project.repo ?? '#projects';
+  const isLive = Boolean(project.link);
 
   return (
     <motion.article
@@ -122,10 +126,11 @@ export function ProjectCard({ project, index, compact = false }: ProjectCardProp
         }`}
       >
         <a
-          href={project.link}
+          href={primaryHref}
           target="_blank"
           rel="noreferrer"
-          className="liquid-glass liquid-glass-interactive group relative block overflow-hidden rounded-3xl p-2"
+          aria-label={`${project.title} — ${isLive ? 'Live Preview' : 'View Source'} (opens in new tab)`}
+          className="liquid-glass liquid-glass-interactive group relative block overflow-hidden rounded-3xl p-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/80 dark:focus-visible:ring-sky-300/85"
         >
           <div className="relative aspect-video max-h-56 overflow-hidden rounded-2xl border border-slate-900/10 bg-slate-100 dark:border-white/10 dark:bg-[#080b12] sm:max-h-64 lg:max-h-none">
             {project.image && (
@@ -133,7 +138,7 @@ export function ProjectCard({ project, index, compact = false }: ProjectCardProp
                 src={project.image}
                 alt={project.title}
                 loading="lazy"
-                className="animate-project-scroll block h-auto w-full group-hover:[animation-play-state:paused]"
+                className="animate-project-scroll block h-auto w-full group-hover:[animation-play-state:paused] group-focus-within:[animation-play-state:paused]"
               />
             )}
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-900/35 via-transparent to-transparent dark:from-[#06070a]/75" />
@@ -141,9 +146,9 @@ export function ProjectCard({ project, index, compact = false }: ProjectCardProp
             {/* Glossy sheen sweep */}
             <span className="pointer-events-none absolute inset-y-0 left-0 w-24 -translate-x-32 skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[560px] dark:via-white/25" />
 
-            {/* Floating Live Preview badge */}
-            <span className="liquid-glass-pill absolute right-3 bottom-3 inline-flex translate-y-2 items-center gap-1 rounded-full px-3 py-1 text-xs font-medium text-slate-900 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 dark:text-white">
-              <span>Live Preview</span>
+            {/* Floating Preview / Source badge */}
+            <span className="liquid-glass-pill absolute right-3 bottom-3 inline-flex translate-y-2 items-center gap-1 rounded-full px-3 py-1 text-xs font-medium text-slate-900 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 dark:text-white">
+              <span>{isLive ? 'Live Preview' : 'View Source'}</span>
               <ArrowUpRight className="h-3.5 w-3.5 text-sky-600 dark:text-sky-300" />
             </span>
           </div>
@@ -188,17 +193,19 @@ export function ProjectCard({ project, index, compact = false }: ProjectCardProp
             reverseOnDesktop ? 'lg:justify-end' : ''
           }`}
         >
-          <motion.a
-            whileHover={{ scale: 1.05, y: -1 }}
-            whileTap={{ scale: 0.95 }}
-            href={project.link}
-            target="_blank"
-            rel="noreferrer"
-            className="liquid-glass-pill inline-flex items-center gap-1.5 rounded-full border-sky-500/35 px-4 py-2 text-xs font-medium text-slate-900 transition hover:border-sky-500/70 hover:bg-white dark:border-sky-300/35 dark:text-white dark:hover:border-sky-300/70 dark:hover:bg-white/20"
-          >
-            <span>Live Preview</span>
-            <ArrowUpRight className="h-3.5 w-3.5 text-sky-600 dark:text-sky-300" />
-          </motion.a>
+          {project.link && (
+            <motion.a
+              whileHover={{ scale: 1.05, y: -1 }}
+              whileTap={{ scale: 0.95 }}
+              href={project.link}
+              target="_blank"
+              rel="noreferrer"
+              className="liquid-glass-pill inline-flex min-h-[44px] items-center gap-1.5 rounded-full border-sky-500/35 px-4 py-2 text-xs font-medium text-slate-900 transition hover:border-sky-500/70 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/80 dark:border-sky-300/35 dark:text-white dark:hover:border-sky-300/70 dark:hover:bg-white/20 dark:focus-visible:ring-sky-300/85"
+            >
+              <span>Live Preview</span>
+              <ArrowUpRight className="h-3.5 w-3.5 text-sky-600 dark:text-sky-300" />
+            </motion.a>
+          )}
           {project.repo && (
             <motion.a
               whileHover={{ scale: 1.05, y: -1 }}
@@ -206,7 +213,7 @@ export function ProjectCard({ project, index, compact = false }: ProjectCardProp
               href={project.repo}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full border border-slate-900/15 bg-white/70 px-4 py-2 text-xs font-medium text-slate-700 transition hover:border-slate-900/30 hover:bg-white hover:text-slate-950 dark:border-white/15 dark:bg-white/5 dark:text-white/85 dark:hover:border-white/30 dark:hover:bg-white/15 dark:hover:text-white"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-slate-900/15 bg-white/70 px-4 py-2 text-xs font-medium text-slate-700 transition hover:border-slate-900/30 hover:bg-white hover:text-slate-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/80 dark:border-white/15 dark:bg-white/5 dark:text-white/85 dark:hover:border-white/30 dark:hover:bg-white/15 dark:hover:text-white dark:focus-visible:ring-sky-300/85"
             >
               <GithubIcon className="h-3.5 w-3.5" />
               <span>Source</span>
