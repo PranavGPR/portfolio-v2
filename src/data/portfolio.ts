@@ -43,27 +43,27 @@ export const profile = {
 };
 
 export const about = {
-  title: 'Engineering scalable systems with clean design.',
+  title: 'Designing resilient systems from the inside out.',
   paragraphs: [
-    'I am a Software Developer at Zoho with over four years of experience building scalable, high-performance solutions for enterprise SaaS applications. My work primarily focuses on backend engineering, where I design, develop, and optimize systems that power critical capabilities within Zoho CRM.',
-    'I have hands-on experience building product integrations and developing event-driven workflows using Apache Kafka and queue-based consumer architectures. I have also contributed to AI-powered CRM features, delivering solutions that improve automation, performance, and user productivity while maintaining reliability at scale.',
-    'Beyond implementation, I enjoy analyzing complex engineering problems, improving system performance, and building maintainable software that balances scalability, efficiency, and long-term sustainability.',
+    'Over the past four years at Zoho, I have focused on the backend systems that keep enterprise SaaS running at scale—designing, optimizing, and scaling core capabilities inside Zoho CRM.',
+    'My work spans high-scale product integrations, event-driven pipelines powered by Apache Kafka and queue-based consumers, and database query optimization. Lately, I have also been building AI-powered CRM features that automate workflows and boost productivity without compromising reliability.',
+    'What drives me most is untangling complex engineering bottlenecks—turning high-throughput problems into clean, maintainable architecture built to last.',
   ],
   highlights: [
     {
       label: 'Experience',
       value: '4+ Years',
-      detail: 'Building enterprise SaaS & Zoho CRM backend systems',
+      detail: 'Scaling enterprise SaaS & Zoho CRM backend systems',
     },
     {
       label: 'Architecture',
       value: 'Event-Driven',
-      detail: 'Apache Kafka, queue-based consumers & high-scale integrations',
+      detail: 'Apache Kafka, async consumers & high-scale integrations',
     },
     {
       label: 'Innovation',
       value: 'AI-Powered',
-      detail: 'Delivering intelligent CRM automation & productivity features',
+      detail: 'Intelligent CRM automation built for production scale',
     },
   ],
 };

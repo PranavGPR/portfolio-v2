@@ -48,8 +48,16 @@ export default function App() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), 1620);
-    return () => clearTimeout(timer);
+    window.scrollTo(0, 0);
+    document.body.style.overflow = 'hidden';
+    const timer = setTimeout(() => {
+      setLoading(false);
+      document.body.style.overflow = '';
+    }, 1620);
+    return () => {
+      clearTimeout(timer);
+      document.body.style.overflow = '';
+    };
   }, []);
 
   const timelineRef = useRef<HTMLDivElement>(null);
@@ -69,9 +77,14 @@ export default function App() {
       <AnimatePresence>{loading && <Loader />}</AnimatePresence>
 
       <AmbientBackground />
-      <Navbar />
+      <Navbar ready={!loading} />
 
-      <main className="relative z-10 mx-auto max-w-5xl px-5 pb-12 sm:px-8">
+      <motion.main
+        initial={{ opacity: 0 }}
+        animate={{ opacity: loading ? 0 : 1 }}
+        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+        className="relative z-10 mx-auto max-w-5xl px-5 pb-12 sm:px-8"
+      >
         {/* Hero Section */}
         <section
           id="hero"
@@ -79,7 +92,7 @@ export default function App() {
         >
           <motion.div
             initial="hidden"
-            animate="visible"
+            animate={loading ? 'hidden' : 'visible'}
             variants={fadeUpVariants}
             className="relative py-8 sm:py-12"
           >
@@ -147,32 +160,26 @@ export default function App() {
             whileInView="visible"
             viewport={{ once: true, amount: 0.15 }}
             variants={fadeUpVariants}
-            className="grid gap-6 lg:grid-cols-12"
+            className="mt-18 grid gap-6 sm:mt-20 lg:grid-cols-12"
           >
-            <div className="liquid-glass liquid-glass-interactive flex flex-col justify-between gap-6 rounded-3xl p-7 sm:p-8 lg:col-span-8">
-              <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
-                {/* Soft-blended Liquid Glass portrait */}
-                <div className="relative mx-auto h-32 w-32 shrink-0 overflow-hidden rounded-full border border-white/20 bg-white/5 p-1 shadow-[0_0_28px_rgba(56,189,248,0.2)] sm:mx-0 sm:h-36 sm:w-36">
-                  <img
-                    src="/me.jpg"
-                    alt={profile.name}
-                    className="h-full w-full rounded-full object-cover object-center [mask-image:radial-gradient(circle,black_62%,transparent_100%)]"
-                  />
-                </div>
-
-                <div className="space-y-4 text-sm leading-relaxed tracking-[0.01em] text-white/75 sm:text-base">
-                  <p>{about.paragraphs[0]}</p>
-                </div>
+            <div className="liquid-glass liquid-glass-interactive relative flex flex-col justify-between rounded-3xl px-7 pt-[90px] pb-7 sm:px-8 sm:pt-[98px] sm:pb-8 lg:col-span-8">
+              {/* Circular portrait centered on the top border */}
+              <div className="absolute -top-[72px] left-1/2 h-36 w-36 -translate-x-1/2 overflow-hidden rounded-full border border-white/25 bg-[#090d16]/90 p-1.5 shadow-[0_0_32px_rgba(56,189,248,0.28)] backdrop-blur-xl sm:-top-20 sm:h-40 sm:w-40">
+                <img
+                  src="/me.jpg"
+                  alt={profile.name}
+                  className="h-full w-full scale-125 rounded-full object-cover object-[center_72%]"
+                />
               </div>
 
               <div className="space-y-4 text-sm leading-relaxed tracking-[0.01em] text-white/75 sm:text-base">
-                {about.paragraphs.slice(1).map((paragraph, idx) => (
+                {about.paragraphs.map((paragraph, idx) => (
                   <p key={idx}>{paragraph}</p>
                 ))}
               </div>
             </div>
 
-            <div className="flex flex-col justify-between gap-4 lg:col-span-4">
+            <div className="flex flex-col justify-between gap-3 lg:col-span-4">
               {about.highlights.map((item, idx) => (
                 <motion.div
                   key={item.label}
@@ -181,15 +188,15 @@ export default function App() {
                   viewport={{ once: true, amount: 0.2 }}
                   custom={idx}
                   variants={fadeUpVariants}
-                  className="liquid-glass liquid-glass-interactive flex-1 rounded-3xl p-6"
+                  className="liquid-glass liquid-glass-interactive flex flex-1 flex-col justify-center rounded-3xl px-5 py-4"
                 >
-                  <span className="text-xs font-semibold tracking-wider text-sky-300 uppercase">
+                  <span className="text-[11px] font-semibold tracking-wider text-sky-300 uppercase">
                     {item.label}
                   </span>
-                  <h3 className="mt-1.5 text-2xl font-semibold tracking-normal text-white">
+                  <h3 className="mt-0.5 text-xl font-semibold tracking-normal text-white">
                     {item.value}
                   </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-white/65">
+                  <p className="mt-1 text-xs leading-relaxed text-white/65">
                     {item.detail}
                   </p>
                 </motion.div>
@@ -360,7 +367,7 @@ export default function App() {
         </section>
 
         <Footer />
-      </main>
+      </motion.main>
     </div>
     </MotionConfig>
   );

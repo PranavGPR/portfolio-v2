@@ -21,7 +21,7 @@ const SECTION_IDS = [
 ];
 
 /** Floating Liquid Glass navigation dock with scroll-synced active pill & glossy hover. */
-export function Navbar() {
+export function Navbar({ ready = true }: { ready?: boolean }) {
   const [hoveredNav, setHoveredNav] = useState<string | null>(null);
   const [activeNav, setActiveNav] = useState<string | null>(null);
 
@@ -58,8 +58,8 @@ export function Navbar() {
   return (
     <motion.header
       initial={{ opacity: 0, y: -24 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ ...springTransition, delay: 0.1 }}
+      animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: -24 }}
+      transition={{ ...springTransition, delay: ready ? 0.15 : 0 }}
       className="fixed top-5 left-1/2 z-50 -translate-x-1/2"
     >
       <nav

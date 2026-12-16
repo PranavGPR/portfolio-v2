@@ -23,8 +23,8 @@ export default function Loader() {
     <motion.div
       key="loader"
       initial={{ opacity: 1 }}
-      exit={{ opacity: 0, scale: 1.04 }}
-      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-[#06070a]"
     >
       {/* Full-viewport expanding light bloom emerging from the monogram */}
@@ -73,10 +73,10 @@ export default function Loader() {
         viewBox="0 0 70 110"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        initial={{ scale: 0.9, opacity: 0.25 }}
+        initial={{ scale: 0.94, opacity: 0.25 }}
         animate={{ scale: 1, opacity: 1 }}
-        exit={{ scale: 1.08, opacity: 0 }}
-        transition={{ duration: 1.8, ease: [0.22, 1, 0.36, 1] }}
+        exit={{ opacity: 0, transition: { duration: 0.45, ease: 'easeOut' } }}
+        transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
         className="relative z-10 drop-shadow-[0_0_28px_rgba(125,211,252,0.45)]"
       >
         <defs>
