@@ -1,8 +1,12 @@
-import { motion } from 'framer-motion';
+import {
+  motion,
+  useMotionTemplate,
+  useMotionValue,
+} from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import type { ProjectItem } from '../data/portfolio';
 import { GithubIcon } from './Icons';
-import { fadeUpVariants, springTransition } from './SectionHeader';
+import { springTransition } from './SectionHeader';
 
 interface ProjectCardProps {
   project: ProjectItem;
@@ -10,29 +14,77 @@ interface ProjectCardProps {
   compact?: boolean;
 }
 
-/** Reusable Liquid Glass project card for both featured and secondary projects. */
+/** Reusable Liquid Glass project card with cursor specular spotlight and glossy preview hover. */
 export function ProjectCard({ project, index, compact = false }: ProjectCardProps) {
+  const mouseX = useMotionValue(-300);
+  const mouseY = useMotionValue(-300);
+  const spotlight = useMotionTemplate`radial-gradient(320px circle at ${mouseX}px ${mouseY}px, rgba(56, 189, 248, 0.14), transparent 75%)`;
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    mouseX.set(e.clientX - rect.left);
+    mouseY.set(e.clientY - rect.top);
+  };
+
   return (
     <motion.article
-      initial="hidden"
-      whileInView="visible"
-      whileHover={{ y: -4, scale: 1.01 }}
-      transition={springTransition}
+      initial={{ opacity: 0, y: 24, scale: 0.97 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      whileHover={{ y: -5, scale: 1.01 }}
+      transition={{ ...springTransition, delay: index * 0.06 }}
       viewport={{ once: true, amount: 0.15 }}
-      custom={index}
-      variants={fadeUpVariants}
-      className={`liquid-glass liquid-glass-interactive flex flex-col justify-between rounded-3xl ${
+      onMouseMove={handleMouseMove}
+      onMouseLeave={() => {
+        mouseX.set(-300);
+        mouseY.set(-300);
+      }}
+      className={`liquid-glass liquid-glass-interactive group relative flex flex-col justify-between overflow-hidden rounded-3xl ${
         compact ? 'p-5' : 'p-6'
       }`}
     >
-      <div>
+      {/* Cursor-tracking specular light on desktop */}
+      <motion.div
+        aria-hidden="true"
+        style={{ background: spotlight }}
+        className="pointer-events-none absolute inset-0 hidden opacity-0 transition-opacity duration-300 group-hover:opacity-100 md:block"
+      />
+
+      <div className="relative z-10">
+        {project.image && !compact && (
+          <a
+            href={project.link}
+            target="_blank"
+            rel="noreferrer"
+            className="relative mb-4 block aspect-video overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03]"
+          >
+            <img
+              src={project.image}
+              alt={project.title}
+              loading="lazy"
+              className="animate-project-scroll block h-auto w-full group-hover:[animation-play-state:paused]"
+            />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#06070a]/75 via-transparent to-transparent" />
+
+            {/* Glossy sheen sweep across preview on hover */}
+            <span className="pointer-events-none absolute inset-y-0 left-0 w-24 -translate-x-32 skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[520px]" />
+
+            {/* Floating Live badge */}
+            <span className="liquid-glass-pill absolute right-3 bottom-3 inline-flex translate-y-2 items-center gap-1 rounded-full px-3 py-1 text-[11px] font-medium text-white opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+              <span>Live Preview</span>
+              <ArrowUpRight className="h-3 w-3 text-sky-300" />
+            </span>
+          </a>
+        )}
+
         <div className="mb-3 flex items-center justify-between gap-2">
           <span className="rounded-full border border-white/15 bg-white/5 px-3 py-0.5 text-[11px] font-medium text-sky-200/90">
             {project.type}
           </span>
           <div className="flex items-center gap-1.5">
             {project.repo && (
-              <a
+              <motion.a
+                whileHover={{ scale: 1.12 }}
+                whileTap={{ scale: 0.92 }}
                 href={project.repo}
                 target="_blank"
                 rel="noreferrer"
@@ -40,9 +92,11 @@ export function ProjectCard({ project, index, compact = false }: ProjectCardProp
                 className="rounded-full border border-white/10 bg-white/5 p-2 text-white/70 transition hover:border-white/30 hover:bg-white/15 hover:text-white"
               >
                 <GithubIcon className="h-4 w-4" />
-              </a>
+              </motion.a>
             )}
-            <a
+            <motion.a
+              whileHover={{ scale: 1.12 }}
+              whileTap={{ scale: 0.92 }}
               href={project.link}
               target="_blank"
               rel="noreferrer"
@@ -50,12 +104,12 @@ export function ProjectCard({ project, index, compact = false }: ProjectCardProp
               className="rounded-full border border-white/10 bg-white/5 p-2 text-white/70 transition hover:border-white/30 hover:bg-white/15 hover:text-white"
             >
               <ArrowUpRight className="h-4 w-4" />
-            </a>
+            </motion.a>
           </div>
         </div>
 
         <h3
-          className={`font-semibold tracking-normal text-white ${
+          className={`font-semibold tracking-normal text-white transition-colors duration-300 group-hover:text-sky-100 ${
             compact ? 'text-lg' : 'text-xl'
           }`}
         >
@@ -66,11 +120,11 @@ export function ProjectCard({ project, index, compact = false }: ProjectCardProp
         </p>
       </div>
 
-      <div className="mt-5 flex flex-wrap gap-1.5">
+      <div className="relative z-10 mt-5 flex flex-wrap gap-1.5">
         {project.stack.map((tech) => (
           <span
             key={tech}
-            className="rounded-full border border-white/10 bg-white/[0.06] px-3 py-1 text-xs font-medium text-white/80"
+            className="rounded-full border border-white/10 bg-white/[0.06] px-3 py-1 text-xs font-medium text-white/80 transition-colors duration-300 group-hover:border-sky-300/25 group-hover:bg-white/[0.09]"
           >
             {tech}
           </span>

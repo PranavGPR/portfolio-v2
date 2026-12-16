@@ -11,9 +11,9 @@ const pathVariants = {
     fillOpacity: 1,
     strokeOpacity: 0.85,
     transition: {
-      pathLength: { duration: 1.0, ease: 'easeInOut' as const },
-      fillOpacity: { duration: 0.45, delay: 0.85, ease: 'easeOut' as const },
-      strokeOpacity: { duration: 0.85, ease: 'easeIn' as const },
+      pathLength: { duration: 1.35, ease: 'easeInOut' as const },
+      fillOpacity: { duration: 0.55, delay: 1.15, ease: 'easeOut' as const },
+      strokeOpacity: { duration: 0.9, ease: 'easeIn' as const },
     },
   },
 };
@@ -24,45 +24,45 @@ export default function Loader() {
       key="loader"
       initial={{ opacity: 1 }}
       exit={{ opacity: 0, scale: 1.04 }}
-      transition={{ duration: 0.45, ease: 'easeInOut' }}
+      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
       className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-[#06070a]"
     >
-      {/* Core light bloom emerging from the monogram (pre-feathered radial gradient for 60fps) */}
+      {/* Full-viewport expanding light bloom emerging from the monogram */}
       <motion.div
-        initial={{ scale: 0.15, opacity: 0 }}
+        initial={{ scale: 0.04, opacity: 0 }}
         animate={{
-          scale: [0.15, 1.1, 3.2],
-          opacity: [0, 0.85, 0.45],
+          scale: [0.04, 0.55, 1.65],
+          opacity: [0, 0.9, 0.55],
         }}
         transition={{
-          duration: 1.85,
-          times: [0, 0.65, 1],
+          duration: 2.3,
+          times: [0, 0.55, 1],
           ease: 'easeOut',
         }}
-        className="pointer-events-none absolute h-96 w-96 rounded-full will-change-transform"
+        className="pointer-events-none absolute h-[130vmax] w-[130vmax] rounded-full will-change-transform"
         style={{
           background:
-            'radial-gradient(circle, rgba(125,211,252,0.48) 0%, rgba(56,189,248,0.18) 38%, rgba(99,102,241,0.06) 68%, transparent 100%)',
+            'radial-gradient(circle, rgba(125,211,252,0.42) 0%, rgba(56,189,248,0.22) 35%, rgba(99,102,241,0.12) 65%, transparent 90%)',
         }}
       />
 
-      {/* Secondary indigo-cyan aura expanding outward */}
+      {/* Secondary indigo-cyan aura flooding the screen */}
       <motion.div
-        initial={{ scale: 0.2, opacity: 0 }}
+        initial={{ scale: 0.06, opacity: 0 }}
         animate={{
-          scale: [0.2, 1.4, 4.5],
-          opacity: [0, 0.5, 0.22],
+          scale: [0.06, 0.7, 1.85],
+          opacity: [0, 0.55, 0.3],
         }}
         transition={{
-          duration: 1.85,
-          delay: 0.25,
-          times: [0, 0.6, 1],
+          duration: 2.3,
+          delay: 0.15,
+          times: [0, 0.55, 1],
           ease: 'easeOut',
         }}
-        className="pointer-events-none absolute h-[420px] w-[420px] rounded-full will-change-transform"
+        className="pointer-events-none absolute h-[140vmax] w-[140vmax] rounded-full will-change-transform"
         style={{
           background:
-            'radial-gradient(circle, rgba(99,102,241,0.28) 0%, rgba(99,102,241,0.08) 45%, transparent 72%)',
+            'radial-gradient(circle, rgba(99,102,241,0.28) 0%, rgba(56,189,248,0.14) 45%, transparent 85%)',
         }}
       />
 
@@ -75,8 +75,8 @@ export default function Loader() {
         xmlns="http://www.w3.org/2000/svg"
         initial={{ scale: 0.9, opacity: 0.25 }}
         animate={{ scale: 1, opacity: 1 }}
-        exit={{ scale: 1.12, opacity: 0 }}
-        transition={{ duration: 1.1, ease: 'easeOut' }}
+        exit={{ scale: 1.08, opacity: 0 }}
+        transition={{ duration: 1.8, ease: [0.22, 1, 0.36, 1] }}
         className="relative z-10 drop-shadow-[0_0_28px_rgba(125,211,252,0.45)]"
       >
         <defs>

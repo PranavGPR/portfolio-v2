@@ -19,7 +19,13 @@ export interface ProjectItem {
   stack: string[];
   link: string;
   repo?: string;
+  image?: string;
   description: string;
+}
+
+export interface ExpertiseGroup {
+  category: string;
+  skills: string[];
 }
 
 export const profile = {
@@ -62,19 +68,41 @@ export const about = {
   ],
 };
 
-export const coreExpertise: string[] = [
-  'Distributed Systems',
-  'Event-Driven Architecture',
-  'Apache Kafka',
-  'AI-Powered SaaS Features',
-  'High-Scale Integrations',
-  'Core Java & Spring Boot',
-  'TypeScript & JavaScript',
-  'React.js & Next.js',
-  'Node.js & Express',
-  'PostgreSQL & MySQL',
-  'MongoDB & GraphQL',
-  'Figma & UI Design',
+export const expertiseGroups: ExpertiseGroup[] = [
+  {
+    category: 'Backend & Systems',
+    skills: [
+      'Java',
+      'Spring Boot',
+      'Apache Kafka',
+      'Node.js',
+      'Express',
+      'Distributed Systems',
+      'Event-Driven',
+      'Integrations',
+    ],
+  },
+  {
+    category: 'Frontend',
+    skills: [
+      'TypeScript',
+      'React.js',
+      'Next.js',
+      'Redux',
+      'Tailwind CSS',
+      'Figma',
+    ],
+  },
+  {
+    category: 'Data & AI',
+    skills: [
+      'PostgreSQL',
+      'MySQL',
+      'MongoDB',
+      'GraphQL',
+      'AI Features',
+    ],
+  },
 ];
 
 export const experience: ExperienceItem[] = [
@@ -136,6 +164,7 @@ export const featuredProjects: ProjectItem[] = [
   {
     type: 'Featured Project',
     title: 'Bonafide Generator',
+    image: '/projects/bonafide-generator.jpg',
     stack: ['ReactJS', 'Styled Components', '@react-pdf/renderer'],
     link: 'https://bonafide-generator.netlify.app/',
     repo: 'https://github.com/sank2000/bonafide-generator',
@@ -145,6 +174,7 @@ export const featuredProjects: ProjectItem[] = [
   {
     type: 'Featured Project',
     title: 'Savory API — Food Ordering API',
+    image: '/projects/Savory-api.jpg',
     stack: ['Node.js', 'Express', 'MySQL', 'Swagger'],
     link: 'https://savory-api.herokuapp.com/',
     repo: 'https://github.com/PranavGPR/savory-api',
@@ -154,6 +184,7 @@ export const featuredProjects: ProjectItem[] = [
   {
     type: 'Featured Project',
     title: 'Infinite Loop Club Website',
+    image: '/projects/infinite-loop-club.jpg',
     stack: ['ReactJS', 'Styled Components'],
     link: 'https://infinite-loop-club.netlify.app/',
     repo: 'https://github.com/Infinite-Loop-Club/club-site',
@@ -163,6 +194,7 @@ export const featuredProjects: ProjectItem[] = [
   {
     type: 'Featured Project',
     title: 'FullyCart',
+    image: '/projects/fullycart.jpg',
     stack: ['ReactJS', 'Redux', 'Node.js', 'Express', 'MongoDB'],
     link: 'https://fullycart.herokuapp.com/',
     repo: 'https://github.com/PranavGPR/FullyCart',
@@ -172,6 +204,7 @@ export const featuredProjects: ProjectItem[] = [
   {
     type: 'Collaborated Project',
     title: '7Days - 50Projects',
+    image: '/projects/7days50projects.jpg',
     stack: ['NextJS', 'ReactJS', 'Styled Components', 'TypeScript'],
     link: 'https://7days50projects.vercel.app/',
     repo: 'https://github.com/benxene/7days-50projects',

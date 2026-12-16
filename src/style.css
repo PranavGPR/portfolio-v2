@@ -109,3 +109,26 @@
   background-size: 200% auto;
   animation: gradient-flow 6s ease infinite;
 }
+
+@keyframes project-scroll {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-50%);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.animate-project-scroll {
+  animation: project-scroll 24s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-project-scroll {
+    animation: none;
+  }
+}
