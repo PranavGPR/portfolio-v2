@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
-import { Moon, Sun } from 'lucide-react';
-import { springTransition } from './SectionHeader';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Monitor, Moon, Sun } from 'lucide-react';
+import type { ThemeMode } from '../App';
 
 const NAV_ITEMS = [
   { href: '#about', label: 'About' },
@@ -22,13 +22,20 @@ const TRACKED_SECTIONS = [
 
 interface NavbarProps {
   ready?: boolean;
-  theme: 'light' | 'dark';
+  theme: ThemeMode;
   onToggleTheme: () => void;
 }
 
-/** Floating Liquid Glass navigation dock with scroll-synced active pill & theme toggle. */
+const THEME_LABELS: Record<ThemeMode, string> = {
+  system: 'Theme: System',
+  light: 'Theme: Light',
+  dark: 'Theme: Dark',
+};
+
+/** Floating Liquid Glass navigation dock with scroll-synced active pill & 3-way theme toggle. */
 export function Navbar({ ready = true, theme, onToggleTheme }: NavbarProps) {
   const [hoveredNav, setHoveredNav] = useState<string | null>(null);
+  const [hoveredTheme, setHoveredTheme] = useState(false);
   const [activeNav, setActiveNav] = useState<string | null>(null);
 
   useEffect(() => {
@@ -71,17 +78,19 @@ export function Navbar({ ready = true, theme, onToggleTheme }: NavbarProps) {
 
   return (
     <motion.header
-      initial={{ opacity: 0, y: -24 }}
-      animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: -24 }}
-      transition={{ ...springTransition, delay: ready ? 0.15 : 0 }}
+      initial={{ opacity: 0 }}
+      animate={ready ? { opacity: 1 } : { opacity: 0 }}
+      transition={{ duration: 0.45, delay: ready ? 0.1 : 0 }}
       className="fixed top-5 left-1/2 z-50 -translate-x-1/2"
     >
       <nav
         aria-label="Primary"
         onMouseLeave={() => setHoveredNav(null)}
-        className="liquid-glass-pill group relative flex max-w-[calc(100vw-1rem)] items-center gap-0.5 overflow-hidden rounded-full px-1.5 py-1.5 text-[11px] font-medium text-slate-700 dark:text-white/80 sm:gap-1 sm:px-2 sm:text-sm"
+        className="liquid-glass-pill group relative flex max-w-[calc(100vw-1rem)] items-center gap-0.5 rounded-full px-1.5 py-1.5 text-[11px] font-medium text-slate-700 dark:text-white/80 sm:gap-1 sm:px-2 sm:text-sm"
       >
-        <span className="pointer-events-none absolute inset-y-0 left-0 w-16 -translate-x-24 skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[420px] dark:via-white/20" />
+        <span className="pointer-events-none absolute inset-0 overflow-hidden rounded-full">
+          <span className="absolute inset-y-0 left-0 w-16 -translate-x-24 skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[420px] dark:via-white/20" />
+        </span>
 
         {NAV_ITEMS.map((item) => {
           const isHighlighted = currentPill === item.href;
@@ -113,28 +122,49 @@ export function Navbar({ ready = true, theme, onToggleTheme }: NavbarProps) {
 
         <span className="mx-0.5 h-4 w-px bg-slate-900/10 dark:bg-white/15" />
 
-        <motion.button
-          type="button"
-          onClick={onToggleTheme}
-          whileHover={{ scale: 1.08 }}
-          whileTap={{ scale: 0.92 }}
-          aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-          title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-          className="relative z-10 flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-slate-700 transition hover:bg-slate-900/10 hover:text-slate-950 dark:text-white/80 dark:hover:bg-white/15 dark:hover:text-white sm:h-8 sm:w-8"
+        <div
+          className="relative"
+          onMouseEnter={() => setHoveredTheme(true)}
+          onMouseLeave={() => setHoveredTheme(false)}
         >
-          <motion.span
-            key={theme}
-            initial={{ rotate: -45, scale: 0.7, opacity: 0 }}
-            animate={{ rotate: 0, scale: 1, opacity: 1 }}
-            transition={{ duration: 0.25 }}
+          <motion.button
+            type="button"
+            onClick={onToggleTheme}
+            whileHover={{ scale: 1.08 }}
+            whileTap={{ scale: 0.92 }}
+            aria-label={THEME_LABELS[theme]}
+            className="relative z-10 flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-slate-700 transition hover:bg-slate-900/10 hover:text-slate-950 dark:text-white/80 dark:hover:bg-white/15 dark:hover:text-white sm:h-8 sm:w-8"
           >
-            {theme === 'dark' ? (
-              <Sun className="h-4 w-4 text-amber-300" />
-            ) : (
-              <Moon className="h-4 w-4 text-sky-600" />
+            <motion.span
+              key={theme}
+              initial={{ rotate: -45, scale: 0.7, opacity: 0 }}
+              animate={{ rotate: 0, scale: 1, opacity: 1 }}
+              transition={{ duration: 0.25 }}
+            >
+              {theme === 'dark' ? (
+                <Moon className="h-4 w-4 text-sky-300" />
+              ) : theme === 'light' ? (
+                <Sun className="h-4 w-4 text-amber-500" />
+              ) : (
+                <Monitor className="h-4 w-4 text-sky-600 dark:text-sky-300" />
+              )}
+            </motion.span>
+          </motion.button>
+
+          <AnimatePresence>
+            {hoveredTheme && (
+              <motion.span
+                initial={{ opacity: 0, y: 6, scale: 0.92 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 4, scale: 0.92 }}
+                transition={{ duration: 0.16 }}
+                className="liquid-glass-pill pointer-events-none absolute top-11 right-0 z-30 rounded-full px-2.5 py-1 text-[11px] font-medium whitespace-nowrap text-slate-900 shadow-lg dark:text-white"
+              >
+                {THEME_LABELS[theme]}
+              </motion.span>
             )}
-          </motion.span>
-        </motion.button>
+          </AnimatePresence>
+        </div>
       </nav>
     </motion.header>
   );

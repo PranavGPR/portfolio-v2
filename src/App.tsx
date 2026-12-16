@@ -44,24 +44,38 @@ import {
   profile,
 } from './data/portfolio';
 
+export type ThemeMode = 'light' | 'dark' | 'system';
+
 export default function App() {
   const [loading, setLoading] = useState(true);
-  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
-    if (typeof window === 'undefined') return 'dark';
+  const [theme, setTheme] = useState<ThemeMode>(() => {
+    if (typeof window === 'undefined') return 'system';
     const saved = localStorage.getItem('theme');
-    if (saved === 'light' || saved === 'dark') return saved;
-    return window.matchMedia('(prefers-color-scheme: dark)').matches
-      ? 'dark'
-      : 'light';
+    if (saved === 'light' || saved === 'dark' || saved === 'system') return saved;
+    return 'system';
   });
 
   useEffect(() => {
-    document.documentElement.classList.toggle('dark', theme === 'dark');
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+
+    const applyTheme = () => {
+      const isDark = theme === 'dark' || (theme === 'system' && mq.matches);
+      document.documentElement.classList.toggle('dark', isDark);
+    };
+
+    applyTheme();
     localStorage.setItem('theme', theme);
+
+    if (theme === 'system') {
+      mq.addEventListener('change', applyTheme);
+      return () => mq.removeEventListener('change', applyTheme);
+    }
   }, [theme]);
 
-  const toggleTheme = () => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  const cycleTheme = () => {
+    setTheme((prev) =>
+      prev === 'system' ? 'light' : prev === 'light' ? 'dark' : 'system'
+    );
   };
 
   useEffect(() => {
@@ -97,7 +111,7 @@ export default function App() {
       <AnimatePresence>{loading && <Loader />}</AnimatePresence>
 
       <AmbientBackground />
-      <Navbar ready={!loading} theme={theme} onToggleTheme={toggleTheme} />
+      <Navbar ready={!loading} theme={theme} onToggleTheme={cycleTheme} />
 
       <motion.main
         initial={{ opacity: 0 }}

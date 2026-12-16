@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Check, Mail } from 'lucide-react';
-import { FaInstagram, FaTelegramPlane } from 'react-icons/fa';
+import { FaInstagram } from 'react-icons/fa';
 import { FaXTwitter } from 'react-icons/fa6';
 import { GithubIcon, LinkedinIcon } from './Icons';
 import { profile } from '../data/portfolio';
@@ -36,7 +36,6 @@ export function SocialLinks({ variant = 'hero' }: SocialLinksProps) {
     { href: profile.linkedin, label: 'LinkedIn', icon: <LinkedinIcon className={iconClass} /> },
     { href: profile.twitter, label: 'X (Twitter)', icon: <FaXTwitter className={iconClass} /> },
     { href: profile.instagram, label: 'Instagram', icon: <FaInstagram className={iconClass} /> },
-    { href: profile.telegram, label: 'Telegram', icon: <FaTelegramPlane className={iconClass} /> },
   ];
 
   return (
