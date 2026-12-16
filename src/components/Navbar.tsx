@@ -13,11 +13,11 @@ import {
 import type { ThemeMode } from '../App';
 
 const NAV_ITEMS = [
-  { href: '#about', label: 'About', shortLabel: 'About', icon: User },
-  { href: '#experience', label: 'Experience', shortLabel: 'Work', icon: Briefcase },
-  { href: '#expertise', label: 'Expertise', shortLabel: 'Skills', icon: Cpu },
-  { href: '#projects', label: 'Projects', shortLabel: 'Projects', icon: Layers },
-  { href: '#contact', label: 'Contact', shortLabel: 'Contact', icon: Mail },
+  { href: '#about', label: 'About', icon: User },
+  { href: '#experience', label: 'Experience', icon: Briefcase },
+  { href: '#expertise', label: 'Expertise', icon: Cpu },
+  { href: '#projects', label: 'Projects', icon: Layers },
+  { href: '#contact', label: 'Contact', icon: Mail },
 ];
 
 const TRACKED_SECTIONS = [
@@ -191,7 +191,7 @@ export function Navbar({ ready = true, theme, onToggleTheme }: NavbarProps) {
       >
         <nav
           aria-label="Mobile"
-          className="liquid-glass-pill pointer-events-auto flex items-center gap-1 rounded-full px-2 py-1.5"
+          className="liquid-glass-pill pointer-events-auto flex items-center gap-0.5 rounded-full px-1.5 py-1.5"
         >
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
@@ -202,7 +202,7 @@ export function Navbar({ ready = true, theme, onToggleTheme }: NavbarProps) {
                 type="button"
                 onClick={() => scrollToSection(item.href)}
                 aria-label={item.label}
-                className={`relative z-10 flex min-h-[44px] min-w-[50px] cursor-pointer flex-col items-center justify-center gap-0.5 rounded-full px-2.5 py-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
+                className={`relative z-10 flex min-h-[44px] min-w-[44px] cursor-pointer flex-col items-center justify-center gap-0.5 rounded-full px-2 py-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
                   isActive
                     ? 'text-slate-950 dark:text-white'
                     : 'text-slate-600 dark:text-white/70'
@@ -216,8 +216,8 @@ export function Navbar({ ready = true, theme, onToggleTheme }: NavbarProps) {
                   />
                 )}
                 <Icon className="h-4 w-4" />
-                <span className="text-[10px] leading-none font-medium">
-                  {item.shortLabel}
+                <span className="text-[10px] leading-none font-medium whitespace-nowrap">
+                  {item.label}
                 </span>
               </button>
             );
