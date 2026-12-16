@@ -23,9 +23,7 @@ export function ContactSection() {
   const [errors, setErrors] = useState<FormErrors>({});
   const [status, setStatus] = useState<SubmitStatus>('idle');
 
-  const accessKey =
-    (import.meta.env.VITE_WEB3FORMS_KEY as string | undefined) ||
-    'c426c273-a577-48d8-b068-761a77986539';
+  const accessKey = import.meta.env.VITE_WEB3FORMS_KEY as string | undefined;
 
   const validate = (): FormErrors => {
     const next: FormErrors = {};
@@ -52,6 +50,18 @@ export function ContactSection() {
     }
 
     setErrors({});
+
+    if (!accessKey) {
+      const subject = encodeURIComponent(`Portfolio Inquiry from ${name.trim()}`);
+      const body = encodeURIComponent(
+        `Name: ${name.trim()}\nEmail: ${email.trim()}\n\n${message.trim()}`
+      );
+      window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+      setStatus('sent');
+      setTimeout(() => setStatus('idle'), 3500);
+      return;
+    }
+
     setStatus('sending');
 
     try {
