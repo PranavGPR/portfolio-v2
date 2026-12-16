@@ -110,9 +110,9 @@ export const experience: ExperienceItem[] = [
     designation: 'Member Technical Staff',
     company: 'Zoho Corporation',
     period: 'May 2022 — Present',
-    location: 'Chennai · Hybrid',
+    location: 'Chennai, India',
     description:
-      'Building scalable, high-performance backend and full-stack solutions for Zoho CRM. Designing event-driven workflows with Apache Kafka, queue-based consumer architectures, high-scale product integrations, and AI-powered CRM features.',
+      'Engineering scalable backend systems and full-stack capabilities for Zoho CRM, with a primary focus on powering and efficiently handling email-related features at scale. Built and optimized consumer processing logic to reliably handle high-volume, heavy-load traffic across custom-implemented queuing systems and Apache Kafka consumer architectures. Architected high-efficiency frameworks and standardized core modules for generic, reusable support across product integrations and AI-powered CRM features.',
     link: 'https://www.zoho.com',
     skills: ['Java', 'TypeScript', 'PostgreSQL', 'MySQL', 'Apache Kafka', 'Distributed Systems'],
   },
@@ -121,7 +121,10 @@ export const experience: ExperienceItem[] = [
     company: 'Zoho Corporation',
     period: 'Mar 2022 — May 2022',
     location: 'Chennai, India',
+    description:
+      'Worked on Zoho CRM backend modules and distributed databases (Apache HBase and Apache Cassandra), gaining hands-on experience with enterprise-scale data storage and query workflows.',
     link: 'https://www.zoho.com',
+    skills: ['Java', 'Apache HBase', 'Apache Cassandra', 'Zoho CRM', 'SQL'],
   },
   {
     designation: 'Full Stack Engineer (Intern)',
@@ -137,7 +140,7 @@ export const experience: ExperienceItem[] = [
     designation: 'Frontend Web Developer (Intern)',
     company: 'App Town Technologies',
     period: 'Jan 2021 — Feb 2021',
-    location: 'Madurai, India',
+    location: 'Remote',
     description:
       'Built the admin panel and client-facing webpages for an event management web application. Designed UI in Figma and guided both development and product decisions.',
     link: 'https://apptown.in/',

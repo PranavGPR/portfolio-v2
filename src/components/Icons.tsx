@@ -13,3 +13,61 @@ export function LinkedinIcon({ className = 'h-5 w-5' }: { className?: string }) 
     </svg>
   );
 }
+
+/** Official modern 4-color chained/interlocking Zoho brand mark. */
+export function ZohoLogo({ className = 'h-7 w-auto' }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 96 38"
+      fill="none"
+      className={className}
+      role="img"
+      aria-label="Zoho"
+    >
+      {/* Red square */}
+      <rect
+        x="4"
+        y="7"
+        width="24"
+        height="24"
+        rx="5"
+        transform="rotate(-8 16 19)"
+        stroke="#E42527"
+        strokeWidth="3"
+      />
+      {/* Green square (chained into Red) */}
+      <rect
+        x="24"
+        y="7"
+        width="24"
+        height="24"
+        rx="5"
+        transform="rotate(7 36 19)"
+        stroke="#089949"
+        strokeWidth="3"
+      />
+      {/* Blue square (chained into Green) */}
+      <rect
+        x="44"
+        y="7"
+        width="24"
+        height="24"
+        rx="5"
+        transform="rotate(-6 56 19)"
+        stroke="#226DB4"
+        strokeWidth="3"
+      />
+      {/* Yellow square (chained into Blue) */}
+      <rect
+        x="64"
+        y="7"
+        width="24"
+        height="24"
+        rx="5"
+        transform="rotate(8 76 19)"
+        stroke="#F9B21D"
+        strokeWidth="3"
+      />
+    </svg>
+  );
+}

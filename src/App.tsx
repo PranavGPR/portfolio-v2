@@ -206,43 +206,6 @@ export default function App() {
 
         </section>
 
-        {/* Education Section */}
-        <section id="education" className="scroll-mt-20 py-16 sm:py-20">
-          <SectionHeader
-            icon={GraduationCap}
-            eyebrow="Background"
-            title="Education"
-            subtitle="Academic foundation in Computer Science and foundational schooling."
-          />
-
-          <div className="grid gap-6 md:grid-cols-3">
-            {education.map((edu, idx) => (
-              <motion.div
-                key={edu.title}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.2 }}
-                custom={idx}
-                variants={fadeUpVariants}
-                className="liquid-glass liquid-glass-interactive flex flex-col justify-between rounded-3xl p-6 sm:p-7"
-              >
-                <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-2xl bg-sky-400/15 text-sky-300 ring-1 ring-white/15">
-                  <GraduationCap className="h-5 w-5" />
-                </div>
-                <div>
-                  <h3 className="text-lg font-semibold tracking-normal text-white">
-                    {edu.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-white/70">
-                    {edu.description}
-                  </p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-
-        </section>
-
         {/* Core Expertise Section */}
         <section id="expertise" className="scroll-mt-20 py-16 sm:py-20">
           <SectionHeader
@@ -324,6 +287,43 @@ export default function App() {
                 />
               ))}
             </div>
+          </div>
+
+        </section>
+
+        {/* Education Section */}
+        <section id="education" className="scroll-mt-20 py-16 sm:py-20">
+          <SectionHeader
+            icon={GraduationCap}
+            eyebrow="Background"
+            title="Education"
+            subtitle="Academic foundation in Computer Science and foundational schooling."
+          />
+
+          <div className="grid gap-6 md:grid-cols-3">
+            {education.map((edu, idx) => (
+              <motion.div
+                key={edu.title}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.2 }}
+                custom={idx}
+                variants={fadeUpVariants}
+                className="liquid-glass liquid-glass-interactive flex flex-col rounded-3xl p-6 sm:p-7"
+              >
+                <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-2xl bg-sky-400/15 text-sky-300 ring-1 ring-white/15">
+                  <GraduationCap className="h-5 w-5" />
+                </div>
+                <div>
+                  <h3 className="text-lg font-semibold tracking-normal text-white">
+                    {edu.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-white/70">
+                    {edu.description}
+                  </p>
+                </div>
+              </motion.div>
+            ))}
           </div>
 
         </section>

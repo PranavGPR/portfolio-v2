@@ -4,18 +4,18 @@ import { springTransition } from './SectionHeader';
 
 const NAV_ITEMS = [
   { href: '#about', label: 'About' },
-  { href: '#education', label: 'Education' },
   { href: '#expertise', label: 'Expertise' },
   { href: '#experience', label: 'Experience' },
+  { href: '#education', label: 'Education' },
   { href: '#projects', label: 'Projects' },
 ];
 
 const SECTION_IDS = [
   'hero',
   'about',
-  'education',
   'expertise',
   'experience',
+  'education',
   'projects',
   'more',
 ];

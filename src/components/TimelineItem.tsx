@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useMotionValueEvent, type MotionValue } from 'framer-motion';
 import type { ExperienceItem } from '../data/portfolio';
+import { ZohoLogo } from './Icons';
 import { springTransition } from './SectionHeader';
 
 interface TimelineItemProps {
@@ -84,7 +85,16 @@ export function TimelineItem({
           rel="noreferrer"
           className="liquid-glass liquid-glass-interactive block rounded-3xl p-6"
         >
-          <span className="text-sm font-medium text-sky-300">{item.period}</span>
+          <div
+            className={`flex items-center justify-between gap-3 ${
+              isLeft ? 'md:flex-row-reverse' : ''
+            }`}
+          >
+            <span className="text-sm font-medium text-sky-300">{item.period}</span>
+            {item.company.includes('Zoho') && (
+              <ZohoLogo className="h-7 w-auto shrink-0" />
+            )}
+          </div>
           <h3 className="mt-1.5 text-xl font-semibold tracking-normal text-white">
             {item.designation}
           </h3>
