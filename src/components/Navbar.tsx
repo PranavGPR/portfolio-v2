@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Monitor, Moon, Sun } from 'lucide-react';
 import type { ThemeMode } from '../App';
@@ -7,7 +7,6 @@ const NAV_ITEMS = [
   { href: '#about', label: 'About' },
   { href: '#experience', label: 'Experience' },
   { href: '#expertise', label: 'Expertise' },
-  { href: '#education', label: 'Education' },
   { href: '#projects', label: 'Projects' },
   { href: '#contact', label: 'Contact' },
 ];
@@ -16,7 +15,7 @@ const TRACKED_SECTIONS = [
   { id: 'about', nav: '#about' },
   { id: 'experience', nav: '#experience' },
   { id: 'expertise', nav: '#expertise' },
-  { id: 'education', nav: '#education' },
+  { id: 'education', nav: '#expertise' },
   { id: 'projects', nav: '#projects' },
   { id: 'more', nav: '#projects' },
   { id: 'contact', nav: '#contact' },
@@ -38,7 +37,24 @@ const THEME_LABELS: Record<ThemeMode, string> = {
 export function Navbar({ ready = true, theme, onToggleTheme }: NavbarProps) {
   const [hoveredNav, setHoveredNav] = useState<string | null>(null);
   const [hoveredTheme, setHoveredTheme] = useState(false);
+  const [themeTipVisible, setThemeTipVisible] = useState(false);
+  const themeTipTimerRef = useRef<number | null>(null);
   const [activeNav, setActiveNav] = useState<string | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (themeTipTimerRef.current) window.clearTimeout(themeTipTimerRef.current);
+    };
+  }, []);
+
+  const handleThemeClick = () => {
+    onToggleTheme();
+    setThemeTipVisible(true);
+    if (themeTipTimerRef.current) window.clearTimeout(themeTipTimerRef.current);
+    themeTipTimerRef.current = window.setTimeout(() => {
+      setThemeTipVisible(false);
+    }, 1500);
+  };
 
   useEffect(() => {
     let rafId = 0;
@@ -88,7 +104,7 @@ export function Navbar({ ready = true, theme, onToggleTheme }: NavbarProps) {
       <nav
         aria-label="Primary"
         onMouseLeave={() => setHoveredNav(null)}
-        className="liquid-glass-pill group relative flex max-w-[calc(100vw-1rem)] items-center gap-0.5 rounded-full px-1.5 py-1.5 text-[11px] font-medium text-slate-700 dark:text-white/80 sm:gap-1 sm:px-2 sm:text-sm"
+        className="liquid-glass-pill group relative flex max-w-[calc(100vw-1rem)] items-center gap-0 rounded-full px-1.5 py-1 text-[11px] font-medium text-slate-700 dark:text-white/80 sm:gap-1 sm:px-2 sm:py-1.5 sm:text-sm"
       >
         <span className="pointer-events-none absolute inset-0 overflow-hidden rounded-full">
           <span className="absolute inset-y-0 left-0 w-16 -translate-x-24 skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[420px] dark:via-white/20" />
@@ -102,11 +118,12 @@ export function Navbar({ ready = true, theme, onToggleTheme }: NavbarProps) {
               type="button"
               onClick={() => {
                 const id = item.href.slice(1);
-                document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+                const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                document.getElementById(id)?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
               }}
               onMouseEnter={() => setHoveredNav(item.href)}
               whileTap={{ scale: 0.95 }}
-              className={`relative z-10 cursor-pointer rounded-full px-1.5 py-1.5 transition-colors duration-200 hover:text-slate-950 dark:hover:text-white sm:px-3 ${
+              className={`relative z-10 cursor-pointer rounded-full px-1.5 py-2 transition-colors duration-200 hover:text-slate-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/80 dark:hover:text-white dark:focus-visible:ring-sky-300/85 sm:px-3 ${
                 isHighlighted ? 'text-slate-950 dark:text-white' : ''
               }`}
             >
@@ -122,20 +139,22 @@ export function Navbar({ ready = true, theme, onToggleTheme }: NavbarProps) {
           );
         })}
 
-        <span className="mx-0.5 h-4 w-px bg-slate-900/10 dark:bg-white/15" />
+        <span className="mx-0.5 h-4 w-px shrink-0 bg-slate-900/10 dark:bg-white/15" />
 
         <div
-          className="relative"
+          className="relative shrink-0"
           onMouseEnter={() => setHoveredTheme(true)}
           onMouseLeave={() => setHoveredTheme(false)}
+          onFocus={() => setHoveredTheme(true)}
+          onBlur={() => setHoveredTheme(false)}
         >
           <motion.button
             type="button"
-            onClick={onToggleTheme}
+            onClick={handleThemeClick}
             whileHover={{ scale: 1.08 }}
             whileTap={{ scale: 0.92 }}
             aria-label={THEME_LABELS[theme]}
-            className="relative z-10 flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-slate-700 transition hover:bg-slate-900/10 hover:text-slate-950 dark:text-white/80 dark:hover:bg-white/15 dark:hover:text-white sm:h-8 sm:w-8"
+            className="relative z-10 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-slate-700 transition hover:bg-slate-900/10 hover:text-slate-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/80 dark:text-white/80 dark:hover:bg-white/15 dark:hover:text-white dark:focus-visible:ring-sky-300/85"
           >
             <motion.span
               key={theme}
@@ -154,8 +173,10 @@ export function Navbar({ ready = true, theme, onToggleTheme }: NavbarProps) {
           </motion.button>
 
           <AnimatePresence>
-            {hoveredTheme && (
+            {(hoveredTheme || themeTipVisible) && (
               <motion.span
+                role="status"
+                aria-live="polite"
                 initial={{ opacity: 0, y: 6, scale: 0.92 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 4, scale: 0.92 }}

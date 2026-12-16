@@ -17,8 +17,8 @@ export function SocialLinks({ variant = 'hero' }: SocialLinksProps) {
 
   const isHero = variant === 'hero';
   const btnClass = isHero
-    ? 'flex h-10 w-10 items-center justify-center rounded-full border border-slate-900/10 bg-white/70 text-slate-700 shadow-sm transition hover:border-slate-900/25 hover:bg-white hover:text-slate-950 dark:border-white/15 dark:bg-white/5 dark:text-white/80 dark:shadow-none dark:hover:border-white/30 dark:hover:bg-white/15 dark:hover:text-white'
-    : 'flex h-9 w-9 items-center justify-center rounded-full text-slate-600 transition hover:bg-slate-900/10 hover:text-slate-950 dark:text-white/70 dark:hover:bg-white/10 dark:hover:text-white';
+    ? 'flex h-10 w-10 items-center justify-center rounded-full border border-slate-900/10 bg-white/70 text-slate-700 shadow-sm transition hover:border-slate-900/25 hover:bg-white hover:text-slate-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/80 dark:border-white/15 dark:bg-white/5 dark:text-white/80 dark:shadow-none dark:hover:border-white/30 dark:hover:bg-white/15 dark:hover:text-white dark:focus-visible:ring-sky-300/85'
+    : 'flex h-9 w-9 items-center justify-center rounded-full text-slate-600 transition hover:bg-slate-900/10 hover:text-slate-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/80 dark:text-white/70 dark:hover:bg-white/10 dark:hover:text-white dark:focus-visible:ring-sky-300/85';
   const iconClass = isHero ? 'h-5 w-5' : 'h-[18px] w-[18px]';
 
   const handleCopyEmail = async () => {
@@ -31,12 +31,13 @@ export function SocialLinks({ variant = 'hero' }: SocialLinksProps) {
     }
   };
 
-  const links = [
+  const allLinks = [
     { href: profile.github, label: 'GitHub', icon: <GithubIcon className={iconClass} /> },
     { href: profile.linkedin, label: 'LinkedIn', icon: <LinkedinIcon className={iconClass} /> },
     { href: profile.twitter, label: 'X (Twitter)', icon: <FaXTwitter className={iconClass} /> },
     { href: profile.instagram, label: 'Instagram', icon: <FaInstagram className={iconClass} /> },
   ];
+  const links = isHero ? allLinks.slice(0, 2) : allLinks;
 
   return (
     <div
@@ -50,6 +51,8 @@ export function SocialLinks({ variant = 'hero' }: SocialLinksProps) {
           className="relative"
           onMouseEnter={() => setHovered(item.label)}
           onMouseLeave={() => setHovered(null)}
+          onFocus={() => setHovered(item.label)}
+          onBlur={() => setHovered(null)}
         >
           <motion.a
             whileHover={{ scale: 1.08 }}
@@ -83,7 +86,12 @@ export function SocialLinks({ variant = 'hero' }: SocialLinksProps) {
         className="relative"
         onMouseEnter={() => setHovered('Email')}
         onMouseLeave={() => setHovered(null)}
+        onFocus={() => setHovered('Email')}
+        onBlur={() => setHovered(null)}
       >
+        <span className="sr-only" role="status" aria-live="polite">
+          {copied ? 'Email address copied to clipboard' : ''}
+        </span>
         <motion.button
           type="button"
           onClick={handleCopyEmail}

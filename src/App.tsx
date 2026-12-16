@@ -48,7 +48,12 @@ import {
 export type ThemeMode = 'light' | 'dark' | 'system';
 
 export default function App() {
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => {
+    if (typeof window === 'undefined') return true;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const seen = sessionStorage.getItem('portfolio_loaded') === '1';
+    return !(reduced || seen);
+  });
   const [theme, setTheme] = useState<ThemeMode>(() => {
     if (typeof window === 'undefined') return 'system';
     const saved = localStorage.getItem('theme');
@@ -79,21 +84,36 @@ export default function App() {
     );
   };
 
+  const dismissLoader = () => {
+    setLoading(false);
+    document.body.style.overflow = '';
+    try {
+      sessionStorage.setItem('portfolio_loaded', '1');
+    } catch {
+      // Ignore storage errors in private/restricted contexts
+    }
+  };
+
   useEffect(() => {
     if (window.location.pathname !== '/' || window.location.hash) {
       window.history.replaceState(null, '', '/');
     }
     window.scrollTo(0, 0);
+    if (!loading) return;
+
     document.body.style.overflow = 'hidden';
-    const timer = setTimeout(() => {
-      setLoading(false);
-      document.body.style.overflow = '';
-    }, 1620);
+    const timer = setTimeout(dismissLoader, 1620);
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') dismissLoader();
+    };
+    window.addEventListener('keydown', onKeyDown);
+
     return () => {
       clearTimeout(timer);
+      window.removeEventListener('keydown', onKeyDown);
       document.body.style.overflow = '';
     };
-  }, []);
+  }, [loading]);
 
   const timelineRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
@@ -109,7 +129,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen overflow-x-hidden text-slate-900 dark:text-white">
-      <AnimatePresence>{loading && <Loader />}</AnimatePresence>
+      <AnimatePresence>{loading && <Loader onDismiss={dismissLoader} />}</AnimatePresence>
 
       <AmbientBackground />
       <Navbar ready={!loading} theme={theme} onToggleTheme={cycleTheme} />
@@ -123,7 +143,7 @@ export default function App() {
         {/* Hero Section */}
         <section
           id="hero"
-          className="relative flex min-h-screen flex-col justify-center pt-20 pb-12"
+          className="relative flex min-h-[100dvh] flex-col justify-center pt-20 pb-12"
         >
           <motion.div
             initial="hidden"
@@ -133,7 +153,7 @@ export default function App() {
           >
             <div className="mb-6 flex flex-wrap items-center gap-3">
               <span className="liquid-glass-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-medium text-sky-700 dark:text-sky-200">
-                <span className="h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.75)] dark:bg-emerald-400 dark:shadow-[0_0_10px_rgba(52,211,153,0.9)]" />
+                <Briefcase className="h-3.5 w-3.5 text-sky-600 dark:text-sky-300" />
                 {profile.role}
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-900/10 bg-white/60 px-3 py-1 text-xs text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-white/70">
@@ -144,8 +164,8 @@ export default function App() {
 
             <h1 className="max-w-3xl text-5xl font-semibold tracking-normal text-slate-900 dark:text-white sm:text-7xl">
               Hey, I&apos;m{' '}
-              <span className="animate-gradient-text bg-gradient-to-r from-slate-900 via-sky-600 via-cyan-600 to-indigo-600 bg-clip-text text-transparent dark:from-white dark:via-sky-300 dark:via-cyan-200 dark:to-indigo-300">
-                {profile.name}
+              <span className="whitespace-nowrap text-sky-600 dark:text-sky-300">
+                {profile.name.replace(' ', '\u00A0')}
               </span>
               .
             </h1>
@@ -164,9 +184,10 @@ export default function App() {
                 href={profile.resume}
                 target="_blank"
                 rel="noreferrer"
-                className="group relative inline-flex items-center justify-center overflow-hidden rounded-2xl p-[1.5px] shadow-[0_0_24px_rgba(14,165,233,0.18)] hover:shadow-[0_0_32px_rgba(14,165,233,0.35)] dark:shadow-[0_0_24px_rgba(56,189,248,0.22)] dark:hover:shadow-[0_0_32px_rgba(56,189,248,0.45)]"
+                aria-label="Open Resume (PDF, opens in new tab)"
+                className="group relative inline-flex items-center justify-center overflow-hidden rounded-2xl p-[1.5px] shadow-[0_0_24px_rgba(14,165,233,0.18)] hover:shadow-[0_0_32px_rgba(14,165,233,0.35)] focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/80 dark:shadow-[0_0_24px_rgba(56,189,248,0.22)] dark:hover:shadow-[0_0_32px_rgba(56,189,248,0.45)] dark:focus-visible:ring-sky-300/85"
               >
-                <span className="pointer-events-none absolute inset-[-150%] animate-[spin_5s_linear_infinite] bg-[conic-gradient(from_0deg,transparent_0_240deg,#0284c7_280deg,#bae6fd_320deg,#6366f1_360deg)] opacity-75 transition-opacity duration-300 group-hover:opacity-100 dark:bg-[conic-gradient(from_0deg,transparent_0_240deg,#38bdf8_280deg,#e0f2fe_320deg,#818cf8_360deg)]" />
+                <span className="pointer-events-none absolute inset-[-150%] motion-safe:animate-[spin_5s_linear_infinite] bg-[conic-gradient(from_0deg,transparent_0_240deg,#0284c7_280deg,#bae6fd_320deg,#6366f1_360deg)] opacity-75 transition-opacity duration-300 group-hover:opacity-100 dark:bg-[conic-gradient(from_0deg,transparent_0_240deg,#38bdf8_280deg,#e0f2fe_320deg,#818cf8_360deg)]" />
                 <span className="relative flex items-center gap-2.5 overflow-hidden rounded-[14.5px] bg-white/85 px-5 py-2.5 text-sm font-medium text-slate-900 backdrop-blur-xl transition-colors duration-300 group-hover:bg-white dark:bg-[#0b111e]/90 dark:text-white dark:group-hover:bg-[#0f192c]/90">
                   <span className="pointer-events-none absolute inset-y-0 left-0 w-10 -translate-x-16 skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/60 to-transparent transition-transform duration-500 ease-out group-hover:translate-x-40 dark:via-white/30" />
                   <FileText className="relative h-4 w-4 text-sky-600 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110 dark:text-sky-300" />
@@ -174,6 +195,23 @@ export default function App() {
                   <ArrowUpRight className="relative h-3.5 w-3.5 text-sky-600/80 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-slate-950 dark:text-sky-200/80 dark:group-hover:text-white" />
                 </span>
               </motion.a>
+
+              <motion.button
+                type="button"
+                whileHover={{ scale: 1.04, y: -2 }}
+                whileTap={{ scale: 0.96 }}
+                transition={springTransition}
+                onClick={() => {
+                  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                  document
+                    .getElementById('projects')
+                    ?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+                }}
+                className="liquid-glass-pill inline-flex cursor-pointer items-center gap-2 rounded-2xl px-4 py-2.5 text-sm font-medium text-slate-800 transition hover:text-slate-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/80 dark:text-white/90 dark:hover:text-white dark:focus-visible:ring-sky-300/85"
+              >
+                <Layers className="h-4 w-4 text-sky-600 dark:text-sky-300" />
+                <span>View Projects</span>
+              </motion.button>
 
               <SocialLinks variant="hero" />
             </div>

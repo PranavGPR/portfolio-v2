@@ -1,12 +1,11 @@
 import { motion } from 'framer-motion';
 import { ArrowUp, Code2, Heart, PenTool } from 'lucide-react';
 import { profile } from '../data/portfolio';
-import { SocialLinks } from './SocialLinks';
 
-/** Icon-driven Liquid Glass footer with copyright, social links, and Back-to-Top. */
+/** Icon-driven Liquid Glass footer with copyright and Back-to-Top button. */
 export function Footer() {
   return (
-    <footer className="liquid-glass mt-8 flex flex-col items-center justify-between gap-4 rounded-3xl px-5 py-4 text-xs text-slate-600 dark:text-white/70 md:flex-row md:rounded-full md:px-6">
+    <footer className="liquid-glass mt-8 flex flex-col items-center justify-between gap-4 rounded-3xl px-5 py-4 text-xs text-slate-600 dark:text-white/70 sm:flex-row sm:rounded-full sm:px-6">
       <div className="flex flex-wrap items-center justify-center gap-2">
         <motion.span
           whileHover={{ scale: 1.15, rotate: -8 }}
@@ -42,18 +41,15 @@ export function Footer() {
         </span>
       </div>
 
-      <div className="flex shrink-0 items-center justify-center gap-2">
-        <SocialLinks variant="footer" />
-        <button
-          type="button"
-          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          aria-label="Back to Top"
-          title="Back to Top"
-          className="ml-1 flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-slate-900/10 bg-white/60 text-slate-700 transition hover:border-slate-900/25 hover:bg-white hover:text-slate-950 dark:border-white/15 dark:bg-white/5 dark:text-white/75 dark:hover:border-white/30 dark:hover:bg-white/15 dark:hover:text-white"
-        >
-          <ArrowUp className="h-4 w-4" />
-        </button>
-      </div>
+      <button
+        type="button"
+        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        aria-label="Back to Top"
+        title="Back to Top"
+        className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-slate-900/10 bg-white/60 text-slate-700 transition hover:border-slate-900/25 hover:bg-white hover:text-slate-950 dark:border-white/15 dark:bg-white/5 dark:text-white/75 dark:hover:border-white/30 dark:hover:bg-white/15 dark:hover:text-white"
+      >
+        <ArrowUp className="h-4 w-4" />
+      </button>
     </footer>
   );
 }
