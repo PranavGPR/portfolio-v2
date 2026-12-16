@@ -330,7 +330,7 @@ export default function App() {
             subtitle="Full-stack applications, REST APIs, and collaborative web products."
           />
 
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="space-y-16 sm:space-y-20">
             {featuredProjects.map((project, idx) => (
               <ProjectCard key={project.title} project={project} index={idx} />
             ))}
