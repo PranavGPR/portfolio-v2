@@ -99,12 +99,12 @@ export function Navbar({ ready = true, theme, onToggleTheme }: NavbarProps) {
       initial={{ opacity: 0 }}
       animate={ready ? { opacity: 1 } : { opacity: 0 }}
       transition={{ duration: 0.45, delay: ready ? 0.1 : 0 }}
-      className="fixed top-5 left-1/2 z-50 -translate-x-1/2"
+      className="pointer-events-none fixed inset-x-0 top-4 z-50 flex justify-center px-2 sm:top-5"
     >
       <nav
         aria-label="Primary"
         onMouseLeave={() => setHoveredNav(null)}
-        className="liquid-glass-pill group relative flex max-w-[calc(100vw-1rem)] items-center gap-0 rounded-full px-1.5 py-1 text-[11px] font-medium text-slate-700 dark:text-white/80 sm:gap-1 sm:px-2 sm:py-1.5 sm:text-sm"
+        className="liquid-glass-pill pointer-events-auto group relative flex max-w-full items-center gap-0 rounded-full px-1.5 py-1 text-[11px] font-medium text-slate-800 dark:text-white/90 sm:gap-1 sm:px-2 sm:py-1.5 sm:text-sm"
       >
         <span className="pointer-events-none absolute inset-0 overflow-hidden rounded-full">
           <span className="absolute inset-y-0 left-0 w-16 -translate-x-24 skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[420px] dark:via-white/20" />
