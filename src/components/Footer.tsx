@@ -46,6 +46,10 @@ export function Footer() {
         <SocialLinks variant="footer" />
         <a
           href="#hero"
+          onClick={(e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
           aria-label="Back to Top"
           title="Back to Top"
           className="ml-1 flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white/75 transition hover:border-white/30 hover:bg-white/15 hover:text-white"

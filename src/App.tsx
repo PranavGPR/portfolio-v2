@@ -206,6 +206,38 @@ export default function App() {
 
         </section>
 
+        {/* Experience Section */}
+        <section id="experience" className="scroll-mt-20 py-16 sm:py-20">
+          <SectionHeader
+            icon={Briefcase}
+            eyebrow="Career Journey"
+            title="Experience"
+            subtitle="Over four years of building scalable enterprise SaaS systems, event-driven workflows, and modern web applications."
+          />
+
+          <div ref={timelineRef} className="relative">
+            <div className="absolute top-0 bottom-0 left-0 w-0.5 bg-white/10 md:left-1/2 md:-translate-x-1/2" />
+            <motion.div
+              style={{ scaleY, transformOrigin: 'top' }}
+              className="absolute top-0 bottom-0 left-0 w-0.5 bg-gradient-to-b from-sky-400 via-cyan-300 to-indigo-400 shadow-[0_0_24px_rgba(56,189,248,0.85)] md:left-1/2 md:-translate-x-1/2"
+            />
+
+            <div className="space-y-12">
+              {experience.map((item, idx) => (
+                <TimelineItem
+                  key={`${item.company}-${item.designation}`}
+                  item={item}
+                  idx={idx}
+                  total={experience.length}
+                  progress={scaleY}
+                  timelineRef={timelineRef}
+                />
+              ))}
+            </div>
+          </div>
+
+        </section>
+
         {/* Core Expertise Section */}
         <section id="expertise" className="scroll-mt-20 py-16 sm:py-20">
           <SectionHeader
@@ -255,38 +287,6 @@ export default function App() {
                 </motion.div>
               );
             })}
-          </div>
-
-        </section>
-
-        {/* Experience Section */}
-        <section id="experience" className="scroll-mt-20 py-16 sm:py-20">
-          <SectionHeader
-            icon={Briefcase}
-            eyebrow="Career Journey"
-            title="Experience"
-            subtitle="Over four years of building scalable enterprise SaaS systems, event-driven workflows, and modern web applications."
-          />
-
-          <div ref={timelineRef} className="relative">
-            <div className="absolute top-0 bottom-0 left-0 w-0.5 bg-white/10 md:left-1/2 md:-translate-x-1/2" />
-            <motion.div
-              style={{ scaleY, transformOrigin: 'top' }}
-              className="absolute top-0 bottom-0 left-0 w-0.5 bg-gradient-to-b from-sky-400 via-cyan-300 to-indigo-400 shadow-[0_0_24px_rgba(56,189,248,0.85)] md:left-1/2 md:-translate-x-1/2"
-            />
-
-            <div className="space-y-12">
-              {experience.map((item, idx) => (
-                <TimelineItem
-                  key={`${item.company}-${item.designation}`}
-                  item={item}
-                  idx={idx}
-                  total={experience.length}
-                  progress={scaleY}
-                  timelineRef={timelineRef}
-                />
-              ))}
-            </div>
           </div>
 
         </section>

@@ -6,6 +6,11 @@ export function SectionScrollDown({ href, label }: { href: string; label: string
   return (
     <motion.a
       href={href}
+      onClick={(e) => {
+        e.preventDefault();
+        const id = href.replace(/^#/, '');
+        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+      }}
       aria-label={label}
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
