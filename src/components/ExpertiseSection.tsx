@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Cpu, Database, Layout, LayoutGrid, Server } from 'lucide-react';
 import { expertiseGroups } from '../data/portfolio';
@@ -19,57 +19,59 @@ const CATEGORY_ICONS: Record<string, typeof Cpu> = {
   'Data & Querying': Database,
 };
 
-function SkillSpotlightCard({ skill, index }: { skill: SkillEntry; index: number }) {
+function SkillSpotlightCard({ skill }: { skill: SkillEntry }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 12, scale: 0.97 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={{
-        duration: 0.26,
-        delay: Math.min(index * 0.018, 0.18),
-        ease: [0.22, 1, 0.36, 1],
-      }}
+    <GlassCard
+      interactive
+      spotlight
+      spotlightRadius={220}
+      className="flex items-center gap-3.5 rounded-2xl p-3.5 sm:p-4"
     >
-      <GlassCard
-        interactive
-        spotlight
-        spotlightRadius={220}
-        className="flex items-center gap-3.5 rounded-2xl p-3.5 sm:p-4"
+      <div
+        className={`relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border transition-transform duration-300 group-hover:scale-105 ${
+          skill.primary
+            ? 'border-sky-500/25 bg-sky-500/12 text-sky-700 dark:border-sky-300/25 dark:bg-sky-400/15 dark:text-sky-300'
+            : 'border-slate-900/10 bg-slate-900/[0.04] text-slate-600 dark:border-white/10 dark:bg-white/[0.05] dark:text-white/75'
+        }`}
       >
-        <div
-          className={`relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border transition-transform duration-300 group-hover:scale-105 ${
-            skill.primary
-              ? 'border-sky-500/25 bg-sky-500/12 text-sky-700 dark:border-sky-300/25 dark:bg-sky-400/15 dark:text-sky-300'
-              : 'border-slate-900/10 bg-slate-900/[0.04] text-slate-600 dark:border-white/10 dark:bg-white/[0.05] dark:text-white/75'
-          }`}
-        >
-          <SkillIcon name={skill.name} className="h-5 w-5 shrink-0" />
-        </div>
+        <SkillIcon name={skill.name} className="h-5 w-5 shrink-0" />
+      </div>
 
-        <div className="relative z-10 min-w-0 flex-1">
-          <div className="flex items-center justify-between gap-2">
-            <span className="truncate text-sm font-semibold text-slate-900 dark:text-white">
-              {skill.name}
+      <div className="relative z-10 min-w-0 flex-1">
+        <div className="flex items-center justify-between gap-2">
+          <span className="truncate text-sm font-semibold text-slate-900 dark:text-white">
+            {skill.name}
+          </span>
+          {skill.primary && (
+            <span className="shrink-0 rounded-md bg-sky-500/12 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-sky-700 uppercase dark:bg-sky-400/15 dark:text-sky-300">
+              Core
             </span>
-            {skill.primary && (
-              <span className="shrink-0 rounded-md bg-sky-500/12 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-sky-700 uppercase dark:bg-sky-400/15 dark:text-sky-300">
-                Core
-              </span>
-            )}
-          </div>
-          <p className="mt-0.5 truncate text-xs text-slate-600 dark:text-white/60">
-            {skill.category}
-          </p>
+          )}
         </div>
-      </GlassCard>
-    </motion.div>
+        <p className="mt-0.5 truncate text-xs text-slate-600 dark:text-white/60">
+          {skill.category}
+        </p>
+      </div>
+    </GlassCard>
   );
 }
 
-/** Segmented Liquid Glass expertise explorer with smooth position-only FLIP animation. */
+/** Segmented Liquid Glass expertise explorer with smooth height-gliding container and opacity crossfade. */
 export function ExpertiseSection() {
   const categories = ['All', ...expertiseGroups.map((g) => g.category)];
   const [selectedCategory, setSelectedCategory] = useState('All');
+  const gridRef = useRef<HTMLDivElement>(null);
+  const [gridHeight, setGridHeight] = useState<number | 'auto'>('auto');
+
+  useEffect(() => {
+    const el = gridRef.current;
+    if (!el) return;
+    const observer = new ResizeObserver(([entry]) => {
+      if (entry) setGridHeight(entry.contentRect.height);
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [selectedCategory]);
 
   const allSkills: SkillEntry[] = expertiseGroups.flatMap((g) => [
     ...g.primary.map((name) => ({ name, category: g.category, primary: true })),
@@ -129,16 +131,21 @@ export function ExpertiseSection() {
         })}
       </div>
 
-      {/* Staggered Spotlight Card Grid */}
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {visibleSkills.map((skill, idx) => (
-          <SkillSpotlightCard
-            key={`${selectedCategory}-${skill.name}`}
-            skill={skill}
-            index={idx}
-          />
-        ))}
-      </div>
+      {/* Smooth Height-Gliding Spotlight Grid (no opacity flash) */}
+      <motion.div
+        animate={{ height: gridHeight }}
+        transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+        className="overflow-hidden"
+      >
+        <div
+          ref={gridRef}
+          className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"
+        >
+          {visibleSkills.map((skill) => (
+            <SkillSpotlightCard key={skill.name} skill={skill} />
+          ))}
+        </div>
+      </motion.div>
     </section>
   );
 }
