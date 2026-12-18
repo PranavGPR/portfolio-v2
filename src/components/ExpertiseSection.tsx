@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Cpu, Database, Layout, LayoutGrid, Server } from 'lucide-react';
 import { expertiseGroups } from '../data/portfolio';
@@ -19,69 +19,65 @@ const CATEGORY_ICONS: Record<string, typeof Cpu> = {
   'Data & Querying': Database,
 };
 
-function SkillSpotlightCard({ skill }: { skill: SkillEntry }) {
+function SkillSpotlightCard({
+  skill,
+  highlighted,
+  isFiltering,
+}: {
+  skill: SkillEntry;
+  highlighted: boolean;
+  isFiltering: boolean;
+}) {
+  const isDimmed = isFiltering && !highlighted;
+  const isEmphasized = isFiltering && highlighted;
+
   return (
-    <GlassCard
-      interactive
-      spotlight
-      spotlightRadius={220}
-      className="flex items-center gap-3.5 rounded-2xl p-3.5 sm:p-4"
+    <div
+      className={`transition-all duration-300 ease-out ${
+        isDimmed ? 'scale-[0.98] opacity-30' : 'scale-100 opacity-100'
+      }`}
     >
-      <div
-        className={`relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border transition-transform duration-300 group-hover:scale-105 ${
-          skill.primary
-            ? 'border-sky-500/25 bg-sky-500/12 text-sky-700 dark:border-sky-300/25 dark:bg-sky-400/15 dark:text-sky-300'
-            : 'border-slate-900/10 bg-slate-900/[0.04] text-slate-600 dark:border-white/10 dark:bg-white/[0.05] dark:text-white/75'
+      <GlassCard
+        interactive={!isDimmed}
+        spotlight={!isDimmed}
+        spotlightRadius={160}
+        className={`flex items-center gap-2.5 rounded-xl px-3 py-2.5 transition-all duration-300 ${
+          isEmphasized
+            ? 'border-sky-500/45 bg-sky-500/[0.08] shadow-[0_0_20px_rgba(14,165,233,0.16)] dark:border-sky-300/45 dark:bg-sky-400/[0.1] dark:shadow-[0_0_20px_rgba(56,189,248,0.18)]'
+            : ''
         }`}
       >
-        <SkillIcon name={skill.name} className="h-5 w-5 shrink-0" />
-      </div>
-
-      <div className="relative z-10 min-w-0 flex-1">
-        <div className="flex items-center justify-between gap-2">
-          <span className="truncate text-sm font-semibold text-slate-900 dark:text-white">
-            {skill.name}
-          </span>
-          {skill.primary && (
-            <span className="shrink-0 rounded-md bg-sky-500/12 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-sky-700 uppercase dark:bg-sky-400/15 dark:text-sky-300">
-              Core
-            </span>
-          )}
+        <div
+          className={`relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition-transform duration-300 ${
+            !isDimmed ? 'group-hover:scale-105' : ''
+          } ${
+            skill.primary || isEmphasized
+              ? 'border-sky-500/25 bg-sky-500/12 text-sky-700 dark:border-sky-300/25 dark:bg-sky-400/15 dark:text-sky-300'
+              : 'border-slate-900/10 bg-slate-900/[0.04] text-slate-600 dark:border-white/10 dark:bg-white/[0.05] dark:text-white/75'
+          }`}
+        >
+          <SkillIcon name={skill.name} className="h-4 w-4 shrink-0" />
         </div>
-        <p className="mt-0.5 truncate text-xs text-slate-600 dark:text-white/60">
-          {skill.category}
-        </p>
-      </div>
-    </GlassCard>
+
+        <span className="relative z-10 min-w-0 flex-1 truncate text-xs font-medium text-slate-900 dark:text-white sm:text-sm">
+          {skill.name}
+        </span>
+      </GlassCard>
+    </div>
   );
 }
 
-/** Segmented Liquid Glass expertise explorer with smooth height-gliding container and opacity crossfade. */
+/** Segmented Liquid Glass expertise explorer that highlights matching skills in-place without layout shift. */
 export function ExpertiseSection() {
   const categories = ['All', ...expertiseGroups.map((g) => g.category)];
   const [selectedCategory, setSelectedCategory] = useState('All');
-  const gridRef = useRef<HTMLDivElement>(null);
-  const [gridHeight, setGridHeight] = useState<number | 'auto'>('auto');
-
-  useEffect(() => {
-    const el = gridRef.current;
-    if (!el) return;
-    const observer = new ResizeObserver(([entry]) => {
-      if (entry) setGridHeight(entry.contentRect.height);
-    });
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [selectedCategory]);
 
   const allSkills: SkillEntry[] = expertiseGroups.flatMap((g) => [
     ...g.primary.map((name) => ({ name, category: g.category, primary: true })),
     ...g.supporting.map((name) => ({ name, category: g.category, primary: false })),
   ]);
 
-  const visibleSkills =
-    selectedCategory === 'All'
-      ? allSkills
-      : allSkills.filter((skill) => skill.category === selectedCategory);
+  const isFiltering = selectedCategory !== 'All';
 
   return (
     <section id="expertise" className="scroll-mt-24 py-16 sm:py-20">
@@ -131,21 +127,17 @@ export function ExpertiseSection() {
         })}
       </div>
 
-      {/* Smooth Height-Gliding Spotlight Grid (no opacity flash) */}
-      <motion.div
-        animate={{ height: gridHeight }}
-        transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-        className="overflow-hidden"
-      >
-        <div
-          ref={gridRef}
-          className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"
-        >
-          {visibleSkills.map((skill) => (
-            <SkillSpotlightCard key={skill.name} skill={skill} />
-          ))}
-        </div>
-      </motion.div>
+      {/* Static Grid with Smooth In-Place Highlighting */}
+      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+        {allSkills.map((skill) => (
+          <SkillSpotlightCard
+            key={skill.name}
+            skill={skill}
+            highlighted={selectedCategory === 'All' || skill.category === selectedCategory}
+            isFiltering={isFiltering}
+          />
+        ))}
+      </div>
     </section>
   );
 }
