@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import type { ExperienceItem } from '../data/portfolio';
 import { ZohoLogo } from './Icons';
+import { TechSpecList } from './SkillIcon';
 import { springTransition } from './SectionHeader';
 
 interface TimelineItemProps {
@@ -80,18 +81,7 @@ export function TimelineItem({ item, idx }: TimelineItemProps) {
               </p>
             )
           )}
-          {item.skills && item.skills.length > 0 && (
-            <div className="mt-4 flex flex-wrap gap-2">
-              {item.skills.map((skill) => (
-                <span
-                  key={skill}
-                  className="rounded-full border border-slate-900/10 bg-slate-900/[0.04] px-3 py-1 text-xs text-slate-700 dark:border-white/10 dark:bg-white/[0.06] dark:text-white/80"
-                >
-                  {skill}
-                </span>
-              ))}
-            </div>
-          )}
+          {item.skills && item.skills.length > 0 && <TechSpecList items={item.skills} />}
         </article>
       </motion.div>
     </div>

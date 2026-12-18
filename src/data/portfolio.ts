@@ -47,7 +47,7 @@ export const profile = {
 };
 
 export const about = {
-  title: 'Designing resilient systems from the inside out.',
+  title: 'About Me',
   paragraphs: [
     'Over the past four years at Zoho, I have focused on the backend systems behind Zoho CRM—designing, optimizing, and operating core email and integration capabilities in production.',
     'What drives me most is untangling complex engineering bottlenecks—turning high-throughput data flows and reliability challenges into clean, maintainable architecture built to last.',
@@ -56,19 +56,19 @@ export const about = {
 
 export const expertiseGroups: ExpertiseGroup[] = [
   {
-    category: 'Backend & Systems',
-    primary: ['Java', 'Apache Kafka', 'Node.js', 'Spring Boot'],
-    supporting: ['Express', 'Apache Struts', 'Docker', 'Jest'],
+    category: 'Frontend',
+    primary: ['TypeScript', 'React.js', 'Next.js', 'Styled Components', 'Sass'],
+    supporting: ['Tailwind CSS', 'JavaScript', 'Redux'],
   },
   {
-    category: 'Frontend',
-    primary: ['TypeScript', 'React.js', 'Next.js', 'Tailwind CSS'],
-    supporting: ['JavaScript', 'Redux', 'Sass', 'Styled Components', 'Figma'],
+    category: 'Backend & Systems',
+    primary: ['Java', 'Apache Kafka', 'Node.js', 'Spring Boot'],
+    supporting: ['Express', 'Apache Struts', 'Jest'],
   },
   {
     category: 'Data & Querying',
     primary: ['PostgreSQL', 'MySQL', 'MongoDB', 'GraphQL'],
-    supporting: ['Apollo GraphQL', 'Firebase', 'Sequelize'],
+    supporting: ['Apollo GraphQL'],
   },
 ];
 

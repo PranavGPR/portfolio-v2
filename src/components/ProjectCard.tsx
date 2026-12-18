@@ -6,6 +6,7 @@ import {
 import { ArrowUpRight } from 'lucide-react';
 import type { ProjectItem } from '../data/portfolio';
 import { GithubIcon } from './Icons';
+import { TechSpecList } from './SkillIcon';
 import { springTransition } from './SectionHeader';
 
 interface ProjectCardProps {
@@ -52,7 +53,7 @@ export function ProjectCard({ project, index, compact = false }: ProjectCardProp
 
         <div className="relative z-10">
           <div className="mb-3 flex items-center justify-between gap-2">
-            <span className="rounded-full border border-sky-500/25 bg-sky-500/10 px-3 py-0.5 text-[11px] font-medium text-sky-700 dark:border-white/15 dark:bg-white/5 dark:text-sky-200/90">
+            <span className="rounded-md border border-sky-500/25 bg-sky-500/10 px-2.5 py-0.5 text-[11px] font-medium text-sky-700 dark:border-white/15 dark:bg-white/5 dark:text-sky-200/90">
               {project.type}
             </span>
             <div className="flex items-center gap-1.5">
@@ -93,16 +94,10 @@ export function ProjectCard({ project, index, compact = false }: ProjectCardProp
           </p>
         </div>
 
-        <div className="relative z-10 mt-5 flex flex-wrap gap-1.5">
-          {project.stack.map((tech) => (
-            <span
-              key={tech}
-              className="rounded-full border border-slate-900/10 bg-slate-900/[0.04] px-3 py-1 text-xs font-medium text-slate-700 transition-colors duration-300 group-hover:border-sky-500/30 dark:border-white/10 dark:bg-white/[0.06] dark:text-white/80 dark:group-hover:border-sky-300/25 dark:group-hover:bg-white/[0.09]"
-            >
-              {tech}
-            </span>
-          ))}
-        </div>
+        <TechSpecList
+          items={project.stack}
+          className="relative z-10 mt-5 gap-x-3.5 gap-y-1.5 border-t border-slate-900/10 pt-3.5 dark:border-white/10"
+        />
       </motion.article>
     );
   }
@@ -147,7 +142,7 @@ export function ProjectCard({ project, index, compact = false }: ProjectCardProp
             <span className="pointer-events-none absolute inset-y-0 left-0 w-24 -translate-x-32 skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[560px] dark:via-white/25" />
 
             {/* Floating Preview / Source badge */}
-            <span className="liquid-glass-pill absolute right-3 bottom-3 inline-flex translate-y-2 items-center gap-1 rounded-full px-3 py-1 text-xs font-medium text-slate-900 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 dark:text-white">
+            <span className="liquid-glass-pill absolute right-3 bottom-3 inline-flex translate-y-2 items-center gap-1 rounded-lg px-3 py-1 text-xs font-medium text-slate-900 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 dark:text-white">
               <span>{isLive ? 'Live Preview' : 'View Source'}</span>
               <ArrowUpRight className="h-3.5 w-3.5 text-sky-600 dark:text-sky-300" />
             </span>
@@ -157,7 +152,7 @@ export function ProjectCard({ project, index, compact = false }: ProjectCardProp
 
       {/* Project Details */}
       <div className={`lg:col-span-6 ${reverseOnDesktop ? 'lg:order-1' : ''}`}>
-        <span className="inline-block rounded-full border border-sky-500/25 bg-sky-500/10 px-3 py-1 text-xs font-medium text-sky-700 dark:border-sky-300/25 dark:bg-sky-400/10 dark:text-sky-300">
+        <span className="inline-block rounded-md border border-sky-500/25 bg-sky-500/10 px-2.5 py-1 text-xs font-medium text-sky-700 dark:border-sky-300/25 dark:bg-sky-400/10 dark:text-sky-300">
           {project.type}
         </span>
 
@@ -169,16 +164,7 @@ export function ProjectCard({ project, index, compact = false }: ProjectCardProp
           {project.description}
         </p>
 
-        <div className="mt-5 flex flex-wrap gap-2">
-          {project.stack.map((tech) => (
-            <span
-              key={tech}
-              className="rounded-full border border-slate-900/10 bg-slate-900/[0.04] px-3 py-1 text-xs font-medium text-slate-700 dark:border-white/10 dark:bg-white/[0.06] dark:text-white/80"
-            >
-              {tech}
-            </span>
-          ))}
-        </div>
+        <TechSpecList items={project.stack} />
 
         <div className="mt-6 flex items-center gap-3">
           {project.link && (
@@ -188,7 +174,7 @@ export function ProjectCard({ project, index, compact = false }: ProjectCardProp
               href={project.link}
               target="_blank"
               rel="noreferrer"
-              className="liquid-glass-pill inline-flex min-h-[44px] items-center gap-1.5 rounded-full border-sky-500/35 px-4 py-2 text-xs font-medium text-slate-900 transition hover:border-sky-500/70 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/80 dark:border-sky-300/35 dark:text-white dark:hover:border-sky-300/70 dark:hover:bg-white/20 dark:focus-visible:ring-sky-300/85"
+              className="liquid-glass-pill inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border-sky-500/35 px-4 py-2 text-xs font-medium text-slate-900 transition hover:border-sky-500/70 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/80 dark:border-sky-300/35 dark:text-white dark:hover:border-sky-300/70 dark:hover:bg-white/20 dark:focus-visible:ring-sky-300/85"
             >
               <span>Live Preview</span>
               <ArrowUpRight className="h-3.5 w-3.5 text-sky-600 dark:text-sky-300" />
@@ -201,7 +187,7 @@ export function ProjectCard({ project, index, compact = false }: ProjectCardProp
               href={project.repo}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-slate-900/15 bg-white/70 px-4 py-2 text-xs font-medium text-slate-700 transition hover:border-slate-900/30 hover:bg-white hover:text-slate-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/80 dark:border-white/15 dark:bg-white/5 dark:text-white/85 dark:hover:border-white/30 dark:hover:bg-white/15 dark:hover:text-white dark:focus-visible:ring-sky-300/85"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-slate-900/15 bg-white/70 px-4 py-2 text-xs font-medium text-slate-700 transition hover:border-slate-900/30 hover:bg-white hover:text-slate-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/80 dark:border-white/15 dark:bg-white/5 dark:text-white/85 dark:hover:border-white/30 dark:hover:bg-white/15 dark:hover:text-white dark:focus-visible:ring-sky-300/85"
             >
               <GithubIcon className="h-3.5 w-3.5" />
               <span>Source</span>

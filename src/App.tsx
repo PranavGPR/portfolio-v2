@@ -156,11 +156,11 @@ export default function App() {
             className="relative py-8 sm:py-12"
           >
             <div className="mb-6 flex flex-wrap items-center gap-3">
-              <span className="liquid-glass-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-medium text-sky-700 dark:text-sky-200">
+              <span className="liquid-glass-pill inline-flex items-center gap-2 rounded-md px-3 py-1 text-xs font-medium text-sky-700 dark:text-sky-200">
                 <Briefcase className="h-3.5 w-3.5 text-sky-600 dark:text-sky-300" />
                 {profile.role}
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-900/10 bg-white/60 px-3 py-1 text-xs text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-white/70">
+              <span className="inline-flex items-center gap-1.5 rounded-md border border-slate-900/10 bg-white/60 px-3 py-1 text-xs text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-white/70">
                 <MapPin className="h-3.5 w-3.5 text-slate-500 dark:text-white/60" />
                 {profile.location}
               </span>
@@ -330,7 +330,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setShowAllArchive((prev) => !prev)}
-                className="liquid-glass-pill inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full px-5 py-2.5 text-xs font-medium text-slate-800 transition hover:text-slate-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/80 dark:text-white/90 dark:hover:text-white dark:focus-visible:ring-sky-300/85"
+                className="liquid-glass-pill inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-medium text-slate-800 transition hover:text-slate-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/80 dark:text-white/90 dark:hover:text-white dark:focus-visible:ring-sky-300/85"
               >
                 {showAllArchive ? 'Show Less' : `View All Archive (${otherProjects.length})`}
               </button>

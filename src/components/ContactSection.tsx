@@ -260,7 +260,7 @@ export function ContactSection() {
               whileHover={{ scale: 1.03, y: -1 }}
               whileTap={{ scale: 0.97 }}
               transition={springTransition}
-              className="liquid-glass-pill inline-flex cursor-pointer items-center gap-2 rounded-full border-sky-500/40 px-6 py-2.5 text-sm font-medium text-slate-900 shadow-[0_0_20px_rgba(14,165,233,0.18)] transition hover:border-sky-500/70 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/80 disabled:opacity-60 dark:border-sky-300/35 dark:text-white dark:shadow-[0_0_20px_rgba(56,189,248,0.2)] dark:hover:border-sky-300/70 dark:hover:bg-white/20 dark:focus-visible:ring-sky-300/85"
+              className="liquid-glass-pill inline-flex cursor-pointer items-center gap-2 rounded-xl border-sky-500/40 px-6 py-2.5 text-sm font-medium text-slate-900 shadow-[0_0_20px_rgba(14,165,233,0.18)] transition hover:border-sky-500/70 hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/80 disabled:opacity-60 dark:border-sky-300/35 dark:text-white dark:shadow-[0_0_20px_rgba(56,189,248,0.2)] dark:hover:border-sky-300/70 dark:hover:bg-white/20 dark:focus-visible:ring-sky-300/85"
             >
               <Send className="h-4 w-4 text-sky-600 dark:text-sky-300" />
               <span>
@@ -280,7 +280,7 @@ export function ContactSection() {
                     initial={{ opacity: 0, y: 4 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -4 }}
-                    className="liquid-glass-pill inline-flex items-center gap-1.5 rounded-full border-emerald-500/35 px-3.5 py-1.5 text-xs font-medium text-emerald-700 dark:border-emerald-400/30 dark:text-emerald-200"
+                    className="liquid-glass-pill inline-flex items-center gap-1.5 rounded-xl border-emerald-500/35 px-3.5 py-1.5 text-xs font-medium text-emerald-700 dark:border-emerald-400/30 dark:text-emerald-200"
                   >
                     <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500 dark:text-emerald-400" />
                     {accessKey ? 'Message sent successfully!' : 'Draft prepared for your email app.'}
@@ -292,7 +292,7 @@ export function ContactSection() {
                     initial={{ opacity: 0, y: 4 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -4 }}
-                    className="liquid-glass-pill inline-flex flex-wrap items-center gap-1.5 rounded-full border-rose-500/35 px-3.5 py-1.5 text-xs font-medium text-rose-700 dark:border-rose-400/30 dark:text-rose-300"
+                    className="liquid-glass-pill inline-flex flex-wrap items-center gap-1.5 rounded-xl border-rose-500/35 px-3.5 py-1.5 text-xs font-medium text-rose-700 dark:border-rose-400/30 dark:text-rose-300"
                   >
                     <AlertCircle className="h-3.5 w-3.5 shrink-0" />
                     <span>
