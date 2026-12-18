@@ -12,7 +12,7 @@ import {
   Code2,
   FileText,
   GraduationCap,
-  Layers,
+  FolderGit2,
   MapPin,
   User,
 } from 'lucide-react';
@@ -23,7 +23,6 @@ import { SectionScrollDown } from './components/SectionScrollDown';
 import {
   SectionHeader,
   fadeUpVariants,
-  springTransition,
 } from './components/SectionHeader';
 import { SocialLinks } from './components/SocialLinks';
 import { TimelineItem } from './components/TimelineItem';
@@ -31,6 +30,9 @@ import { ProjectCard } from './components/ProjectCard';
 import { ExpertiseSection } from './components/ExpertiseSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
+import { GlassBadge } from './components/ui/GlassBadge';
+import { GlassButton } from './components/ui/GlassButton';
+import { GlassCard } from './components/ui/GlassCard';
 import {
   about,
   education,
@@ -156,14 +158,14 @@ export default function App() {
             className="relative py-8 sm:py-12"
           >
             <div className="mb-6 flex flex-wrap items-center gap-3">
-              <span className="liquid-glass-pill inline-flex items-center gap-2 rounded-md px-3 py-1 text-xs font-medium text-sky-700 dark:text-sky-200">
+              <GlassBadge tone="glass" className="gap-2 px-3">
                 <Briefcase className="h-3.5 w-3.5 text-sky-600 dark:text-sky-300" />
                 {profile.role}
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-md border border-slate-900/10 bg-white/60 px-3 py-1 text-xs text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-white/70">
+              </GlassBadge>
+              <GlassBadge tone="neutral" className="px-3">
                 <MapPin className="h-3.5 w-3.5 text-slate-500 dark:text-white/60" />
                 {profile.location}
-              </span>
+              </GlassBadge>
             </div>
 
             <h1 className="max-w-3xl text-5xl font-semibold tracking-normal text-slate-900 dark:text-white sm:text-7xl">
@@ -181,41 +183,31 @@ export default function App() {
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
-              <motion.a
-                whileHover={{ scale: 1.04, y: -2 }}
-                whileTap={{ scale: 0.96 }}
-                transition={springTransition}
+              <GlassButton
+                variant="spotlight"
                 href={profile.resume}
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Open Resume (PDF, opens in new tab)"
-                className="group relative inline-flex items-center justify-center overflow-hidden rounded-2xl p-[1.5px] shadow-[0_0_24px_rgba(14,165,233,0.18)] hover:shadow-[0_0_32px_rgba(14,165,233,0.35)] focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/80 dark:shadow-[0_0_24px_rgba(56,189,248,0.22)] dark:hover:shadow-[0_0_32px_rgba(56,189,248,0.45)] dark:focus-visible:ring-sky-300/85"
               >
-                <span className="pointer-events-none absolute inset-[-150%] motion-safe:animate-[spin_5s_linear_infinite] bg-[conic-gradient(from_0deg,transparent_0_240deg,#0284c7_280deg,#bae6fd_320deg,#6366f1_360deg)] opacity-75 transition-opacity duration-300 group-hover:opacity-100 dark:bg-[conic-gradient(from_0deg,transparent_0_240deg,#38bdf8_280deg,#e0f2fe_320deg,#818cf8_360deg)]" />
-                <span className="relative flex items-center gap-2.5 overflow-hidden rounded-[14.5px] bg-white/85 px-5 py-2.5 text-sm font-medium text-slate-900 backdrop-blur-xl transition-colors duration-300 group-hover:bg-white dark:bg-[#0b111e]/90 dark:text-white dark:group-hover:bg-[#0f192c]/90">
-                  <span className="pointer-events-none absolute inset-y-0 left-0 w-10 -translate-x-16 skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/60 to-transparent transition-transform duration-500 ease-out group-hover:translate-x-40 dark:via-white/30" />
-                  <FileText className="relative h-4 w-4 text-sky-600 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110 dark:text-sky-300" />
-                  <span className="relative">Resume</span>
-                  <ArrowUpRight className="relative h-3.5 w-3.5 text-sky-600/80 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-slate-950 dark:text-sky-200/80 dark:group-hover:text-white" />
-                </span>
-              </motion.a>
+                <FileText className="relative h-4 w-4 text-sky-600 transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110 dark:text-sky-300" />
+                <span className="relative">Resume</span>
+                <ArrowUpRight className="relative h-3.5 w-3.5 text-sky-600/80 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-slate-950 dark:text-sky-200/80 dark:group-hover:text-white" />
+              </GlassButton>
 
-              <motion.button
-                type="button"
-                whileHover={{ scale: 1.04, y: -2 }}
-                whileTap={{ scale: 0.96 }}
-                transition={springTransition}
+              <GlassButton
+                variant="secondary"
                 onClick={() => {
                   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
                   document
                     .getElementById('projects')
                     ?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
                 }}
-                className="liquid-glass-pill inline-flex cursor-pointer items-center gap-2 rounded-2xl px-4 py-2.5 text-sm font-medium text-slate-800 transition hover:text-slate-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/80 dark:text-white/90 dark:hover:text-white dark:focus-visible:ring-sky-300/85"
+                className="rounded-2xl px-4"
               >
-                <Layers className="h-4 w-4 text-sky-600 dark:text-sky-300" />
+                <FolderGit2 className="h-4 w-4 text-sky-600 dark:text-sky-300" />
                 <span>View Projects</span>
-              </motion.button>
+              </GlassButton>
 
               <SocialLinks variant="hero" showEmail={false} />
             </div>
@@ -235,7 +227,10 @@ export default function App() {
             variants={fadeUpVariants}
             className="mt-18 sm:mt-20"
           >
-            <div className="liquid-glass liquid-glass-interactive relative flex flex-col justify-between rounded-3xl px-7 pt-[90px] pb-7 sm:px-8 sm:pt-[98px] sm:pb-8">
+            <GlassCard
+              interactive
+              className="relative flex flex-col justify-between rounded-3xl px-7 pt-[90px] pb-7 sm:px-8 sm:pt-[98px] sm:pb-8"
+            >
               {/* Circular portrait centered on the top border */}
               <div className="absolute -top-[72px] left-1/2 h-36 w-36 -translate-x-1/2 overflow-hidden rounded-full border border-slate-900/15 bg-white/85 p-1.5 shadow-[0_0_32px_rgba(14,165,233,0.22)] backdrop-blur-xl dark:border-white/25 dark:bg-[#090d16]/90 dark:shadow-[0_0_32px_rgba(56,189,248,0.28)] sm:-top-20 sm:h-40 sm:w-40">
                 <img
@@ -256,7 +251,7 @@ export default function App() {
                   </span>
                 </div>
               </div>
-            </div>
+            </GlassCard>
           </motion.div>
 
         </section>
@@ -291,7 +286,7 @@ export default function App() {
         {/* Featured Projects Section */}
         <section id="projects" className="scroll-mt-24 py-16 sm:py-20">
           <SectionHeader
-            icon={Layers}
+            icon={FolderGit2}
             eyebrow="Selected Work"
             title="Featured Projects"
             subtitle="Full-stack applications, REST APIs, and collaborative web products."
@@ -327,13 +322,14 @@ export default function App() {
 
           {otherProjects.length > 3 && (
             <div className="mt-8 flex justify-center">
-              <button
-                type="button"
+              <GlassButton
+                variant="secondary"
+                size="sm"
                 onClick={() => setShowAllArchive((prev) => !prev)}
-                className="liquid-glass-pill inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl px-5 py-2.5 text-xs font-medium text-slate-800 transition hover:text-slate-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/80 dark:text-white/90 dark:hover:text-white dark:focus-visible:ring-sky-300/85"
+                className="px-5 py-2.5"
               >
                 {showAllArchive ? 'Show Less' : `View All Archive (${otherProjects.length})`}
-              </button>
+              </GlassButton>
             </div>
           )}
         </section>

@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { motion, useMotionTemplate, useMotionValue } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Cpu, Database, Layout, LayoutGrid, Server } from 'lucide-react';
 import { expertiseGroups } from '../data/portfolio';
 import { SectionHeader } from './SectionHeader';
 import { SkillIcon } from './SkillIcon';
+import { GlassCard } from './ui/GlassCard';
 
 interface SkillEntry {
   name: string;
@@ -13,22 +14,12 @@ interface SkillEntry {
 
 const CATEGORY_ICONS: Record<string, typeof Cpu> = {
   All: LayoutGrid,
-  'Backend & Systems': Server,
   Frontend: Layout,
+  'Backend & Systems': Server,
   'Data & Querying': Database,
 };
 
 function SkillSpotlightCard({ skill, index }: { skill: SkillEntry; index: number }) {
-  const mouseX = useMotionValue(-200);
-  const mouseY = useMotionValue(-200);
-  const spotlight = useMotionTemplate`radial-gradient(220px circle at ${mouseX}px ${mouseY}px, rgba(56, 189, 248, 0.16), transparent 75%)`;
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    mouseX.set(e.clientX - rect.left);
-    mouseY.set(e.clientY - rect.top);
-  };
-
   return (
     <motion.div
       initial={{ opacity: 0, y: 12, scale: 0.97 }}
@@ -38,44 +29,39 @@ function SkillSpotlightCard({ skill, index }: { skill: SkillEntry; index: number
         delay: Math.min(index * 0.018, 0.18),
         ease: [0.22, 1, 0.36, 1],
       }}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={() => {
-        mouseX.set(-200);
-        mouseY.set(-200);
-      }}
-      className="liquid-glass liquid-glass-interactive group relative flex items-center gap-3.5 overflow-hidden rounded-2xl p-3.5 sm:p-4"
     >
-      <motion.div
-        aria-hidden="true"
-        style={{ background: spotlight }}
-        className="pointer-events-none absolute inset-0 hidden opacity-0 transition-opacity duration-300 group-hover:opacity-100 md:block"
-      />
-
-      <div
-        className={`relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border transition-transform duration-300 group-hover:scale-105 ${
-          skill.primary
-            ? 'border-sky-500/25 bg-sky-500/12 text-sky-700 dark:border-sky-300/25 dark:bg-sky-400/15 dark:text-sky-300'
-            : 'border-slate-900/10 bg-slate-900/[0.04] text-slate-600 dark:border-white/10 dark:bg-white/[0.05] dark:text-white/75'
-        }`}
+      <GlassCard
+        interactive
+        spotlight
+        spotlightRadius={220}
+        className="flex items-center gap-3.5 rounded-2xl p-3.5 sm:p-4"
       >
-        <SkillIcon name={skill.name} className="h-5 w-5 shrink-0" />
-      </div>
-
-      <div className="relative z-10 min-w-0 flex-1">
-        <div className="flex items-center justify-between gap-2">
-          <span className="truncate text-sm font-semibold text-slate-900 dark:text-white">
-            {skill.name}
-          </span>
-          {skill.primary && (
-            <span className="shrink-0 rounded-md bg-sky-500/12 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-sky-700 uppercase dark:bg-sky-400/15 dark:text-sky-300">
-              Core
-            </span>
-          )}
+        <div
+          className={`relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border transition-transform duration-300 group-hover:scale-105 ${
+            skill.primary
+              ? 'border-sky-500/25 bg-sky-500/12 text-sky-700 dark:border-sky-300/25 dark:bg-sky-400/15 dark:text-sky-300'
+              : 'border-slate-900/10 bg-slate-900/[0.04] text-slate-600 dark:border-white/10 dark:bg-white/[0.05] dark:text-white/75'
+          }`}
+        >
+          <SkillIcon name={skill.name} className="h-5 w-5 shrink-0" />
         </div>
-        <p className="mt-0.5 truncate text-xs text-slate-600 dark:text-white/60">
-          {skill.category}
-        </p>
-      </div>
+
+        <div className="relative z-10 min-w-0 flex-1">
+          <div className="flex items-center justify-between gap-2">
+            <span className="truncate text-sm font-semibold text-slate-900 dark:text-white">
+              {skill.name}
+            </span>
+            {skill.primary && (
+              <span className="shrink-0 rounded-md bg-sky-500/12 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-sky-700 uppercase dark:bg-sky-400/15 dark:text-sky-300">
+                Core
+              </span>
+            )}
+          </div>
+          <p className="mt-0.5 truncate text-xs text-slate-600 dark:text-white/60">
+            {skill.category}
+          </p>
+        </div>
+      </GlassCard>
     </motion.div>
   );
 }

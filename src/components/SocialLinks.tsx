@@ -5,6 +5,7 @@ import { FaInstagram } from 'react-icons/fa';
 import { FaXTwitter } from 'react-icons/fa6';
 import { GithubIcon, LinkedinIcon } from './Icons';
 import { profile } from '../data/portfolio';
+import { GlassButton } from './ui/GlassButton';
 
 interface SocialLinksProps {
   variant?: 'hero' | 'footer';
@@ -23,10 +24,10 @@ export function SocialLinks({
 
   const isHero = variant === 'hero';
   const isContactJump = emailAction === 'contact';
-  const btnClass = isHero
-    ? 'flex h-11 w-11 items-center justify-center rounded-full border border-slate-900/10 bg-white/70 text-slate-700 shadow-sm transition hover:border-slate-900/25 hover:bg-white hover:text-slate-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/80 dark:border-white/15 dark:bg-white/5 dark:text-white/80 dark:shadow-none dark:hover:border-white/30 dark:hover:bg-white/15 dark:hover:text-white dark:focus-visible:ring-sky-300/85'
-    : 'flex h-11 w-11 items-center justify-center rounded-full text-slate-600 transition hover:bg-slate-900/10 hover:text-slate-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/80 dark:text-white/70 dark:hover:bg-white/10 dark:hover:text-white dark:focus-visible:ring-sky-300/85';
   const iconClass = isHero ? 'h-5 w-5' : 'h-[18px] w-[18px]';
+  const iconBtnClass = isHero
+    ? ''
+    : 'border-transparent bg-transparent dark:border-transparent dark:bg-transparent';
 
   const handleCopyEmail = async () => {
     try {
@@ -72,17 +73,17 @@ export function SocialLinks({
           onFocus={() => setHovered(item.label)}
           onBlur={() => setHovered(null)}
         >
-          <motion.a
-            whileHover={{ scale: 1.08 }}
-            whileTap={{ scale: 0.94 }}
+          <GlassButton
+            variant="icon"
+            shape="circle"
             href={item.href}
             target="_blank"
             rel="noreferrer"
             aria-label={item.label}
-            className={btnClass}
+            className={iconBtnClass}
           >
             {item.icon}
-          </motion.a>
+          </GlassButton>
 
           <AnimatePresence>
             {hovered === item.label && (
@@ -113,20 +114,19 @@ export function SocialLinks({
               {copied ? 'Email address copied to clipboard' : ''}
             </span>
           )}
-          <motion.button
-            type="button"
+          <GlassButton
+            variant="icon"
+            shape="circle"
             onClick={isContactJump ? handleContactJump : handleCopyEmail}
-            whileHover={{ scale: 1.08 }}
-            whileTap={{ scale: 0.94 }}
             aria-label={isContactJump ? 'Contact Me — jump to contact form' : 'Copy Email Address'}
-            className={`${btnClass} cursor-pointer`}
+            className={iconBtnClass}
           >
             {copied && !isContactJump ? (
               <Check className={`${iconClass} text-emerald-500 dark:text-emerald-400`} />
             ) : (
               <Mail className={iconClass} />
             )}
-          </motion.button>
+          </GlassButton>
 
           <AnimatePresence>
             {((copied && !isContactJump) || hovered === 'Email') && (

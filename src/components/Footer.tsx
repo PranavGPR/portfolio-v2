@@ -3,6 +3,7 @@ import { ArrowUp, Code2, Heart, PenTool } from 'lucide-react';
 import { SiReact } from 'react-icons/si';
 import { profile } from '../data/portfolio';
 import { SocialLinks } from './SocialLinks';
+import { GlassButton } from './ui/GlassButton';
 
 /** Borderless Liquid Glass horizon footer with 4-row attribution, socials, copyright, and Back-to-Top control. */
 export function Footer() {
@@ -72,18 +73,18 @@ export function Footer() {
         </p>
       </div>
 
-      <button
-        type="button"
+      <GlassButton
+        variant="icon"
         onClick={() => {
           const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
           window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
         }}
         aria-label="Back to Top"
         title="Back to Top"
-        className="relative z-10 mx-auto mt-4 flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-slate-900/10 bg-white/60 text-slate-700 transition hover:border-slate-900/25 hover:bg-white hover:text-slate-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/80 dark:border-white/15 dark:bg-white/5 dark:text-white/75 dark:hover:border-white/30 dark:hover:bg-white/15 dark:hover:text-white dark:focus-visible:ring-sky-300/85 sm:absolute sm:top-1/2 sm:right-6 sm:mt-0 sm:-translate-y-1/2"
+        className="relative z-10 mx-auto mt-4 sm:absolute sm:top-1/2 sm:right-6 sm:mt-0 sm:-translate-y-1/2"
       >
         <ArrowUp className="h-4 w-4" />
-      </button>
+      </GlassButton>
     </footer>
   );
 }

@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import {
   Briefcase,
   Cpu,
-  Layers,
+  FolderGit2,
   Mail,
   Monitor,
   Moon,
@@ -16,7 +16,7 @@ const NAV_ITEMS = [
   { href: '#about', label: 'About', icon: User },
   { href: '#experience', label: 'Experience', icon: Briefcase },
   { href: '#expertise', label: 'Expertise', icon: Cpu },
-  { href: '#projects', label: 'Projects', icon: Layers },
+  { href: '#projects', label: 'Projects', icon: FolderGit2 },
   { href: '#contact', label: 'Contact', icon: Mail },
 ];
 

@@ -5,6 +5,7 @@ import type { ExperienceItem } from '../data/portfolio';
 import { ZohoLogo } from './Icons';
 import { TechSpecList } from './SkillIcon';
 import { springTransition } from './SectionHeader';
+import { GlassCard } from './ui/GlassCard';
 
 interface TimelineItemProps {
   item: ExperienceItem;
@@ -37,7 +38,8 @@ export function TimelineItem({ item, idx }: TimelineItemProps) {
           isLeft ? 'md:pl-0 md:pr-14' : 'md:col-start-2 md:pl-14'
         }`}
       >
-        <article className="liquid-glass liquid-glass-interactive block rounded-3xl p-6 text-left">
+        <article>
+          <GlassCard interactive className="rounded-3xl p-6 text-left">
           <div className="flex items-center justify-between gap-3">
             <span className="text-sm font-medium text-sky-700 dark:text-sky-300">
               {item.period}
@@ -82,6 +84,7 @@ export function TimelineItem({ item, idx }: TimelineItemProps) {
             )
           )}
           {item.skills && item.skills.length > 0 && <TechSpecList items={item.skills} />}
+          </GlassCard>
         </article>
       </motion.div>
     </div>
